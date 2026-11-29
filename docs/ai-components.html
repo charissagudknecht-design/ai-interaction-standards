@@ -2678,6 +2678,11 @@ promptBox.addEventListener('glow-prompt-submit', (e) =&gt; {
         });
 
         actionBtn.addEventListener('click', function() {
+            if (currentState === 'system-error') {
+                // Retry icon does the same thing as the Retry link
+                window.triggerRetry();
+                return;
+            }
             if (currentState === 'idle') {
                 // In idle, submit starts generating (if text exists)
                 if (textarea.value.trim()) {
@@ -2737,6 +2742,7 @@ promptBox.addEventListener('glow-prompt-submit', (e) =&gt; {
                     textarea.value = streamArea.textContent;
                 }
                 helperText.innerHTML = 'Glow is having a moment. <a href="#" onclick="triggerRetry(); return false;">Retry</a>';
+                actionBtn.setAttribute('aria-label', 'Retry');
                 currentState = 'system-error';
             }
             if (type === 'clear') {
@@ -2753,6 +2759,7 @@ promptBox.addEventListener('glow-prompt-submit', (e) =&gt; {
         // Expose for inline onclick
         window.triggerRetry = function() {
             clearError();
+            actionBtn.setAttribute('aria-label', 'Send');
             setState('generating');
             document.querySelector('[data-control="state"][data-value="generating"]').click();
         };
