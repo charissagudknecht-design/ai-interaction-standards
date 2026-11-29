@@ -961,7 +961,6 @@
             color: var(--glow-text, #0a0a0a); letter-spacing: 0.16px;
         }
         .glow-prompt-box__new-prompt input::placeholder { color: #9E9E9E; }
-        .glow-prompt-box--generating .glow-prompt-box__new-prompt { display: block; }
 
         /* ===== STATE: idle ===== */
         .glow-prompt-box--idle .glow-prompt-box__border-ring {
@@ -999,8 +998,6 @@
         .glow-prompt-box--generating .glow-prompt-box__action-btn { display: flex; color: var(--glow-accent); }
         .glow-prompt-box--generating .glow-prompt-box__icon-arrow { display: none; }
         .glow-prompt-box--generating .glow-prompt-box__icon-stop { display: block; }
-        .glow-prompt-box--generating .glow-prompt-box__textarea { display: none; }
-        .glow-prompt-box--generating .glow-prompt-box__stream-area { display: block; }
         .glow-prompt-box--generating .glow-prompt-box__sparkle { animation: none; opacity: 1; }
 
         /* ===== STATE: listening ===== */
@@ -1220,6 +1217,20 @@
             letter-spacing: 0.16px;
         }
         .glow-thread-bubble--visible { display: block; }
+
+        /* Glow's response streams into the thread, never inside the prompt box */
+        .glow-thread-response {
+            display: none;
+            max-width: 90%;
+            margin-bottom: 16px;
+            font-family: Lato, sans-serif;
+            font-size: 15px;
+            line-height: 24px;
+            letter-spacing: 0.16px;
+            color: #292524;
+        }
+        .glow-thread-response--visible { display: block; }
+        .glow-thread-response .glow-prompt-box__stream-word { display: inline; animation: glow-fade-in-up 200ms ease-out both; }
 
         /* ===== Copilot Sidebar Demo ===== */
         .copilot-demo {
@@ -1651,6 +1662,7 @@
 
                         <div class="demo-playground" id="demoPlayground" style="flex-direction:column;">
                             <div class="glow-thread-bubble" id="threadBubble"></div>
+                            <div class="glow-thread-response" id="streamArea" aria-live="polite"></div>
                             <div class="glow-prompt-box glow-prompt-box--full glow-prompt-box--idle" id="mainPromptBox" data-theme="ruby" data-whisper="true" style="width:100%;">
                                 <div class="glow-prompt-box__border-ring">
                                     <div class="glow-prompt-box__inner">
@@ -1658,7 +1670,6 @@
                                             <span class="glow-prompt-box__sparkle"><svg class="glow-sparkle-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M14.1939 3.45122L15.2665 6.34122C15.6774 7.44122 16.5495 8.31122 17.6521 8.72122L20.5489 9.79122C21.1504 10.0112 21.1504 10.8612 20.5489 11.0812L17.6521 12.1512C16.5495 12.5612 15.6774 13.4312 15.2665 14.5312L14.1939 17.4212C13.9734 18.0212 13.1214 18.0212 12.9009 17.4212L11.8283 14.5312C11.4174 13.4312 10.5453 12.5612 9.44271 12.1512L6.54587 11.0812C5.94445 10.8612 5.94445 10.0112 6.54587 9.79122L9.44271 8.72122C10.5453 8.31122 11.4174 7.44122 11.8283 6.34122L12.9009 3.45122C13.1214 2.85122 13.9734 2.85122 14.1939 3.45122Z" fill="url(#sparkle-grad-main)"/><path d="M6.7263 14.9812L7.05708 15.8712C7.23751 16.3712 7.63845 16.7612 8.13964 16.9512L9.03174 17.2812C9.5229 17.4612 9.5229 18.1512 9.03174 18.3312L8.13964 18.6612C7.63845 18.8412 7.24753 19.2412 7.05708 19.7412L6.7263 20.6312C6.54587 21.1212 5.85424 21.1212 5.67381 20.6312L5.34303 19.7412C5.16261 19.2412 4.76166 18.8512 4.26048 18.6612L3.36837 18.3312C2.87721 18.1512 2.87721 17.4612 3.36837 17.2812L4.26048 16.9512C4.76166 16.7712 5.15258 16.3712 5.34303 15.8712L5.67381 14.9812C5.85424 14.4912 6.54587 14.4912 6.7263 14.9812Z" fill="url(#sparkle-grad-sub)"/><defs><linearGradient id="sparkle-grad-main" x1="1.125" y1="2.064" x2="24.77" y2="23.882" gradientUnits="userSpaceOnUse"><stop stop-color="#E082C0"/><stop offset="0.31" stop-color="#C0429F"/><stop offset="0.67" stop-color="#FF7584"/><stop offset="1" stop-color="#FFB98C"/></linearGradient><linearGradient id="sparkle-grad-sub" x1="1.125" y1="2.064" x2="24.77" y2="23.882" gradientUnits="userSpaceOnUse"><stop stop-color="#E082C0"/><stop offset="0.31" stop-color="#C0429F"/><stop offset="0.67" stop-color="#FF7584"/><stop offset="1" stop-color="#FFB98C"/></linearGradient></defs></svg></span>
                                             <textarea class="glow-prompt-box__textarea" id="mainTextarea" placeholder="Ask Glow a question..." rows="1"></textarea>
                                             <span class="glow-prompt-box__ghost-transcript" id="ghostTranscript"></span>
-                                            <div class="glow-prompt-box__stream-area" id="streamArea"></div>
                                         </div>
                                         <div class="glow-prompt-box__helper" id="helperText"></div>
                                         <div class="glow-prompt-box__new-prompt">
@@ -1728,12 +1739,12 @@
                                     <div class="glow-prompt-box__border-ring"><div class="glow-prompt-box__inner">
                                         <div class="glow-prompt-box__input-row">
                                             <span class="glow-prompt-box__sparkle"><svg class="glow-sparkle-svg" viewBox="0 0 24 24" fill="none"><path d="M14.19 3.45l1.08 2.89a4.5 4.5 0 002.38 2.38l2.9 1.07c.6.22.6 1.07 0 1.29l-2.9 1.07a4.5 4.5 0 00-2.38 2.38l-1.08 2.89c-.22.6-1.07.6-1.29 0l-1.07-2.89a4.5 4.5 0 00-2.39-2.38l-2.9-1.07c-.6-.22-.6-1.07 0-1.29l2.9-1.07a4.5 4.5 0 002.39-2.38l1.07-2.89c.22-.6 1.07-.6 1.29 0z" fill="url(#showcase-sparkle-1)"/><path d="M6.73 14.98l.33.89c.18.5.58.89 1.08 1.08l.89.33c.49.18.49.87 0 1.05l-.89.33c-.5.18-.9.58-1.08 1.08l-.33.89c-.18.49-.87.49-1.05 0l-.33-.89a1.87 1.87 0 00-1.08-1.08l-.89-.33c-.49-.18-.49-.87 0-1.05l.89-.33c.5-.18.9-.58 1.08-1.08l.33-.89c.18-.49.87-.49 1.05 0z" fill="url(#showcase-sparkle-2)"/></svg></span>
-                                            <div class="glow-prompt-box__stream-area" style="display:block;">Revenue grew 12.4% quarter-over-quarter, driven primarily by...</div>
+                                            <div class="glow-prompt-box__stream-area" style="display:block; color:#9E9E9E;">Type a follow-up...</div>
                                         </div>
                                         <div class="glow-prompt-box__toolbar"><button class="glow-prompt-box__plus-btn"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><line x1="10" y1="4" x2="10" y2="16"/><line x1="4" y1="10" x2="16" y2="10"/></svg></button><button class="glow-prompt-box__action-btn" style="display:flex; color:var(--glow-accent);"><svg viewBox="0 0 24 24" fill="none" style="display:block;"><path d="M8 4.75H16C17.7949 4.75 19.25 6.20507 19.25 8V16C19.25 17.7949 17.7949 19.25 16 19.25H8C6.20507 19.25 4.75 17.7949 4.75 16V8C4.75 6.20507 6.20507 4.75 8 4.75Z" stroke="currentColor" stroke-width="1.5"/></svg></button></div>
                                     </div></div>
                                 </div>
-                                <p class="text-body" style="margin-top:8px; font-size:0.8rem;">Active Spectrum stroke rotates (2s). Stop icon in accent color. Text streams in.</p>
+                                <p class="text-body" style="margin-top:8px; font-size:0.8rem;">Active Spectrum stroke rotates (2s). Stop icon in accent color. The prompt moves into the thread and the response streams there. The box stays free for a follow-up.</p>
                             </div>
 
                             <div class="demo-grid__item">
@@ -2545,6 +2556,8 @@ promptBox.addEventListener('glow-prompt-submit', (e) =&gt; {
             if (state !== 'generating') {
                 threadBubble.classList.remove('glow-thread-bubble--visible');
                 threadBubble.textContent = '';
+                streamArea.classList.remove('glow-thread-response--visible');
+                textarea.placeholder = 'Ask Glow a question...';
             }
 
             if (state === 'idle') {
@@ -2562,7 +2575,7 @@ promptBox.addEventListener('glow-prompt-submit', (e) =&gt; {
             }
             if (state === 'generating') {
                 // Thread handoff: move prompt to bubble, clear input
-                var promptText = textarea.value.trim();
+                var promptText = textarea.value.trim() || threadBubble.textContent || 'How did revenue do last quarter?';
                 if (promptText) {
                     threadBubble.textContent = promptText;
                     threadBubble.classList.add('glow-thread-bubble--visible');
@@ -2571,8 +2584,10 @@ promptBox.addEventListener('glow-prompt-submit', (e) =&gt; {
                 textarea.style.height = 'auto';
                 // Buffer: solid accent for 150ms, then rainbow
                 box.classList.add('glow-prompt-box--activating');
-                textarea.readOnly = true;
-                textarea.style.display = 'none';
+                // The box empties and doubles as the follow-up field while Glow responds
+                textarea.readOnly = false;
+                textarea.placeholder = 'Type a follow-up...';
+                streamArea.classList.add('glow-thread-response--visible');
                 bufferTimeout = setTimeout(function() {
                     box.classList.remove('glow-prompt-box--activating');
                     box.classList.add('glow-prompt-box--generating');
@@ -2738,8 +2753,8 @@ promptBox.addEventListener('glow-prompt-submit', (e) =&gt; {
                 box.classList.add('glow-prompt-box--system-error');
                 textarea.style.display = '';
                 textarea.readOnly = false;
-                if (!textarea.value && streamArea.textContent) {
-                    textarea.value = streamArea.textContent;
+                if (!textarea.value && threadBubble.textContent) {
+                    textarea.value = threadBubble.textContent;
                 }
                 helperText.innerHTML = 'Glow is having a moment. <a href="#" onclick="triggerRetry(); return false;">Retry</a>';
                 actionBtn.setAttribute('aria-label', 'Retry');
