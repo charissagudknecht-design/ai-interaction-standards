@@ -1072,18 +1072,22 @@
             font-family: Lato, sans-serif;
             line-height: 16px;
         }
-        .glow-prompt-box--validation-error .glow-prompt-box__helper,
+        .glow-prompt-box--validation-error .glow-prompt-box__helper {
+            display: block;
+            color: #C55D27;
+        }
         .glow-prompt-box--system-error .glow-prompt-box__helper {
-            display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
-            color: #8E4018; font-size: 13px; line-height: 18px;
+            display: block;
+            color: #5f5f5f;
         }
-        .glow-prompt-box__helper svg { width: 14px; height: 14px; flex: none; color: #C55D27; }
-        .glow-prompt-box__helper-action {
-            display: inline-flex; align-items: center; gap: 4px; height: 24px; padding: 0 8px;
-            border-radius: 6px; border: 1px solid rgba(197, 93, 39, 0.5); background: white; color: #8E4018;
-            font: 600 12px/1 Lato, sans-serif; cursor: pointer;
+        .glow-prompt-box__helper a {
+            color: #C55D27;
+            font-weight: 600;
+            text-decoration: underline;
+            text-underline-offset: 2px;
+            cursor: pointer;
         }
-        .glow-prompt-box__helper-action:hover { background: #FFEEE3; }
+        .glow-prompt-box__helper a:hover { color: #8E4018; }
 
         /* Mic blocked slash */
         .glow-prompt-box__mic-btn--blocked { position: relative; }
@@ -2716,7 +2720,7 @@ promptBox.addEventListener('glow-prompt-submit', (e) =&gt; {
             clearError();
             if (type === 'validation') {
                 box.classList.add('glow-prompt-box--validation-error');
-                helperText.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5M12 16.5h.01"/></svg>Please enter a prompt to begin.';
+                helperText.innerHTML = 'Please enter a prompt to begin.';
                 // Auto-clear after shake completes
                 setTimeout(function() {
                     box.classList.remove('glow-prompt-box--validation-error');
@@ -2732,7 +2736,7 @@ promptBox.addEventListener('glow-prompt-submit', (e) =&gt; {
                 if (!textarea.value && streamArea.textContent) {
                     textarea.value = streamArea.textContent;
                 }
-                helperText.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5M12 16.5h.01"/></svg>Glow is having a moment. <button type="button" class="glow-prompt-box__helper-action" onclick="triggerRetry()">Retry</button>';
+                helperText.innerHTML = 'Glow is having a moment. <a href="#" onclick="triggerRetry(); return false;">Retry</a>';
                 currentState = 'system-error';
             }
             if (type === 'clear') {
