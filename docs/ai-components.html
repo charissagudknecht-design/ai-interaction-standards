@@ -233,6 +233,9 @@
             box-shadow: 0 0 30px rgba(192, 66, 159, 0.3), 0 8px 40px rgba(0,0,0,0.2);
         }
 
+        .vl-link-card { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 20px; border-radius: 12px; background: linear-gradient(135deg, #FEEEF9 0%, #F8F0FB 60%, #FDEFF0 100%); border: 1px solid rgba(192,66,159,0.12); text-decoration: none; color: #1C1917; font-size: 16px; line-height: 1.5; font-weight: 400; letter-spacing: 0; transition: border-color 150ms ease, transform 150ms ease; }
+        .vl-link-card:hover { border-color: rgba(192,66,159,0.4); transform: translateY(-1px); }
+        .vl-link-card__arrow { font-size: 20px; color: #C0429F; flex: none; }
         /* ===== Rosewood Sparkle inline ===== */
         .glow-sparkle { width: 16px; height: 16px; flex-shrink: 0; vertical-align: middle; }
         .glow-sparkle--sm { width: 14px; height: 14px; }
@@ -284,9 +287,15 @@
             background-position: 200% center;
         }
         .glow-ai-btn--solid:hover {
-            background-color: #D182CD;
-            animation: glow-btn-shimmer 0.6s ease forwards;
+            background: linear-gradient(137deg, #C0429F 0%, #5A2A7A 100%);
         }
+        /* Sparkle tilts on hover, same as the Glow head in the hub header */
+        .glow-ai-btn .glow-sparkle,
+        .glow-rec-card__btn--apply .glow-sparkle {
+            transition: transform 400ms cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .glow-ai-btn:hover .glow-sparkle,
+        .glow-rec-card__btn--apply:hover .glow-sparkle { transform: rotate(12deg) scale(1.08); }
 
         /* Outlined */
         .glow-ai-btn--outlined {
@@ -294,7 +303,11 @@
             border: 1px solid #C0429F;
         }
         .glow-ai-btn--outlined:hover {
-            background: rgba(192, 66, 159, 0.05);
+            border-color: transparent;
+            background:
+                linear-gradient(rgba(192, 66, 159, 0.05), rgba(192, 66, 159, 0.05)) padding-box,
+                linear-gradient(#fff, #fff) padding-box,
+                linear-gradient(137deg, #C0429F 0%, #5A2A7A 100%) border-box;
         }
         .glow-ai-btn--outlined .glow-sparkle path { fill: #C0429F; }
 
@@ -332,24 +345,33 @@
         .chip-demo { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
         .glow-chip {
             display: inline-flex; align-items: center; gap: 5px;
-            padding: 7px 14px; border-radius: 20px;
+            padding: 7px 16px; border-radius: 20px;
             border: 1px solid rgba(192, 66, 159, 0.3);
             background: transparent; color: #C0429F;
             font-size: 13px; font-weight: 600; font-family: Lato, sans-serif;
             cursor: pointer; transition: all 150ms ease;
         }
-        .glow-chip:hover {
-            background: rgba(192, 66, 159, 0.05);
-            border-color: #C0429F;
-        }
-        .glow-chip__sparkle { font-size: 12px; }
+        @property --chip-angle { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
+        @keyframes chip-spin { to { --chip-angle: 360deg; } }
+        /* Hover / active: the prompt box Active Spectrum travels around the stroke */
+        .glow-chip:hover,
         .glow-chip--active {
-            background: rgba(192, 66, 159, 0.08);
-            border-color: #C0429F;
+            border-color: transparent;
+            background:
+                linear-gradient(#fff, #fff) padding-box,
+                conic-gradient(from var(--chip-angle), #C0429F, #E082C0, #FBECD6, #E082C0, #C0429F) border-box;
+            animation: chip-spin 3s linear infinite;
         }
+        @media (prefers-reduced-motion: reduce) { .glow-chip:hover, .glow-chip--active { animation: none; } }
 
         /* ===== Recommendation Cards ===== */
         .rec-card-demo { display: flex; flex-direction: column; gap: 12px; margin: 16px 0; max-width: 480px; }
+        .rec-states { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+        .rec-states__col { display: flex; flex-direction: column; }
+        .rec-states .rec-card-demo { max-width: none; margin: 0; flex: 1; }
+        .rec-states .glow-rec-card { flex: 1; display: flex; flex-direction: column; }
+        .rec-states .glow-rec-card__body { flex: 1; }
+        @media (max-width: 900px) { .rec-states { grid-template-columns: 1fr; } }
         .glow-rec-card {
             background: white;
             border-radius: 10px;
@@ -371,20 +393,21 @@
             display: flex; gap: 8px; justify-content: flex-end;
         }
         .glow-rec-card__btn {
-            padding: 6px 14px; border-radius: 6px;
-            font-size: 12px; font-weight: 600; font-family: Lato, sans-serif;
+            height: 40px; padding: 0 16px; border-radius: 8px;
+            font-size: 14px; font-weight: 600; font-family: Lato, sans-serif; letter-spacing: 0.5px;
             cursor: pointer; transition: all 150ms ease; border: none;
         }
         .glow-rec-card__btn--dismiss {
-            background: transparent; color: #9E9E9E;
-            border: 1px solid rgba(0,0,0,0.1);
+            background: transparent; color: #4A4A4A;
+            border: 1px solid rgba(0,0,0,0.12);
         }
         .glow-rec-card__btn--dismiss:hover { background: rgba(0,0,0,0.03); }
         .glow-rec-card__btn--apply {
             background: #C0429F; color: white;
-            display: flex; align-items: center; gap: 4px;
+            display: flex; align-items: center; gap: 8px;
         }
-        .glow-rec-card__btn--apply:hover { background: #a3377f; }
+        .glow-rec-card__btn--apply .glow-sparkle { width: 18px; height: 18px; }
+        .glow-rec-card__btn--apply:hover { background: linear-gradient(137deg, #C0429F 0%, #5A2A7A 100%); }
 
         /* Applied state */
         .glow-rec-card--applied {
@@ -1449,21 +1472,24 @@
         }
         .copilot-layout__segment--active { font-weight: 600; color: #0a0a0a; }
 
-        /* FAB */
+        /* FAB (matches the hub surface playground) */
         .copilot-fab {
             position: absolute; bottom: 100px; right: 16px; z-index: 10;
-            width: 56px; height: 56px; border-radius: 50%; border: none; cursor: pointer;
-            background: #C0429F;
-            box-shadow: 0 4px 16px rgba(192, 66, 159, 0.35);
+            width: 48px; height: 48px; border-radius: 50%; border: none; cursor: pointer;
+            background: linear-gradient(137deg, #C0429F 0%, #5A2A7A 100%);
+            box-shadow: 0 4px 12px rgba(192,66,159,0.25), 0 0 20px rgba(90,42,122,0.1);
             display: flex; align-items: center; justify-content: center;
-            transition: box-shadow 200ms ease;
+            transition: background 300ms ease, transform 300ms cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 300ms ease;
             color: white;
         }
         .copilot-fab:hover {
-            box-shadow: 0 6px 24px rgba(192, 66, 159, 0.45), 0 0 12px rgba(192, 66, 159, 0.2);
+            background: linear-gradient(137deg, #C0429F 0%, #6E265C 100%);
+            transform: scale(1.08);
+            box-shadow: 0 6px 20px rgba(192,66,159,0.4), 0 0 32px rgba(110,38,92,0.2);
         }
-        .copilot-fab:active { transform: scale(0.9); transition: transform 100ms ease; }
-        .copilot-fab svg, .copilot-fab img { width: 32px; height: 32px; }
+        .copilot-fab:active { transform: scale(0.95); }
+        .copilot-fab svg { width: 24px; height: 24px; transition: transform 300ms ease; }
+        .copilot-fab:hover svg { transform: rotate(8deg); }
 
         /* ===== Full Page Chat ===== */
         .copilot-fullpage {
@@ -1736,7 +1762,7 @@
                                         <div class="glow-prompt-box__toolbar"><button class="glow-prompt-box__plus-btn"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><line x1="10" y1="4" x2="10" y2="16"/><line x1="4" y1="10" x2="16" y2="10"/></svg></button><button class="glow-prompt-box__action-btn" style="display:flex; color:var(--glow-accent);"><svg viewBox="0 0 24 24" fill="none" style="display:block;"><path d="M8 4.75H16C17.7949 4.75 19.25 6.20507 19.25 8V16C19.25 17.7949 17.7949 19.25 16 19.25H8C6.20507 19.25 4.75 17.7949 4.75 16V8C4.75 6.20507 6.20507 4.75 8 4.75Z" stroke="currentColor" stroke-width="1.5"/></svg></button></div>
                                     </div></div>
                                 </div>
-                                <p class="text-body" style="margin-top:8px; font-size:0.8rem;">Rainbow gradient border rotates (2s). Stop icon in accent color. Text streams in.</p>
+                                <p class="text-body" style="margin-top:8px; font-size:0.8rem;">Active Spectrum stroke rotates (2s). Stop icon in accent color. Text streams in.</p>
                             </div>
 
                             <div class="demo-grid__item">
@@ -1750,7 +1776,7 @@
                                         <div class="glow-prompt-box__toolbar"><button class="glow-prompt-box__plus-btn"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><line x1="10" y1="4" x2="10" y2="16"/><line x1="4" y1="10" x2="16" y2="10"/></svg></button><div class="glow-prompt-box__toolbar-right"><div class="glow-prompt-box__waveform" style="display:flex;"><span></span><span></span><span></span><span></span><span></span></div><button class="glow-prompt-box__action-btn" style="display:flex; color:var(--glow-accent);"><svg viewBox="0 0 24 24" fill="none" style="display:block;"><path d="M8 4.75H16C17.7949 4.75 19.25 6.20507 19.25 8V16C19.25 17.7949 17.7949 19.25 16 19.25H8C6.20507 19.25 4.75 17.7949 4.75 16V8C4.75 6.20507 6.20507 4.75 8 4.75Z" stroke="currentColor" stroke-width="1.5"/></svg></button></div></div>
                                     </div></div>
                                 </div>
-                                <p class="text-body" style="margin-top:8px; font-size:0.8rem;">Rainbow border. "I'm listening..." ghost text. Waveform + accent-colored Stop in toolbar.</p>
+                                <p class="text-body" style="margin-top:8px; font-size:0.8rem;">Active Spectrum stroke. "I'm listening..." ghost text. Waveform + accent-colored Stop in toolbar.</p>
                             </div>
                         </div>
 
@@ -1807,7 +1833,7 @@
                             <div class="spec-card__header">
                                 <div>
                                     <h3 class="spec-card__title">Glow Action Buttons</h3>
-                                    <p class="spec-card__desc">Primary triggers for AI actions. Two styles (Solid + Outlined), two sizes (Big + Small), and multi-action variants. Hover activates a white shimmer sweep. Press scales to 0.96x for haptic feedback.</p>
+                                    <p class="spec-card__desc">Primary triggers for AI actions. Two styles (Solid + Outlined), two sizes (Big + Small), and multi-action variants. Hover shifts to the Ruby to Plum gradient and tilts the sparkle. Press scales to 0.96x for haptic feedback.</p>
                                 </div>
                                 <span class="spec-card__badge">Atom</span>
                             </div>
@@ -1825,10 +1851,10 @@
                                         <button class="glow-ai-btn glow-ai-btn--big glow-ai-btn--outlined glow-ai-btn--shadow"><svg class="glow-sparkle" viewBox="0 0 24 24" fill="none"><path d="M14.19 3.45l1.08 2.89a4.5 4.5 0 002.38 2.38l2.9 1.07c.6.22.6 1.07 0 1.29l-2.9 1.07a4.5 4.5 0 00-2.38 2.38l-1.08 2.89c-.22.6-1.07.6-1.29 0l-1.07-2.89a4.5 4.5 0 00-2.39-2.38l-2.9-1.07c-.6-.22-.6-1.07 0-1.29l2.9-1.07a4.5 4.5 0 002.39-2.38l1.07-2.89c.22-.6 1.07-.6 1.29 0z" fill="#C0429F"/><path d="M6.73 14.98l.33.89c.18.5.58.89 1.08 1.08l.89.33c.49.18.49.87 0 1.05l-.89.33c-.5.18-.9.58-1.08 1.08l-.33.89c-.18.49-.87.49-1.05 0l-.33-.89a1.87 1.87 0 00-1.08-1.08l-.89-.33c-.49-.18-.49-.87 0-1.05l.89-.33c.5-.18.9-.58 1.08-1.08l.33-.89c.18-.49.87-.49 1.05 0z" fill="#C0429F"/></svg> Explain</button>
                                         <button class="glow-ai-btn glow-ai-btn--small glow-ai-btn--outlined glow-ai-btn--shadow"><svg class="glow-sparkle glow-sparkle--sm" viewBox="0 0 24 24" fill="none"><path d="M14.19 3.45l1.08 2.89a4.5 4.5 0 002.38 2.38l2.9 1.07c.6.22.6 1.07 0 1.29l-2.9 1.07a4.5 4.5 0 00-2.38 2.38l-1.08 2.89c-.22.6-1.07.6-1.29 0l-1.07-2.89a4.5 4.5 0 00-2.39-2.38l-2.9-1.07c-.6-.22-.6-1.07 0-1.29l2.9-1.07a4.5 4.5 0 002.39-2.38l1.07-2.89c.22-.6 1.07-.6 1.29 0z" fill="#C0429F"/><path d="M6.73 14.98l.33.89c.18.5.58.89 1.08 1.08l.89.33c.49.18.49.87 0 1.05l-.89.33c-.5.18-.9.58-1.08 1.08l-.33.89c-.18.49-.87.49-1.05 0l-.33-.89a1.87 1.87 0 00-1.08-1.08l-.89-.33c-.49-.18-.49-.87 0-1.05l.89-.33c.5-.18.9-.58 1.08-1.08l.33-.89c.18-.49.87-.49 1.05 0z" fill="#C0429F"/></svg> Insert</button>
                                         <div class="glow-ai-btn-group">
-                                            <button class="glow-ai-btn glow-ai-btn--big glow-ai-btn--outlined glow-ai-btn--shadow"><svg class="glow-sparkle" viewBox="0 0 24 24" fill="none"><path d="M14.19 3.45l1.08 2.89a4.5 4.5 0 002.38 2.38l2.9 1.07c.6.22.6 1.07 0 1.29l-2.9 1.07a4.5 4.5 0 00-2.38 2.38l-1.08 2.89c-.22.6-1.07.6-1.29 0l-1.07-2.89a4.5 4.5 0 00-2.39-2.38l-2.9-1.07c-.6-.22-.6-1.07 0-1.29l2.9-1.07a4.5 4.5 0 002.39-2.38l1.07-2.89c.22-.6 1.07-.6 1.29 0z" fill="#C0429F"/></svg> Re-run</button>
+                                            <button class="glow-ai-btn glow-ai-btn--big glow-ai-btn--outlined glow-ai-btn--shadow"><svg class="glow-sparkle" viewBox="0 0 24 24" fill="none"><path d="M14.19 3.45l1.08 2.89a4.5 4.5 0 002.38 2.38l2.9 1.07c.6.22.6 1.07 0 1.29l-2.9 1.07a4.5 4.5 0 00-2.38 2.38l-1.08 2.89c-.22.6-1.07.6-1.29 0l-1.07-2.89a4.5 4.5 0 00-2.39-2.38l-2.9-1.07c-.6-.22-.6-1.07 0-1.29l2.9-1.07a4.5 4.5 0 002.39-2.38l1.07-2.89c.22-.6 1.07-.6 1.29 0z" fill="#C0429F"/><path d="M6.73 14.98l.33.89c.18.5.58.89 1.08 1.08l.89.33c.49.18.49.87 0 1.05l-.89.33c-.5.18-.9.58-1.08 1.08l-.33.89c-.18.49-.87.49-1.05 0l-.33-.89a1.87 1.87 0 00-1.08-1.08l-.89-.33c-.49-.18-.49-.87 0-1.05l.89-.33c.5-.18.9-.58 1.08-1.08l.33-.89c.18-.49.87-.49 1.05 0z" fill="#C0429F"/></svg> Re-run</button>
                                             <button class="glow-ai-btn glow-ai-btn--big glow-ai-btn--outlined glow-ai-btn--shadow">Undo</button>
                                         </div>
-                                        <button class="glow-ai-btn glow-ai-btn--big glow-ai-btn--outlined glow-ai-btn--shadow"><svg class="glow-sparkle" viewBox="0 0 24 24" fill="none"><path d="M14.19 3.45l1.08 2.89a4.5 4.5 0 002.38 2.38l2.9 1.07c.6.22.6 1.07 0 1.29l-2.9 1.07a4.5 4.5 0 00-2.38 2.38l-1.08 2.89c-.22.6-1.07.6-1.29 0l-1.07-2.89a4.5 4.5 0 00-2.39-2.38l-2.9-1.07c-.6-.22-.6-1.07 0-1.29l2.9-1.07a4.5 4.5 0 002.39-2.38l1.07-2.89c.22-.6 1.07-.6 1.29 0z" fill="#C0429F"/></svg> More Actions <span class="glow-ai-btn__chevron">&#9662;</span></button>
+                                        <button class="glow-ai-btn glow-ai-btn--big glow-ai-btn--outlined glow-ai-btn--shadow"><svg class="glow-sparkle" viewBox="0 0 24 24" fill="none"><path d="M14.19 3.45l1.08 2.89a4.5 4.5 0 002.38 2.38l2.9 1.07c.6.22.6 1.07 0 1.29l-2.9 1.07a4.5 4.5 0 00-2.38 2.38l-1.08 2.89c-.22.6-1.07.6-1.29 0l-1.07-2.89a4.5 4.5 0 00-2.39-2.38l-2.9-1.07c-.6-.22-.6-1.07 0-1.29l2.9-1.07a4.5 4.5 0 002.39-2.38l1.07-2.89c.22-.6 1.07-.6 1.29 0z" fill="#C0429F"/><path d="M6.73 14.98l.33.89c.18.5.58.89 1.08 1.08l.89.33c.49.18.49.87 0 1.05l-.89.33c-.5.18-.9.58-1.08 1.08l-.33.89c-.18.49-.87.49-1.05 0l-.33-.89a1.87 1.87 0 00-1.08-1.08l-.89-.33c-.49-.18-.49-.87 0-1.05l.89-.33c.5-.18.9-.58 1.08-1.08l.33-.89c.18-.49.87-.49 1.05 0z" fill="#C0429F"/></svg> More Actions <span class="glow-ai-btn__chevron">&#9662;</span></button>
                                     </div>
                                 </div>
                                 <div>
@@ -1858,7 +1884,8 @@
                                     <thead><tr><th>State</th><th>Solid</th><th>Outlined</th></tr></thead>
                                     <tbody>
                                         <tr><td>Default</td><td>BG <code>#C0429F</code>, Text white</td><td>Border <code>#C0429F</code>, Text <code>#0A0A0A</code></td></tr>
-                                        <tr><td>Hover</td><td>BG <code>#D182CD</code> + white shimmer sweep</td><td>BG <code>rgba(192,66,159,0.05)</code></td></tr>
+                                        <tr><td>Hover</td><td>Ruby to Plum gradient <code>#C0429F &rarr; #5A2A7A</code></td><td>Ruby to Plum gradient stroke</td></tr>
+                                        <tr><td>Sparkle on hover</td><td colspan="2">Tilts 12&deg; and grows to 1.08x, like the Glow head</td></tr>
                                         <tr><td>Active/Pressed</td><td colspan="2"><code>transform: scale(0.96)</code> for 100ms</td></tr>
                                         <tr><td>Processing</td><td colspan="2">Sparkle icon pulses (0.8x→1.1x), <code>opacity: 0.85</code></td></tr>
                                     </tbody>
@@ -1870,7 +1897,7 @@
                             <div class="spec-card__header">
                                 <div>
                                     <h3 class="spec-card__title">Suggestion Chips</h3>
-                                    <p class="spec-card__desc">Low-friction triggers that help users "speak" to Glow without typing. Ghost Ruby style with Sparkle prefix. Maximum 4 per context.</p>
+                                    <p class="spec-card__desc">Low-friction triggers that help users "speak" to Glow without typing. Ghost Ruby style, no icon. On hover the Active Spectrum travels around the stroke. Maximum 4 per context.</p>
                                 </div>
                                 <span class="spec-card__badge">Atom</span>
                             </div>
@@ -1878,17 +1905,17 @@
                                 <div>
                                     <h4 style="font-size:12px; font-weight:600; color:#5f5f5f; text-transform:uppercase; letter-spacing:0.5px; margin:0 0 10px;">Default</h4>
                                     <div class="chip-demo">
-                                        <button class="glow-chip"><svg class="glow-sparkle glow-sparkle--sm" viewBox="0 0 24 24" fill="none"><path d="M14.19 3.45l1.08 2.89a4.5 4.5 0 002.38 2.38l2.9 1.07c.6.22.6 1.07 0 1.29l-2.9 1.07a4.5 4.5 0 00-2.38 2.38l-1.08 2.89c-.22.6-1.07.6-1.29 0l-1.07-2.89a4.5 4.5 0 00-2.39-2.38l-2.9-1.07c-.6-.22-.6-1.07 0-1.29l2.9-1.07a4.5 4.5 0 002.39-2.38l1.07-2.89c.22-.6 1.07-.6 1.29 0z" fill="#C0429F"/><path d="M6.73 14.98l.33.89c.18.5.58.89 1.08 1.08l.89.33c.49.18.49.87 0 1.05l-.89.33c-.5.18-.9.58-1.08 1.08l-.33.89c-.18.49-.87.49-1.05 0l-.33-.89a1.87 1.87 0 00-1.08-1.08l-.89-.33c-.49-.18-.49-.87 0-1.05l.89-.33c.5-.18.9-.58 1.08-1.08l.33-.89c.18-.49.87-.49 1.05 0z" fill="#C0429F"/></svg> Best channel</button>
-                                        <button class="glow-chip"><svg class="glow-sparkle glow-sparkle--sm" viewBox="0 0 24 24" fill="none"><path d="M14.19 3.45l1.08 2.89a4.5 4.5 0 002.38 2.38l2.9 1.07c.6.22.6 1.07 0 1.29l-2.9 1.07a4.5 4.5 0 00-2.38 2.38l-1.08 2.89c-.22.6-1.07.6-1.29 0l-1.07-2.89a4.5 4.5 0 00-2.39-2.38l-2.9-1.07c-.6-.22-.6-1.07 0-1.29l2.9-1.07a4.5 4.5 0 002.39-2.38l1.07-2.89c.22-.6 1.07-.6 1.29 0z" fill="#C0429F"/><path d="M6.73 14.98l.33.89c.18.5.58.89 1.08 1.08l.89.33c.49.18.49.87 0 1.05l-.89.33c-.5.18-.9.58-1.08 1.08l-.33.89c-.18.49-.87.49-1.05 0l-.33-.89a1.87 1.87 0 00-1.08-1.08l-.89-.33c-.49-.18-.49-.87 0-1.05l.89-.33c.5-.18.9-.58 1.08-1.08l.33-.89c.18-.49.87-.49 1.05 0z" fill="#C0429F"/></svg> Suggest audience</button>
-                                        <button class="glow-chip"><svg class="glow-sparkle glow-sparkle--sm" viewBox="0 0 24 24" fill="none"><path d="M14.19 3.45l1.08 2.89a4.5 4.5 0 002.38 2.38l2.9 1.07c.6.22.6 1.07 0 1.29l-2.9 1.07a4.5 4.5 0 00-2.38 2.38l-1.08 2.89c-.22.6-1.07.6-1.29 0l-1.07-2.89a4.5 4.5 0 00-2.39-2.38l-2.9-1.07c-.6-.22-.6-1.07 0-1.29l2.9-1.07a4.5 4.5 0 002.39-2.38l1.07-2.89c.22-.6 1.07-.6 1.29 0z" fill="#C0429F"/><path d="M6.73 14.98l.33.89c.18.5.58.89 1.08 1.08l.89.33c.49.18.49.87 0 1.05l-.89.33c-.5.18-.9.58-1.08 1.08l-.33.89c-.18.49-.87.49-1.05 0l-.33-.89a1.87 1.87 0 00-1.08-1.08l-.89-.33c-.49-.18-.49-.87 0-1.05l.89-.33c.5-.18.9-.58 1.08-1.08l.33-.89c.18-.49.87-.49 1.05 0z" fill="#C0429F"/></svg> Write subject line</button>
-                                        <button class="glow-chip"><svg class="glow-sparkle glow-sparkle--sm" viewBox="0 0 24 24" fill="none"><path d="M14.19 3.45l1.08 2.89a4.5 4.5 0 002.38 2.38l2.9 1.07c.6.22.6 1.07 0 1.29l-2.9 1.07a4.5 4.5 0 00-2.38 2.38l-1.08 2.89c-.22.6-1.07.6-1.29 0l-1.07-2.89a4.5 4.5 0 00-2.39-2.38l-2.9-1.07c-.6-.22-.6-1.07 0-1.29l2.9-1.07a4.5 4.5 0 002.39-2.38l1.07-2.89c.22-.6 1.07-.6 1.29 0z" fill="#C0429F"/><path d="M6.73 14.98l.33.89c.18.5.58.89 1.08 1.08l.89.33c.49.18.49.87 0 1.05l-.89.33c-.5.18-.9.58-1.08 1.08l-.33.89c-.18.49-.87.49-1.05 0l-.33-.89a1.87 1.87 0 00-1.08-1.08l-.89-.33c-.49-.18-.49-.87 0-1.05l.89-.33c.5-.18.9-.58 1.08-1.08l.33-.89c.18-.49.87-.49 1.05 0z" fill="#C0429F"/></svg> Optimize timing</button>
+                                        <button class="glow-chip">Best channel</button>
+                                        <button class="glow-chip">Suggest audience</button>
+                                        <button class="glow-chip">Write subject line</button>
+                                        <button class="glow-chip">Optimize timing</button>
                                     </div>
                                 </div>
                                 <div>
                                     <h4 style="font-size:12px; font-weight:600; color:#5f5f5f; text-transform:uppercase; letter-spacing:0.5px; margin:0 0 10px;">Hover / Active</h4>
                                     <div class="chip-demo">
-                                        <button class="glow-chip glow-chip--active"><svg class="glow-sparkle glow-sparkle--sm" viewBox="0 0 24 24" fill="none"><path d="M14.19 3.45l1.08 2.89a4.5 4.5 0 002.38 2.38l2.9 1.07c.6.22.6 1.07 0 1.29l-2.9 1.07a4.5 4.5 0 00-2.38 2.38l-1.08 2.89c-.22.6-1.07.6-1.29 0l-1.07-2.89a4.5 4.5 0 00-2.39-2.38l-2.9-1.07c-.6-.22-.6-1.07 0-1.29l2.9-1.07a4.5 4.5 0 002.39-2.38l1.07-2.89c.22-.6 1.07-.6 1.29 0z" fill="#C0429F"/><path d="M6.73 14.98l.33.89c.18.5.58.89 1.08 1.08l.89.33c.49.18.49.87 0 1.05l-.89.33c-.5.18-.9.58-1.08 1.08l-.33.89c-.18.49-.87.49-1.05 0l-.33-.89a1.87 1.87 0 00-1.08-1.08l-.89-.33c-.49-.18-.49-.87 0-1.05l.89-.33c.5-.18.9-.58 1.08-1.08l.33-.89c.18-.49.87-.49 1.05 0z" fill="#C0429F"/></svg> Best channel</button>
-                                        <button class="glow-chip"><svg class="glow-sparkle glow-sparkle--sm" viewBox="0 0 24 24" fill="none"><path d="M14.19 3.45l1.08 2.89a4.5 4.5 0 002.38 2.38l2.9 1.07c.6.22.6 1.07 0 1.29l-2.9 1.07a4.5 4.5 0 00-2.38 2.38l-1.08 2.89c-.22.6-1.07.6-1.29 0l-1.07-2.89a4.5 4.5 0 00-2.39-2.38l-2.9-1.07c-.6-.22-.6-1.07 0-1.29l2.9-1.07a4.5 4.5 0 002.39-2.38l1.07-2.89c.22-.6 1.07-.6 1.29 0z" fill="#C0429F"/><path d="M6.73 14.98l.33.89c.18.5.58.89 1.08 1.08l.89.33c.49.18.49.87 0 1.05l-.89.33c-.5.18-.9.58-1.08 1.08l-.33.89c-.18.49-.87.49-1.05 0l-.33-.89a1.87 1.87 0 00-1.08-1.08l-.89-.33c-.49-.18-.49-.87 0-1.05l.89-.33c.5-.18.9-.58 1.08-1.08l.33-.89c.18-.49.87-.49 1.05 0z" fill="#C0429F"/></svg> Suggest audience</button>
+                                        <button class="glow-chip glow-chip--active">Best channel</button>
+                                        <button class="glow-chip">Suggest audience</button>
                                     </div>
                                 </div>
                             </div>
@@ -1898,9 +1925,8 @@
                                     <tbody>
                                         <tr><td>Border</td><td>1px solid Ruby Berry @ 30%</td><td><code>rgba(192, 66, 159, 0.3)</code></td></tr>
                                         <tr><td>Text</td><td>Ruby Berry, Semi-bold</td><td><code>#C0429F</code>, 600</td></tr>
-                                        <tr><td>Icon</td><td>Sparkle prefix, 12px</td><td>Glow Sparkle (Attribution)</td></tr>
-                                        <tr><td>Hover fill</td><td>5% Ruby Berry</td><td><code>rgba(192, 66, 159, 0.05)</code></td></tr>
-                                        <tr><td>Padding</td><td>7px 14px</td><td>&mdash;</td></tr>
+                                                                                <tr><td>Hover / active</td><td>Active Spectrum stroke, 3s spin</td><td><code>#C0429F &rarr; #E082C0 &rarr; #FBECD6</code></td></tr>
+                                        <tr><td>Padding</td><td>7px 16px</td><td>&mdash;</td></tr>
                                         <tr><td>Radius</td><td>20px (pill)</td><td>&mdash;</td></tr>
                                         <tr><td>Max count</td><td>4 per context</td><td>&mdash;</td></tr>
                                     </tbody>
@@ -1917,21 +1943,22 @@
                                 <span class="spec-card__badge spec-card__badge--ready">Ready</span>
                             </div>
                             <div class="spec-card__stage" style="flex-direction:column; align-items:stretch; gap:20px;">
-                                <div>
+<div class="rec-states">
+                                    <div class="rec-states__col">
                                     <h4 style="font-size:12px; font-weight:600; color:#5f5f5f; text-transform:uppercase; letter-spacing:0.5px; margin:0 0 10px;">Pending</h4>
                                     <div class="rec-card-demo">
                                         <div class="glow-rec-card">
                                             <div class="glow-rec-card__header">Extend Shift Coverage</div>
-                                            <div class="glow-rec-card__body">Adding 2 hours to the afternoon shift would cover the 2&ndash;4 PM peak demand. Historically, this window accounts for 34% of walk-in revenue.</div>
+                                            <div class="glow-rec-card__body">Adding 2 hours to the afternoon shift would cover the 2&ndash;4 PM peak demand.</div>
                                             <div class="glow-rec-card__actions">
                                                 <button class="glow-rec-card__btn glow-rec-card__btn--dismiss">Dismiss</button>
-                                                <button class="glow-rec-card__btn glow-rec-card__btn--apply"><svg class="glow-sparkle glow-sparkle--sm" viewBox="0 0 24 24" fill="none" style="vertical-align:middle;"><path d="M14.19 3.45l1.08 2.89a4.5 4.5 0 002.38 2.38l2.9 1.07c.6.22.6 1.07 0 1.29l-2.9 1.07a4.5 4.5 0 00-2.38 2.38l-1.08 2.89c-.22.6-1.07.6-1.29 0l-1.07-2.89a4.5 4.5 0 00-2.39-2.38l-2.9-1.07c-.6-.22-.6-1.07 0-1.29l2.9-1.07a4.5 4.5 0 002.39-2.38l1.07-2.89c.22-.6 1.07-.6 1.29 0z" fill="white"/></svg> Apply</button>
+                                                <button class="glow-rec-card__btn glow-rec-card__btn--apply"><svg class="glow-sparkle glow-sparkle--sm" viewBox="0 0 24 24" fill="none" style="vertical-align:middle;"><path d="M14.19 3.45l1.08 2.89a4.5 4.5 0 002.38 2.38l2.9 1.07c.6.22.6 1.07 0 1.29l-2.9 1.07a4.5 4.5 0 00-2.38 2.38l-1.08 2.89c-.22.6-1.07.6-1.29 0l-1.07-2.89a4.5 4.5 0 00-2.39-2.38l-2.9-1.07c-.6-.22-.6-1.07 0-1.29l2.9-1.07a4.5 4.5 0 002.39-2.38l1.07-2.89c.22-.6 1.07-.6 1.29 0z" fill="white"/><path d="M6.73 14.98l.33.89c.18.5.58.89 1.08 1.08l.89.33c.49.18.49.87 0 1.05l-.89.33c-.5.18-.9.58-1.08 1.08l-.33.89c-.18.49-.87.49-1.05 0l-.33-.89a1.87 1.87 0 00-1.08-1.08l-.89-.33c-.49-.18-.49-.87 0-1.05l.89-.33c.5-.18.9-.58 1.08-1.08l.33-.89c.18-.49.87-.49 1.05 0z" fill="white"/></svg> Apply</button>
                                             </div>
                                         </div>
                                     </div>
                                 </div>
-                                <div style="display:flex; gap:20px; flex-wrap:wrap;">
-                                    <div style="flex:1; min-width:220px;">
+
+                                    <div class="rec-states__col">
                                         <h4 style="font-size:12px; font-weight:600; color:#5f5f5f; text-transform:uppercase; letter-spacing:0.5px; margin:0 0 10px;">Applied</h4>
                                         <div class="rec-card-demo">
                                             <div class="glow-rec-card glow-rec-card--applied">
@@ -1943,7 +1970,7 @@
                                             </div>
                                         </div>
                                     </div>
-                                    <div style="flex:1; min-width:220px;">
+                                    <div class="rec-states__col">
                                         <h4 style="font-size:12px; font-weight:600; color:#5f5f5f; text-transform:uppercase; letter-spacing:0.5px; margin:0 0 10px;">Dismissed</h4>
                                         <div class="rec-card-demo">
                                             <div class="glow-rec-card glow-rec-card--dismissed">
@@ -1999,7 +2026,7 @@
                                 <ul class="do-dont__list">
                                     <li>Use cards for simple navigation tasks (use chips)</li>
                                     <li>Show more than 4 chips — causes decision paralysis</li>
-                                    <li>Use chips without the Sparkle prefix</li>
+                                    <li>Put a sparkle on chips (save it for action buttons)</li>
                                     <li>Auto-dismiss cards without user action</li>
                                     <li>Mix chip and card styles in the same row</li>
                                 </ul>
@@ -2026,28 +2053,28 @@
                             <div class="spec-card__header">
                                 <div>
                                     <h3 class="spec-card__title">Glow FAB</h3>
-                                    <p class="spec-card__desc">The primary global entry point for Glow on mobile and in collapsed product views. A persistent 56px ruby circle with the Glow mark icon at rest, it breathes gently to signal availability without demanding attention.</p>
+                                    <p class="spec-card__desc">The global entry point for the Copilot sidebar on mobile and collapsed product views. A 48px circle in the Ruby to Plum gradient with the white sparkle. On hover it grows slightly and the sparkle tilts.</p>
                                 </div>
                                 <span class="spec-card__badge spec-card__badge--ready">Ready</span>
                             </div>
                             <div class="spec-card__stage">
                                 <div style="position:relative; background:#f0f2f7; border-radius:12px; height:200px; overflow:hidden; border:1px solid rgba(40,30,20,0.06); width:100%;">
-                                    <!-- Fake product chrome -->
-                                    <div style="position:absolute;top:0;left:0;right:0;height:44px;background:white;border-bottom:1px solid rgba(0,0,0,0.08);display:flex;align-items:center;padding:0 16px;gap:8px;">
-                                        <div style="width:6px;height:6px;border-radius:50%;background:#edeff5;"></div>
-                                        <div style="width:80px;height:8px;border-radius:4px;background:#edeff5;"></div>
+                                    <!-- Product chrome, same as the hub -->
+                                    <div style="position:absolute;top:0;left:0;right:0;height:44px;background:white;border-bottom:1px solid rgba(0,0,0,0.08);display:flex;align-items:center;padding:0 16px;gap:10px;font-family:Lato,sans-serif;">
+                                        <span style="font-size:14px;font-weight:700;color:#003171;">Rosewood</span>
+                                        <span style="font-size:13px;color:#9E9E9E;">Sample Salon &ndash; Example City</span>
                                         <div style="flex:1;"></div>
-                                        <div style="width:24px;height:24px;border-radius:50%;background:#edeff5;"></div>
+                                        <div style="width:28px;height:28px;border-radius:50%;background:#edeff5;"></div>
+                                        <div style="width:28px;height:28px;border-radius:50%;background:#edeff5;"></div>
                                     </div>
-                                    <div style="position:absolute;top:60px;left:16px;right:16px;">
-                                        <div style="width:140px;height:10px;border-radius:5px;background:#dde1ea;margin-bottom:8px;"></div>
-                                        <div style="width:200px;height:8px;border-radius:4px;background:#dde1ea;opacity:0.6;"></div>
+                                    <div style="position:absolute;top:60px;left:16px;display:flex;gap:12px;">
+                                        <div style="width:150px;height:64px;border-radius:10px;background:white;"></div>
+                                        <div style="width:150px;height:64px;border-radius:10px;background:white;"></div>
+                                        <div style="width:150px;height:64px;border-radius:10px;background:white;"></div>
                                     </div>
                                     <!-- The actual FAB -->
-                                    <button class="copilot-fab" style="position:absolute;bottom:20px;right:20px;" aria-label="Open Glow">
-                                        <img class="glow-head-breath" src="images/glow-head-white.svg" width="32" height="32" alt="Glow">
-                                    </button>
-                                    <div style="position:absolute;bottom:8px;right:84px;font-size:11px;color:#9ca3af;font-family:Lato,sans-serif;">← hover me</div>
+                                    <button class="copilot-fab" style="position:absolute;top:60px;right:16px;bottom:auto;" aria-label="Open Glow"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M14.19 3.45l1.08 2.89a4.5 4.5 0 002.38 2.38l2.9 1.07c.6.22.6 1.07 0 1.29l-2.9 1.07a4.5 4.5 0 00-2.38 2.38l-1.08 2.89c-.22.6-1.07.6-1.29 0l-1.07-2.89a4.5 4.5 0 00-2.39-2.38l-2.9-1.07c-.6-.22-.6-1.07 0-1.29l2.9-1.07a4.5 4.5 0 002.39-2.38l1.07-2.89c.22-.6 1.07-.6 1.29 0z" fill="white"/><path d="M6.73 14.98l.33.89c.18.5.58.89 1.08 1.08l.89.33c.49.18.49.87 0 1.05l-.89.33c-.5.18-.9.58-1.08 1.08l-.33.89c-.18.49-.87.49-1.05 0l-.33-.89a1.87 1.87 0 00-1.08-1.08l-.89-.33c-.49-.18-.49-.87 0-1.05l.89-.33c.5-.18.9-.58 1.08-1.08l.33-.89c.18-.49.87-.49 1.05 0z" fill="white"/></svg></button>
+                                    <div style="position:absolute;top:76px;right:76px;font-size:11px;color:#9ca3af;font-family:Lato,sans-serif;">hover me →</div>
                                 </div>
                             </div>
                             <div class="spec-card__specs">
@@ -2055,23 +2082,24 @@
                                 <table class="properties-table">
                                     <thead><tr><th>Property</th><th>Value</th><th>Token</th></tr></thead>
                                     <tbody>
-                                        <tr><td>Size</td><td>56 × 56px</td><td><code>--glow-fab-size: 56px</code></td></tr>
+                                        <tr><td>Size</td><td>48 × 48px</td><td><code>--glow-fab-size: 48px</code></td></tr>
                                         <tr><td>Border Radius</td><td>50% (circle)</td><td>&mdash;</td></tr>
-                                        <tr><td>Background</td><td>Ruby Berry</td><td><code>#C0429F</code></td></tr>
-                                        <tr><td>Icon</td><td>Glow mark White, 32px</td><td><code>glow-head-white.svg</code></td></tr>
-                                        <tr><td>Shadow</td><td>0 4px 16px rgba(192,66,159,0.35)</td><td><code>--glow-fab-shadow</code></td></tr>
-                                        <tr><td>Hover shadow</td><td>0 6px 24px rgba(192,66,159,0.5)</td><td>&mdash;</td></tr>
-                                        <tr><td>Placement</td><td>Bottom-right, 16px from edges</td><td>&mdash;</td></tr>
+                                        <tr><td>Background</td><td>Ruby to Plum gradient, 137&deg;</td><td><code>#C0429F &rarr; #5A2A7A</code></td></tr>
+                                        <tr><td>Icon</td><td>Glow sparkle, white, 24px</td><td><code>glow-sparkle.svg</code></td></tr>
+                                        <tr><td>Shadow</td><td>0 4px 12px rgba(192,66,159,0.25)</td><td><code>--glow-fab-shadow</code></td></tr>
+                                        <tr><td>Hover</td><td>Gradient deepens to Dark Berry, shadow grows</td><td><code>#C0429F &rarr; #6E265C</code></td></tr>
+                                        <tr><td>Placement</td><td>Top-right of the content area, 16px from edges</td><td>&mdash;</td></tr>
                                         <tr><td>Min clear zone</td><td>16px from any other UI element</td><td>&mdash;</td></tr>
                                     </tbody>
                                 </table>
-                                <p class="spec-card__specs-label">Behaviour &amp; Animation</p>
+                                <p class="spec-card__specs-label">Behavior &amp; Animation</p>
                                 <table class="properties-table">
                                     <thead><tr><th>Interaction</th><th>Spec</th><th>Applied to</th></tr></thead>
                                     <tbody>
-                                        <tr><td>Idle breath</td><td><code>scale(1.0 → 1.05 → 1.0)</code>, 4s ease-in-out ∞</td><td>Glow mark icon only</td></tr>
-                                        <tr><td>Hover</td><td>Animation paused · <code>rotate(15deg)</code> · <code>brightness(1.1)</code> · shadow deepens</td><td>Glow mark icon</td></tr>
-                                        <tr><td>Press (active)</td><td><code>scale(0.9)</code> for 100ms, then spring back</td><td>Glow mark icon</td></tr>
+                                        <tr><td>Hover</td><td><code>scale(1.08)</code> with spring easing, 300ms</td><td>Button</td></tr>
+                                        <tr><td>Hover icon</td><td><code>rotate(8deg)</code>, 300ms ease</td><td>Sparkle</td></tr>
+                                        <tr><td>Press (active)</td><td><code>scale(0.95)</code></td><td>Button</td></tr>
+                                        <tr><td>Copilot opens</td><td>Fades out and shrinks to <code>scale(0.6)</code>, 250ms</td><td>Button</td></tr>
                                         <tr><td>Appears</td><td><code>scale(0 → 1)</code> + <code>opacity(0 → 1)</code>, 250ms ease-out</td><td>Button container</td></tr>
                                         <tr><td>Dismisses</td><td><code>scale(1 → 0)</code> + <code>opacity(1 → 0)</code>, 200ms ease-in</td><td>Button container</td></tr>
                                     </tbody>
@@ -2081,9 +2109,9 @@
                                     <div class="do-dont__col do-dont__col--dont">
                                         <span class="do-dont__badge" role="img" aria-label="Don't"><svg class="ic" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></span>
                                         <ul class="do-dont__list">
-                                            <li>Change the FAB colour or use a non-ruby background</li>
+                                            <li>Swap the gradient for a flat color</li>
                                             <li>Place FAB on top of navigation bars or CTAs</li>
-                                            <li>Resize the FAB below 56px</li>
+                                            <li>Resize the FAB below 48px</li>
                                             <li>Use a text label inside the FAB</li>
                                             <li>Show more than one FAB on a screen</li>
                                         </ul>
@@ -2091,11 +2119,11 @@
                                     <div class="do-dont__col do-dont__col--do">
                                         <span class="do-dont__badge" role="img" aria-label="Do"><svg class="ic" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
                                         <ul class="do-dont__list">
-                                            <li>Always place bottom-right with 16px clearance</li>
-                                            <li>Use the white Glow mark icon on the ruby background</li>
-                                            <li>Animate the icon only — not the container</li>
+                                            <li>Place it top-right of the content with 16px clearance</li>
+                                            <li>Use the white sparkle on the Ruby to Plum gradient</li>
+                                            <li>Keep motion small: a slight grow and sparkle tilt</li>
                                             <li>Hide the FAB when Glow is open/expanded</li>
-                                            <li>Maintain a minimum 56px tap target</li>
+                                            <li>Keep at least a 48px tap target</li>
                                         </ul>
                                     </div>
                                 </div>
@@ -2112,7 +2140,7 @@
                             </div>
                             <div class="spec-card__stage" style="flex-direction:column; align-items:stretch; gap:24px;">
                                 <div>
-                                    <h4 style="font-size:12px; font-weight:600; color:#5f5f5f; text-transform:uppercase; letter-spacing:0.5px; margin:0 0 10px;">Colour Variants</h4>
+                                    <h4 style="font-size:12px; font-weight:600; color:#5f5f5f; text-transform:uppercase; letter-spacing:0.5px; margin:0 0 10px;">Color Variants</h4>
                                     <div style="display:flex;gap:16px;flex-wrap:wrap;">
                                         <!-- Black on white -->
                                         <div style="background:#ffffff;border:1px solid rgba(40,30,20,0.08);border-radius:12px;padding:24px 32px;display:flex;flex-direction:column;align-items:center;gap:12px;flex:1;min-width:140px;">
@@ -2173,9 +2201,9 @@
                                         <tr><td>Minimum size</td><td>32px — never smaller</td></tr>
                                         <tr><td>Variants</td><td>Black · Ruby Berry · White</td></tr>
                                         <tr><td>File format</td><td>SVG (3 source files per variant)</td></tr>
-                                        <tr><td>Eye fill</td><td>Always white regardless of body colour</td></tr>
+                                        <tr><td>Eye fill</td><td>Always white regardless of body color</td></tr>
                                         <tr><td>Breath animation</td><td>Applied via <code>.glow-head-breath</code> class</td></tr>
-                                        <tr><td>Placement in nav</td><td>Right side, vertically centred, 8px from other icons</td></tr>
+                                        <tr><td>Placement in nav</td><td>Right side, vertically centered, 8px from other icons</td></tr>
                                         <tr><td>Placement in panel</td><td>Panel topbar left, 28–32px size</td></tr>
                                     </tbody>
                                 </table>
@@ -2205,530 +2233,189 @@
                         </div>
                     </section>
 
-                    <!-- ===== Persona Dropdown ===== -->
+                    <!-- ===== Persona Menu ===== -->
                     <section id="persona-dropdown" class="section">
-                        <h2 class="heading-2">Persona Dropdown</h2>
-                        <p class="text-body">The global AI Command Center, triggered by clicking the 32px Glow mark in the product header. Anchors below-right of the icon and houses recent activity, AI preferences, and global utilities — giving users full control of Glow in one place.</p>
+                        <h2 class="heading-2">Persona Menu</h2>
+                        <p class="text-body">The Glow mark in a panel header opens Glow's menu: new chat, history, prompts and saved work. It's the same drawer used on every surface in the hub playground.</p>
 
                         <style>
-                            /* ===== Persona Dropdown Component ===== */
-                            .persona-demo-wrap {
-                                position: relative;
-                                background: #f0f2f7;
-                                border-radius: 12px;
-                                padding: 0;
-                                border: 1px solid rgba(0,0,0,0.06);
-                                overflow: visible;
-                                margin-bottom: 32px;
-                            }
-                            .persona-demo-topbar {
-                                background: #fff;
-                                border-bottom: 1px solid rgba(0,0,0,0.08);
-                                border-radius: 12px 12px 0 0;
-                                height: 48px;
-                                display: flex;
-                                align-items: center;
-                                padding: 0 20px;
-                                gap: 12px;
-                            }
-                            .persona-demo-topbar__logo {
-                                font-size: 13px;
-                                font-weight: 700;
-                                color: #1a3a5c;
+                            /* ===== Persona Menu (matches the hub surface playground) ===== */
+                            .pm-frame {
+                                position: relative; display: flex; height: 380px; width: 100%;
+                                border-radius: 12px; overflow: hidden;
+                                border: 1px solid rgba(40,30,20,0.06); background: #f0f2f7;
                                 font-family: Lato, sans-serif;
-                                letter-spacing: -0.3px;
                             }
-                            .persona-demo-topbar__spacer { flex: 1; }
-                            .persona-demo-topbar__icon {
-                                width: 28px;
-                                height: 28px;
-                                border-radius: 50%;
-                                background: #edeff5;
-                                display: flex;
-                                align-items: center;
-                                justify-content: center;
+                            .pm-main { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+                            .pm-topbar {
+                                height: 48px; background: #fff; border-bottom: 1px solid rgba(0,0,0,0.08);
+                                display: flex; align-items: center; gap: 10px; padding: 0 16px;
                             }
-                            .persona-trigger-btn {
-                                background: none;
-                                border: none;
-                                padding: 4px;
-                                cursor: pointer;
-                                border-radius: 50%;
-                                display: flex;
-                                align-items: center;
-                                justify-content: center;
-                                transition: background 150ms ease;
-                                position: relative;
+                            .pm-topbar__logo { font-size: 14px; font-weight: 700; color: #003171; }
+                            .pm-topbar__loc { font-size: 13px; color: #9E9E9E; }
+                            .pm-topbar__spacer { flex: 1; }
+                            .pm-topbar__dot { width: 28px; height: 28px; border-radius: 50%; background: #edeff5; }
+                            .pm-body { flex: 1; padding: 16px; display: flex; gap: 12px; align-items: flex-start; }
+                            .pm-body__card { flex: 1; height: 72px; border-radius: 10px; background: #fff; }
+                            /* Glow mark: Deep Plum at rest, Ruby to Plum gradient on hover, same as the hub header */
+                            .pm-glow {
+                                width: 28px; height: 28px; padding: 0; border: none; cursor: pointer; flex: none;
+                                background: #5A2A7A;
+                                -webkit-mask: url("images/glow-head-ruby.svg") center / contain no-repeat;
+                                mask: url("images/glow-head-ruby.svg") center / contain no-repeat;
+                                transition: transform 400ms cubic-bezier(0.34, 1.56, 0.64, 1);
                             }
-                            .persona-trigger-btn:hover { background: rgba(192,66,159,0.08); }
-                            .persona-trigger-btn.open { background: rgba(192,66,159,0.12); }
-                            .persona-demo-body {
-                                padding: 24px 20px 20px;
-                                min-height: 120px;
-                                display: flex;
-                                align-items: center;
-                                justify-content: center;
+                            .pm-glow:hover, .pm-glow.is-active {
+                                background: linear-gradient(137deg, #C0429F 0%, #5A2A7A 100%);
+                                transform: rotate(12deg) scale(1.08);
                             }
-                            .persona-demo-hint {
-                                font-size: 12px;
-                                color: #9ca3af;
-                                font-family: Lato, sans-serif;
-                                display: flex;
-                                align-items: center;
-                                gap: 6px;
+                            .pm-glow--lg { width: 32px; height: 32px; }
+                            /* Copilot panel */
+                            .pm-panel {
+                                position: relative; width: 320px; flex: none; background: #fff;
+                                border-left: 1px solid rgba(0,0,0,0.08);
+                                display: flex; flex-direction: column;
                             }
-                            .persona-demo-hint svg { opacity: 0.5; }
-
-                            /* ===== The Dropdown Menu ===== */
-                            .glow-persona-menu {
-                                position: absolute;
-                                top: 54px;
-                                right: 16px;
-                                width: 320px;
-                                background: #ffffff;
-                                border: 1px solid rgba(192, 66, 159, 0.10);
-                                border-radius: 12px;
-                                box-shadow: 0 8px 30px rgba(192, 66, 159, 0.15);
-                                z-index: 100;
-                                opacity: 0;
-                                transform: translateY(-8px);
-                                pointer-events: none;
-                                transition: opacity 200ms ease-out, transform 200ms ease-out;
-                                font-family: Lato, sans-serif;
-                                overflow: hidden;
-                            }
-                            .glow-persona-menu.open {
-                                opacity: 1;
-                                transform: translateY(0);
-                                pointer-events: all;
-                            }
-
-                            /* Header */
-                            .glow-header {
-                                padding: 16px 16px 14px;
+                            .pm-panel__head {
+                                height: 48px; display: flex; align-items: center; gap: 10px; padding: 0 16px;
                                 border-bottom: 1px solid rgba(0,0,0,0.06);
-                                display: flex;
-                                align-items: center;
-                                gap: 12px;
-                                background: linear-gradient(135deg, rgba(192,66,159,0.04) 0%, rgba(251,236,214,0.3) 100%);
                             }
-                            .glow-header__avatar {
-                                width: 40px;
-                                height: 40px;
-                                border-radius: 50%;
-                                background: #C0429F;
-                                display: flex;
-                                align-items: center;
-                                justify-content: center;
-                                flex-shrink: 0;
-                                box-shadow: 0 2px 8px rgba(192,66,159,0.3);
+                            .pm-panel__title { font-size: 14px; font-weight: 700; color: #0a0a0a; }
+                            .pm-panel__body { flex: 1; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+                            .pm-bubble { align-self: flex-start; max-width: 85%; padding: 10px 12px; border-radius: 12px; background: #f6f1f9; font-size: 13px; color: #333; line-height: 1.45; }
+                            .pm-hint { margin-top: auto; font-size: 12px; color: #9E9E9E; text-align: center; }
+                            /* Drawer */
+                            .pm-backdrop {
+                                position: absolute; inset: 0; z-index: 40;
+                                backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+                                background: linear-gradient(135deg, rgba(251,236,214,0.45), rgba(192,66,159,0.08));
+                                opacity: 0; pointer-events: none; transition: opacity 250ms ease;
                             }
-                            .glow-header__info { flex: 1; min-width: 0; }
-                            .glow-header__name {
-                                font-size: 14px;
-                                font-weight: 700;
-                                color: #0a0a0a;
-                                line-height: 1.2;
+                            .pm-backdrop.open { opacity: 1; pointer-events: all; }
+                            .pm-menu {
+                                position: absolute; top: 0; left: 0; bottom: 0; width: 200px; z-index: 41;
+                                background: #fff; border-right: 1px solid rgba(90,42,122,0.06);
+                                display: flex; flex-direction: column;
+                                opacity: 0; transform: translateX(-12px); pointer-events: none;
+                                transition: opacity 200ms ease, transform 250ms cubic-bezier(0.16, 1, 0.3, 1);
                             }
-                            .glow-header__status {
-                                display: flex;
-                                align-items: center;
-                                gap: 5px;
-                                margin-top: 3px;
+                            .pm-menu.open { opacity: 1; transform: translateX(0); pointer-events: all; }
+                            .pm-menu__avatar { padding: 16px 16px 12px; }
+                            .pm-menu__item {
+                                display: flex; align-items: center; gap: 10px; width: 100%;
+                                padding: 10px 16px; border: none; background: none; cursor: pointer;
+                                font: inherit; font-size: 13px; color: #333; text-align: left;
+                                transition: background 120ms;
                             }
-                            .glow-header__status-dot {
-                                width: 6px;
-                                height: 6px;
-                                border-radius: 50%;
-                                background: #22c55e;
-                                flex-shrink: 0;
-                            }
-                            .glow-header__status-label {
-                                font-size: 11px;
-                                color: #5f5f5f;
-                                font-weight: 500;
-                            }
-                            .glow-header__close {
-                                background: none;
-                                border: none;
-                                cursor: pointer;
-                                color: #9E9E9E;
-                                padding: 4px;
-                                border-radius: 4px;
-                                line-height: 1;
-                                transition: color 150ms ease;
-                            }
-                            .glow-header__close:hover { color: #0a0a0a; }
-
-                            /* Sections */
-                            .glow-section { border-bottom: 1px solid rgba(0,0,0,0.05); }
-                            .glow-section:last-child { border-bottom: none; }
-                            .glow-section-label {
-                                padding: 10px 16px 4px;
-                                font-size: 10px;
-                                font-weight: 700;
-                                color: #9E9E9E;
-                                text-transform: uppercase;
-                                letter-spacing: 0.8px;
-                            }
-
-                            /* History items */
-                            .glow-history-item {
-                                display: flex;
-                                align-items: center;
-                                gap: 10px;
-                                padding: 9px 16px;
-                                cursor: pointer;
-                                transition: background 120ms ease;
-                                text-decoration: none;
-                            }
-                            .glow-history-item:hover { background: rgba(192,66,159,0.05); }
-                            .glow-history-item__sparkle {
-                                flex-shrink: 0;
-                                width: 16px;
-                                height: 16px;
-                                display: flex;
-                                align-items: center;
-                                justify-content: center;
-                            }
-                            .glow-history-item__text { flex: 1; min-width: 0; }
-                            .glow-history-item__title {
-                                font-size: 13px;
-                                font-weight: 500;
-                                color: #0a0a0a;
-                                white-space: nowrap;
-                                overflow: hidden;
-                                text-overflow: ellipsis;
-                                line-height: 1.3;
-                            }
-                            .glow-history-item__date {
-                                font-size: 11px;
-                                color: #9E9E9E;
-                                margin-top: 1px;
-                            }
-                            .glow-history-item__arrow {
-                                color: #d0d0d0;
-                                font-size: 12px;
-                                flex-shrink: 0;
-                                transition: color 120ms ease;
-                            }
-                            .glow-history-item:hover .glow-history-item__arrow { color: #C0429F; }
-                            .glow-view-all {
-                                display: block;
-                                padding: 8px 16px 10px;
-                                font-size: 12px;
-                                font-weight: 600;
-                                color: #C0429F;
-                                cursor: pointer;
-                                transition: opacity 150ms ease;
-                                text-decoration: none;
-                            }
-                            .glow-view-all:hover { opacity: 0.7; }
-
-                            /* Preferences */
-                            .glow-pref-row {
-                                padding: 10px 16px;
-                                display: flex;
-                                align-items: center;
-                                justify-content: space-between;
-                                gap: 12px;
-                            }
-                            .glow-pref-row__label {
-                                font-size: 13px;
-                                font-weight: 500;
-                                color: #0a0a0a;
-                                flex-shrink: 0;
-                            }
-                            .glow-pref-row__sub {
-                                font-size: 11px;
-                                color: #9E9E9E;
-                                margin-top: 1px;
-                            }
-                            .glow-toggle-track {
-                                width: 120px;
-                                height: 28px;
-                                border-radius: 6px;
-                                background: #f0f2f7;
-                                border: 1px solid rgba(0,0,0,0.08);
-                                display: flex;
-                                align-items: center;
-                                padding: 2px;
-                                gap: 2px;
-                                flex-shrink: 0;
-                                cursor: pointer;
-                            }
-                            .glow-toggle-opt {
-                                flex: 1;
-                                height: 22px;
-                                border-radius: 4px;
-                                display: flex;
-                                align-items: center;
-                                justify-content: center;
-                                font-size: 11px;
-                                font-weight: 600;
-                                color: #9E9E9E;
-                                transition: background 180ms ease, color 180ms ease;
-                                cursor: pointer;
-                                user-select: none;
-                            }
-                            .glow-toggle-opt.active {
-                                background: #C0429F;
-                                color: #fff;
-                            }
-
-                            /* Global utilities */
-                            .glow-util-item {
-                                display: flex;
-                                align-items: center;
-                                gap: 10px;
-                                padding: 9px 16px;
-                                cursor: pointer;
-                                transition: background 120ms ease;
-                            }
-                            .glow-util-item:hover { background: rgba(0,0,0,0.03); }
-                            .glow-util-item__icon {
-                                width: 28px;
-                                height: 28px;
-                                border-radius: 6px;
-                                background: #f5f6fa;
-                                display: flex;
-                                align-items: center;
-                                justify-content: center;
-                                flex-shrink: 0;
-                            }
-                            .glow-util-item__label {
-                                font-size: 13px;
-                                color: #0a0a0a;
-                                font-weight: 500;
-                            }
-                            .glow-util-item--danger .glow-util-item__label { color: #dc2626; }
-                            .glow-util-item--danger .glow-util-item__icon { background: rgba(220,38,38,0.06); }
+                            .pm-menu__item:hover { background: rgba(90,42,122,0.06); }
+                            .pm-menu__item--active { background: rgba(184,160,208,0.18); font-weight: 600; color: #5A2A7A; }
+                            .pm-menu__item svg { width: 18px; height: 18px; flex: none; color: #5A2A7A; }
+                            @media (max-width: 760px) { .pm-main { display: none; } .pm-panel { width: 100%; border-left: none; } }
+                            @media (prefers-reduced-motion: reduce) { .pm-glow, .pm-menu, .pm-backdrop { transition: none; } }
                         </style>
 
-                        <!-- ===== Live Demo ===== -->
-                        <h3 class="heading-3">Live Demo</h3>
-                        <p class="text-body" style="font-size:13px; margin-bottom:12px;">Click the Glow mark in the mock header to open the menu.</p>
-
-                        <div class="persona-demo-wrap">
-                            <!-- Simulated header -->
-                            <div class="persona-demo-topbar">
-                                <div class="persona-demo-topbar__logo">Rosewood</div>
-                                <div style="font-size:12px;color:#9E9E9E;font-family:Lato,sans-serif;">Sample Salon &ndash; Example City</div>
-                                <div class="persona-demo-topbar__spacer"></div>
-                                <div class="persona-demo-topbar__icon"></div>
-                                <div class="persona-demo-topbar__icon"></div>
-                                <!-- The actual trigger -->
-                                <button class="persona-trigger-btn" id="personaTrigger" aria-label="Open Glow menu">
-                                    <img class="glow-head-breath" src="images/glow-head-ruby.svg" width="32" height="32" alt="Glow">
-                                </button>
+                        <div class="spec-card">
+                            <div class="spec-card__header">
+                                <div>
+                                    <h3 class="spec-card__title">Persona Menu</h3>
+                                    <p class="spec-card__desc">A 200px drawer that slides in from the left edge of the panel, over a soft blurred wash. Click the Glow mark in the Copilot header to try it.</p>
+                                </div>
+                                <span class="spec-card__badge spec-card__badge--ready">Ready</span>
                             </div>
-
-                            <!-- Placeholder body -->
-                            <div class="persona-demo-body">
-                                <div class="persona-demo-hint">
-                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z" fill="currentColor"/></svg>
-                                    Click the Glow mark above to open the Persona Menu
+                            <div class="spec-card__stage">
+                                <div class="pm-frame">
+                                    <div class="pm-main">
+                                        <div class="pm-topbar">
+                                            <span class="pm-topbar__logo">Rosewood</span>
+                                            <span class="pm-topbar__loc">Sample Salon &ndash; Example City</span>
+                                            <span class="pm-topbar__spacer"></span>
+                                            <span class="pm-topbar__dot"></span>
+                                            <span class="pm-topbar__dot"></span>
+                                            <button class="pm-glow" aria-label="Glow"></button>
+                                        </div>
+                                        <div class="pm-body">
+                                            <div class="pm-body__card"></div>
+                                            <div class="pm-body__card"></div>
+                                        </div>
+                                    </div>
+                                    <div class="pm-panel">
+                                        <div class="pm-panel__head">
+                                            <button class="pm-glow" id="pmTrigger" aria-label="Open Glow menu" aria-expanded="false" aria-controls="pmMenu"></button>
+                                            <span class="pm-panel__title">Glow</span>
+                                        </div>
+                                        <div class="pm-panel__body">
+                                            <div class="pm-bubble">Hi! Afternoon bookings are up 12% this week. Want a summary?</div>
+                                            <div class="pm-hint">Click the Glow mark to open the menu</div>
+                                        </div>
+                                        <div class="pm-backdrop" id="pmBackdrop"></div>
+                                        <div class="pm-menu" id="pmMenu" role="menu">
+                                            <div class="pm-menu__avatar"><span class="pm-glow pm-glow--lg is-active" style="display:block;transform:none;" aria-hidden="true"></span></div>
+                                            <button class="pm-menu__item" role="menuitem"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M10 4v12M4 10h12"/></svg>New chat</button>
+                                            <button class="pm-menu__item pm-menu__item--active" role="menuitem"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="M10 6v4l3 2"/></svg>History</button>
+                                            <button class="pm-menu__item" role="menuitem"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="14" height="14" rx="2"/><path d="M7 7h6M7 10h6M7 13h4"/></svg>Prompts</button>
+                                            <button class="pm-menu__item" role="menuitem"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4h4"/><path d="M4 17V5a2 2 0 012-2h6l4 4v10a2 2 0 01-2 2H6a2 2 0 01-2-2z"/></svg>Upload documents</button>
+                                            <button class="pm-menu__item" role="menuitem"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8a1 1 0 011 1v13l-5-3-5 3V4a1 1 0 011-1z"/></svg>Saved responses</button>
+                                            <button class="pm-menu__item" role="menuitem"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15V5a2 2 0 012-2h8a2 2 0 012 2v6a2 2 0 01-2 2H8l-4 3z"/></svg>Feedback</button>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
+                            <div class="spec-card__specs">
+                                <p class="spec-card__specs-label" style="margin-top:0;">Specification</p>
+                                <table class="properties-table">
+                                    <thead><tr><th>Property</th><th>Value</th><th>Token</th></tr></thead>
+                                    <tbody>
+                                        <tr><td>Trigger</td><td>Glow mark in the panel header, 28px</td><td>&mdash;</td></tr>
+                                        <tr><td>Trigger color</td><td>Deep Plum at rest, Ruby to Plum gradient on hover and while open</td><td><code>#5A2A7A</code></td></tr>
+                                        <tr><td>Width</td><td>200px, full panel height</td><td>&mdash;</td></tr>
+                                        <tr><td>Background</td><td>White, 1px Plum @ 6% right edge</td><td><code>rgba(90, 42, 122, 0.06)</code></td></tr>
+                                        <tr><td>Backdrop</td><td>8px blur over a Champagne to Ruby wash</td><td><code>rgba(251,236,214,0.45) &rarr; rgba(192,66,159,0.08)</code></td></tr>
+                                        <tr><td>Item</td><td>Lato 13px, 10px 16px padding, 18px Deep Plum icon</td><td>&mdash;</td></tr>
+                                        <tr><td>Item hover</td><td>6% Deep Plum</td><td><code>rgba(90, 42, 122, 0.06)</code></td></tr>
+                                        <tr><td>Item active</td><td>Lavender @ 18%, Deep Plum semibold text</td><td><code>rgba(184, 160, 208, 0.18)</code></td></tr>
+                                    </tbody>
+                                </table>
+                                <p class="spec-card__specs-label">Behavior</p>
+                                <table class="properties-table">
+                                    <thead><tr><th>Interaction</th><th>Spec</th></tr></thead>
+                                    <tbody>
+                                        <tr><td>Hover trigger</td><td>Mark tilts <code>rotate(12deg) scale(1.08)</code> and shifts to the gradient, 400ms spring</td></tr>
+                                        <tr><td>Open</td><td>Slides in 12px and fades in, 250ms; backdrop fades in, 250ms</td></tr>
+                                        <tr><td>Close</td><td>Click the mark again, the backdrop or anywhere outside the menu</td></tr>
+                                        <tr><td>Select an item</td><td>Menu closes and the panel switches to that view</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
 
-                            <!-- The Dropdown -->
-                            <div class="glow-persona-menu" id="glowPersonaMenu">
-
-                                <!-- Header -->
-                                <div class="glow-header">
-                                    <div class="glow-header__avatar">
-                                        <img src="images/glow-head-white.svg" width="24" height="24" alt="Glow">
-                                    </div>
-                                    <div class="glow-header__info">
-                                        <div class="glow-header__name">Glow</div>
-                                        <div class="glow-header__status">
-                                            <div class="glow-header__status-dot"></div>
-                                            <div class="glow-header__status-label">Active &mdash; Learning your preferences</div>
-                                        </div>
-                                    </div>
-                                    <button class="glow-header__close" id="personaClose" aria-label="Close">
-                                        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M1 1l12 12M13 1L1 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-                                    </button>
-                                </div>
-
-                                <!-- Recent Activity -->
-                                <div class="glow-section">
-                                    <div class="glow-section-label">Recent Activity</div>
-                                    <div class="glow-history-item">
-                                        <div class="glow-history-item__sparkle"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M14.19 3.45l1.08 2.89a4.5 4.5 0 002.38 2.38l2.9 1.07c.6.22.6 1.07 0 1.29l-2.9 1.07a4.5 4.5 0 00-2.38 2.38l-1.08 2.89c-.22.6-1.07.6-1.29 0l-1.07-2.89a4.5 4.5 0 00-2.39-2.38l-2.9-1.07c-.6-.22-.6-1.07 0-1.29l2.9-1.07a4.5 4.5 0 002.39-2.38l1.07-2.89c.22-.6 1.07-.6 1.29 0z" fill="#C0429F"/><path d="M6.73 14.98l.33.89c.18.5.58.89 1.08 1.08l.89.33c.49.18.49.87 0 1.05l-.89.33c-.5.18-.9.58-1.08 1.08l-.33.89c-.18.49-.87.49-1.05 0l-.33-.89a1.87 1.87 0 00-1.08-1.08l-.89-.33c-.49-.18-.49-.87 0-1.05l.89-.33c.5-.18.9-.58 1.08-1.08l.33-.89c.18-.49.87-.49 1.05 0z" fill="#C0429F"/></svg></div>
-                                        <div class="glow-history-item__text">
-                                            <div class="glow-history-item__title">Schedule Optimization — April 20</div>
-                                            <div class="glow-history-item__date">Yesterday · 3 changes applied</div>
-                                        </div>
-                                        <div class="glow-history-item__arrow">›</div>
-                                    </div>
-                                    <div class="glow-history-item">
-                                        <div class="glow-history-item__sparkle"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M14.19 3.45l1.08 2.89a4.5 4.5 0 002.38 2.38l2.9 1.07c.6.22.6 1.07 0 1.29l-2.9 1.07a4.5 4.5 0 00-2.38 2.38l-1.08 2.89c-.22.6-1.07.6-1.29 0l-1.07-2.89a4.5 4.5 0 00-2.39-2.38l-2.9-1.07c-.6-.22-.6-1.07 0-1.29l2.9-1.07a4.5 4.5 0 002.39-2.38l1.07-2.89c.22-.6 1.07-.6 1.29 0z" fill="#C0429F"/><path d="M6.73 14.98l.33.89c.18.5.58.89 1.08 1.08l.89.33c.49.18.49.87 0 1.05l-.89.33c-.5.18-.9.58-1.08 1.08l-.33.89c-.18.49-.87.49-1.05 0l-.33-.89a1.87 1.87 0 00-1.08-1.08l-.89-.33c-.49-.18-.49-.87 0-1.05l.89-.33c.5-.18.9-.58 1.08-1.08l.33-.89c.18-.49.87-.49 1.05 0z" fill="#C0429F"/></svg></div>
-                                        <div class="glow-history-item__text">
-                                            <div class="glow-history-item__title">Campaign Draft: Summer Glow</div>
-                                            <div class="glow-history-item__date">April 19 · Draft saved</div>
-                                        </div>
-                                        <div class="glow-history-item__arrow">›</div>
-                                    </div>
-                                    <div class="glow-history-item">
-                                        <div class="glow-history-item__sparkle"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M14.19 3.45l1.08 2.89a4.5 4.5 0 002.38 2.38l2.9 1.07c.6.22.6 1.07 0 1.29l-2.9 1.07a4.5 4.5 0 00-2.38 2.38l-1.08 2.89c-.22.6-1.07.6-1.29 0l-1.07-2.89a4.5 4.5 0 00-2.39-2.38l-2.9-1.07c-.6-.22-.6-1.07 0-1.29l2.9-1.07a4.5 4.5 0 002.39-2.38l1.07-2.89c.22-.6 1.07-.6 1.29 0z" fill="#C0429F"/><path d="M6.73 14.98l.33.89c.18.5.58.89 1.08 1.08l.89.33c.49.18.49.87 0 1.05l-.89.33c-.5.18-.9.58-1.08 1.08l-.33.89c-.18.49-.87.49-1.05 0l-.33-.89a1.87 1.87 0 00-1.08-1.08l-.89-.33c-.49-.18-.49-.87 0-1.05l.89-.33c.5-.18.9-.58 1.08-1.08l.33-.89c.18-.49.87-.49 1.05 0z" fill="#C0429F"/></svg></div>
-                                        <div class="glow-history-item__text">
-                                            <div class="glow-history-item__title">Revenue Report — Q1 Summary</div>
-                                            <div class="glow-history-item__date">April 17 · Canvas view</div>
-                                        </div>
-                                        <div class="glow-history-item__arrow">›</div>
-                                    </div>
-                                    <div class="glow-history-item">
-                                        <div class="glow-history-item__sparkle"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M14.19 3.45l1.08 2.89a4.5 4.5 0 002.38 2.38l2.9 1.07c.6.22.6 1.07 0 1.29l-2.9 1.07a4.5 4.5 0 00-2.38 2.38l-1.08 2.89c-.22.6-1.07.6-1.29 0l-1.07-2.89a4.5 4.5 0 00-2.39-2.38l-2.9-1.07c-.6-.22-.6-1.07 0-1.29l2.9-1.07a4.5 4.5 0 002.39-2.38l1.07-2.89c.22-.6 1.07-.6 1.29 0z" fill="#C0429F"/><path d="M6.73 14.98l.33.89c.18.5.58.89 1.08 1.08l.89.33c.49.18.49.87 0 1.05l-.89.33c-.5.18-.9.58-1.08 1.08l-.33.89c-.18.49-.87.49-1.05 0l-.33-.89a1.87 1.87 0 00-1.08-1.08l-.89-.33c-.49-.18-.49-.87 0-1.05l.89-.33c.5-.18.9-.58 1.08-1.08l.33-.89c.18-.49.87-.49 1.05 0z" fill="#C0429F"/></svg></div>
-                                        <div class="glow-history-item__text">
-                                            <div class="glow-history-item__title">Staff Retention Analysis</div>
-                                            <div class="glow-history-item__date">April 15 · 2 recommendations</div>
-                                        </div>
-                                        <div class="glow-history-item__arrow">›</div>
-                                    </div>
-                                    <a class="glow-view-all" href="#">View all history ›</a>
-                                </div>
-
-                                <!-- AI Preferences -->
-                                <div class="glow-section">
-                                    <div class="glow-section-label">AI Preferences</div>
-
-                                    <div class="glow-pref-row">
-                                        <div>
-                                            <div class="glow-pref-row__label">Detail Level</div>
-                                            <div class="glow-pref-row__sub">How Glow explains its reasoning</div>
-                                        </div>
-                                        <div class="glow-toggle-track" id="detailToggle">
-                                            <div class="glow-toggle-opt active" data-val="concise">Concise</div>
-                                            <div class="glow-toggle-opt" data-val="detailed">Detailed</div>
-                                        </div>
-                                    </div>
-
-                                    <div class="glow-pref-row" style="padding-bottom:12px;">
-                                        <div>
-                                            <div class="glow-pref-row__label">Optimization Goal</div>
-                                            <div class="glow-pref-row__sub">Guides Glow's priorities</div>
-                                        </div>
-                                        <div class="glow-toggle-track" id="goalToggle">
-                                            <div class="glow-toggle-opt active" data-val="revenue">Revenue</div>
-                                            <div class="glow-toggle-opt" data-val="retention">Retention</div>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <!-- Global Utilities -->
-                                <div class="glow-section">
-                                    <div class="glow-section-label">Global</div>
-
-                                    <div class="glow-util-item">
-                                        <div class="glow-util-item__icon">
-                                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#5f5f5f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93A10 10 0 1 0 4.93 19.07 10 10 0 0 0 19.07 4.93z"/></svg>
-                                        </div>
-                                        <div class="glow-util-item__label">Glow Documentation</div>
-                                    </div>
-                                    <div class="glow-util-item">
-                                        <div class="glow-util-item__icon">
-                                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#5f5f5f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-                                        </div>
-                                        <div class="glow-util-item__label">Provide Feedback</div>
-                                    </div>
-                                    <div class="glow-util-item glow-util-item--danger" style="padding-bottom:14px;">
-                                        <div class="glow-util-item__icon">
-                                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#dc2626" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4h6v2"/></svg>
-                                        </div>
-                                        <div class="glow-util-item__label">Clear Conversation</div>
-                                    </div>
-                                </div>
-
-                            </div><!-- end .glow-persona-menu -->
-                        </div><!-- end .persona-demo-wrap -->
-
-                        <!-- Spec Table -->
-                        <h3 class="heading-3">Specifications</h3>
-                        <table class="properties-table">
-                            <thead><tr><th>Property</th><th>Value</th><th>Token</th></tr></thead>
-                            <tbody>
-                                <tr><td>Width</td><td>320px (up to 360px for long history)</td><td><code>--glow-width: 320px</code></td></tr>
-                                <tr><td>Background</td><td>White</td><td><code>#FFFFFF</code></td></tr>
-                                <tr><td>Border</td><td>1px Ruby Berry @ 10% opacity</td><td><code>rgba(192, 66, 159, 0.10)</code></td></tr>
-                                <tr><td>Border Radius</td><td>12px</td><td>&mdash;</td></tr>
-                                <tr><td>Shadow</td><td>Glow Glow — 15% Ruby, 30px blur</td><td><code>0 8px 30px rgba(192, 66, 159, 0.15)</code></td></tr>
-                                <tr><td>Anchor</td><td>Bottom-right of the 32px header icon</td><td>&mdash;</td></tr>
-                                <tr><td>Viewport gutter</td><td>24px from right edge</td><td>&mdash;</td></tr>
-                                <tr><td>Header gradient</td><td>4% Ruby → 30% Champagne</td><td><code>rgba(192,66,159,0.04) → rgba(251,236,214,0.3)</code></td></tr>
-                                <tr><td>Section dividers</td><td>1px at 5% black</td><td><code>rgba(0,0,0,0.05)</code></td></tr>
-                            </tbody>
-                        </table>
-
-                        <!-- State Machine Table -->
-                        <h3 class="heading-3" style="margin-top:24px;">State Machine</h3>
-                        <table class="properties-table">
-                            <thead><tr><th>Interaction</th><th>Animation / Logic</th></tr></thead>
-                            <tbody>
-                                <tr><td><strong>Trigger</strong></td><td>Click 32px Glow mark in product header</td></tr>
-                                <tr><td><strong>Opening</strong></td><td>Slide 8px + fade in — <code>200ms ease-out</code></td></tr>
-                                <tr><td><strong>Closing</strong></td><td>Fade out + slide up — <code>150ms ease-in</code> — click outside or × button</td></tr>
-                                <tr><td><strong>History hover</strong></td><td>Row highlights with 5% Ruby Berry wash + right-arrow turns Ruby</td></tr>
-                                <tr><td><strong>History click</strong></td><td>Menu closes, Canvas mode opens that Artifact</td></tr>
-                                <tr><td><strong>Preference toggle</strong></td><td>Immediate Ruby fill; Glow mark in header fires <strong>Sparkle Pulse</strong> (scale 1 → 1.2 → 1, 300ms) to confirm save</td></tr>
-                                <tr><td><strong>Clear Conversation</strong></td><td>Confirmation dialog before action; red label signals destructive intent</td></tr>
-                                <tr><td><strong>Click outside</strong></td><td>Menu closes with fade-out transition</td></tr>
-                            </tbody>
-                        </table>
-
-                        <!-- Script for this section -->
                         <script>
-                        (function() {
-                            var trigger = document.getElementById('personaTrigger');
-                            var menu = document.getElementById('glowPersonaMenu');
-                            var closeBtn = document.getElementById('personaClose');
+                        (function () {
+                            var trigger = document.getElementById('pmTrigger');
+                            var menu = document.getElementById('pmMenu');
+                            var backdrop = document.getElementById('pmBackdrop');
                             if (!trigger || !menu) return;
-
-                            function openMenu() {
-                                trigger.classList.add('open');
-                                menu.classList.add('open');
+                            function setOpen(open) {
+                                menu.classList.toggle('open', open);
+                                backdrop.classList.toggle('open', open);
+                                trigger.classList.toggle('is-active', open);
+                                trigger.setAttribute('aria-expanded', open ? 'true' : 'false');
                             }
-                            function closeMenu() {
-                                trigger.classList.remove('open');
-                                menu.classList.remove('open');
-                            }
-
-                            trigger.addEventListener('click', function(e) {
+                            trigger.addEventListener('click', function (e) {
                                 e.stopPropagation();
-                                menu.classList.contains('open') ? closeMenu() : openMenu();
+                                setOpen(!menu.classList.contains('open'));
                             });
-
-                            closeBtn.addEventListener('click', function(e) {
-                                e.stopPropagation();
-                                closeMenu();
-                            });
-
-                            // Click outside
-                            document.addEventListener('click', function(e) {
-                                if (!menu.contains(e.target) && e.target !== trigger) {
-                                    closeMenu();
-                                }
-                            });
-
-                            // Preference toggles with sparkle pulse on Glow head
-                            document.querySelectorAll('.glow-toggle-track').forEach(function(track) {
-                                track.addEventListener('click', function(e) {
-                                    var opt = e.target.closest('.glow-toggle-opt');
-                                    if (!opt) return;
-                                    track.querySelectorAll('.glow-toggle-opt').forEach(function(o) { o.classList.remove('active'); });
-                                    opt.classList.add('active');
-                                    // Sparkle pulse on the header Glow head
-                                    var zHead = trigger.querySelector('img');
-                                    if (zHead) {
-                                        zHead.style.transition = 'transform 150ms ease-out';
-                                        zHead.style.transform = 'scale(1.25) rotate(15deg)';
-                                        setTimeout(function() {
-                                            zHead.style.transform = 'scale(1) rotate(0deg)';
-                                            setTimeout(function() { zHead.style.transition = ''; }, 200);
-                                        }, 200);
-                                    }
+                            backdrop.addEventListener('click', function () { setOpen(false); });
+                            menu.querySelectorAll('.pm-menu__item').forEach(function (item) {
+                                item.addEventListener('click', function () {
+                                    menu.querySelectorAll('.pm-menu__item').forEach(function (i) { i.classList.remove('pm-menu__item--active'); });
+                                    item.classList.add('pm-menu__item--active');
+                                    setOpen(false);
                                 });
                             });
+                            document.addEventListener('click', function (e) {
+                                if (!e.target.closest('#pmMenu')) setOpen(false);
+                            });
+                            document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
                         })();
                         </script>
 
@@ -2738,33 +2425,19 @@
                     <section id="guidelines" class="section">
                         <h2 class="heading-2">Guidelines &amp; Animation</h2>
 
-                        <h3 class="heading-3" style="margin-top:0;">AI Color &amp; Spec Guidelines</h3>
-                        <div class="tech-spec" id="techSpec">
-                            <h3 class="tech-spec__header">The Ruby Pivot: A Study in Contrast</h3>
-                            <p style="padding: 0 24px 16px; font-size: 14px; line-height: 1.65; color: #4a4a4a; font-family: Lato, sans-serif; margin: 0;">Ruby Berry was chosen to ensure Glow remains instantly recognizable within the existing Rosewood interface.</p>
+                        <a class="vl-link-card" href="ai-visual-language.html#palette">
+                            <span class="vl-link-card__text"><strong>Why Ruby Berry?</strong> The color rationale and full palette live on Visual Language.</span>
+                            <span class="vl-link-card__arrow" aria-hidden="true">&rarr;</span>
+                        </a>
 
-                            <details class="tech-spec__item" open>
-                                <summary>High-Visibility Anchoring</summary>
-                                <div class="tech-spec__item-body">Ruby creates a natural visual tension against our primary blues, making AI entry points discoverable without adding UI clutter. The contrast ratio between Ruby Berry (#C0429F) and our dashboard blue ensures WCAG AA compliance while maintaining brand distinction.</div>
-                            </details>
-                            <details class="tech-spec__item">
-                                <summary>Warmth &amp; Human-Centricity</summary>
-                                <div class="tech-spec__item-body">Ruby Berry aligns with the luxury and wellness industries we serve, lending the AI a more sophisticated, approachable persona. This warmth signals that Glow is a partner, not a calculator.</div>
-                            </details>
-                            <details class="tech-spec__item">
-                                <summary>Active Feedback</summary>
-                                <div class="tech-spec__item-body">The rich saturation of Ruby allows for a more dynamic "Generating" state, using warm-spectrum gradients (Sunset Orange to Ruby) to signal that the Glow is at work. The Champagne (#FBECD6) accent provides soft contrast without competing with the primary Ruby stroke.</div>
-                            </details>
-                        </div>
-
-                        <h3 class="heading-3" style="margin-top:32px; padding-top:24px; border-top:1px solid rgba(40,30,20,0.08);">Animation Specs</h3>
+                        <h3 class="heading-3" style="margin-top:32px;">Animation Specs</h3>
                         <table class="properties-table">
                             <thead><tr><th>Animation</th><th>Duration</th><th>Easing</th><th>Trigger</th></tr></thead>
                             <tbody>
                                 <tr><td>State change (all)</td><td>200ms</td><td><code>ease-out</code></td><td>Any state transition</td></tr>
                                 <tr><td>Idle sparkle pulse</td><td>3s</td><td><code>ease-in-out</code></td><td>Idle state active</td></tr>
                                 <tr><td>Textarea expansion</td><td>200ms</td><td><code>ease-out</code></td><td>Text input exceeds line</td></tr>
-                                <tr><td>Rainbow border spin</td><td>2s / rotation</td><td><code>linear</code></td><td>Generating / Listening state</td></tr>
+                                <tr><td>Active Spectrum spin</td><td>2s / rotation</td><td><code>linear</code></td><td>Generating / Listening state</td></tr>
                                 <tr><td>Text stream fade-in</td><td>200ms / word</td><td><code>ease-out</code></td><td>Each word appears</td></tr>
                                 <tr><td>Waveform bars</td><td>600ms</td><td><code>cubic-bezier(0.34, 1.56, 0.64, 1)</code></td><td>Listening state</td></tr>
                             </tbody>
@@ -2813,7 +2486,7 @@ promptBox.addEventListener('glow-prompt-submit', (e) =&gt; {
                                     <tbody>
                                         <tr><td><code>state</code></td><td>idle | typing | generating | listening</td><td>idle</td><td>Current interaction state</td></tr>
                                         <tr><td><code>layout</code></td><td>full | sidebar | overlay</td><td>full</td><td>Layout mode</td></tr>
-                                        <tr><td><code>theme</code></td><td>ruby | purple</td><td>ruby</td><td>Color theme</td></tr>
+                                        <tr><td><code>theme</code></td><td>ruby</td><td>ruby</td><td>Color theme</td></tr>
                                         <tr><td><code>placeholder</code></td><td>string</td><td>"Ask Glow a question..."</td><td>Placeholder text</td></tr>
                                         <tr><td><code>value</code></td><td>string</td><td>""</td><td>Current input value</td></tr>
                                         <tr><td><code>disabled</code></td><td>boolean</td><td>false</td><td>Disable all interaction</td></tr>
