@@ -65,40 +65,6 @@
             margin: 0 0 16px;
             font-family: Lato, sans-serif;
         }
-        .ai-hub__content .properties-table {
-            width: 100%;
-            border-collapse: collapse;
-            font-size: 15px;
-            margin: 16px 0;
-            font-family: Lato, sans-serif;
-        }
-        .ai-hub__content .properties-table th {
-            text-align: left;
-            padding: 10px 14px;
-            background: rgba(214, 211, 209, 0.35);
-            font-weight: 600;
-            font-size: 12px;
-            text-transform: uppercase;
-            letter-spacing: 0.6px;
-            color: #57534E;
-            border-bottom: 1px solid rgba(40, 30, 20, 0.1);
-        }
-        .ai-hub__content .properties-table td {
-            padding: 10px 14px;
-            border-bottom: 1px solid rgba(40, 30, 20, 0.06);
-            font-size: 15px;
-            font-weight: 500;
-            color: #292524;
-        }
-        .ai-hub__content .properties-table tr:last-child td { border-bottom: none; }
-        .ai-hub__content .properties-table code {
-            font-family: 'SF Mono', Consolas, Monaco, monospace;
-            font-size: 14px;
-            color: #7E22CE;
-            background: #FAF5FF;
-            padding: 2px 6px;
-            border-radius: 4px;
-        }
         .ai-hub__content .related-pages { display: none; }
 
         /* ===== Design System Spec Card — component framing ===== */
@@ -1084,10 +1050,12 @@
         .glow-prompt-box--validation-error .glow-prompt-box__action-btn { color: #C55D27; }
 
         /* ===== STATE: system-error ===== */
+        /* Same Amber Standard as Trust & Governance error patterns */
         .glow-prompt-box--system-error .glow-prompt-box__border-ring {
-            border-color: rgba(192, 66, 159, 0.4);
+            border-color: #C55D27;
+            box-shadow: 0 0 0 3px rgba(197, 93, 39, 0.12);
         }
-        .glow-prompt-box--system-error .glow-prompt-box__action-btn { color: var(--glow-accent); }
+        .glow-prompt-box--system-error .glow-prompt-box__action-btn { color: #C55D27; }
         .glow-prompt-box--system-error .glow-prompt-box__icon-arrow { display: none; }
         .glow-prompt-box--system-error .glow-prompt-box__icon-stop { display: none; }
         .glow-prompt-box--system-error .glow-prompt-box__icon-retry { display: block; }
@@ -1104,19 +1072,18 @@
             font-family: Lato, sans-serif;
             line-height: 16px;
         }
-        .glow-prompt-box--validation-error .glow-prompt-box__helper {
-            display: block;
-            color: #C55D27;
-        }
+        .glow-prompt-box--validation-error .glow-prompt-box__helper,
         .glow-prompt-box--system-error .glow-prompt-box__helper {
-            display: block;
-            color: #5f5f5f;
+            display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+            color: #8E4018; font-size: 13px; line-height: 18px;
         }
-        .glow-prompt-box__helper a {
-            color: var(--glow-accent);
-            text-decoration: underline;
-            cursor: pointer;
+        .glow-prompt-box__helper svg { width: 14px; height: 14px; flex: none; color: #C55D27; }
+        .glow-prompt-box__helper-action {
+            display: inline-flex; align-items: center; gap: 4px; height: 24px; padding: 0 8px;
+            border-radius: 6px; border: 1px solid rgba(197, 93, 39, 0.5); background: white; color: #8E4018;
+            font: 600 12px/1 Lato, sans-serif; cursor: pointer;
         }
+        .glow-prompt-box__helper-action:hover { background: #FFEEE3; }
 
         /* Mic blocked slash */
         .glow-prompt-box__mic-btn--blocked { position: relative; }
@@ -1617,9 +1584,9 @@
         <div class="ai-hub__nav-links">
             <a href="index.html">Hub</a>
             <a href="ai-foundations.html">Foundations</a>
-            <a href="ai-visual-language.html">Visual Language</a>
+            <a href="ai-visual-language.html">Visual language</a>
             <a href="ai-components.html" class="active">Components</a>
-            <a href="ai-trust.html">Trust &amp; Governance</a>
+            <a href="ai-trust.html">Trust &amp; governance</a>
         </div>
         </div>
     </nav>
@@ -1627,22 +1594,22 @@
 
     <main class="ai-hub__content">
         <div class="ai-hub__jump-links">
-            <a href="#prompt-box">Prompt Box</a>
-            <a href="#atoms">Atoms &amp; Buttons</a>
+            <a href="#prompt-box">Prompt box</a>
+            <a href="#atoms">Atoms &amp; buttons</a>
             <a href="#triggers">Triggers</a>
-            <a href="#persona-dropdown">Persona Menu</a>
-            <a href="#guidelines">Guidelines &amp; Animation</a>
-            <a href="#api">API &amp; Specs</a>
+            <a href="#persona-dropdown">Persona menu</a>
+            <a href="#guidelines">Guidelines &amp; animation</a>
+            <a href="#api">API &amp; specs</a>
         </div>
         <div class="ai-hub__header">
-            <h1 class="ai-hub__title">Glow Prompt Box</h1>
+            <h1 class="ai-hub__title">Glow prompt box</h1>
             <p class="ai-hub__subtitle">Interactive AI input component with animated states and multiple layouts. The primary interface for all Glow AI interactions across Rosewood products.</p>
         </div>
 
                     <!-- ===== Interactive Playground ===== -->
                     <!-- ===== Prompt Box ===== -->
                     <section id="prompt-box" class="section">
-                        <h2 class="heading-2">Interactive Playground</h2>
+                        <h2 class="heading-2">Interactive playground</h2>
 
                         <div id="themeBanner" hidden>
                             <div class="theme-banner__toggle demo-controls__buttons theme-live" id="themeToggle" data-theme="ruby" hidden>
@@ -1713,7 +1680,7 @@
                         </div>
 
                         <!-- ===== Interactive States Showcase ===== -->
-                        <h3 class="heading-3" style="margin-top:32px;">Interactive States Showcase</h3>
+                        <h3 class="heading-3" style="margin-top:32px;">Interactive states showcase</h3>
                         <p class="text-body">Every state of the prompt box, live-rendered.</p>
 
                         <svg style="position:absolute;width:0;height:0;overflow:hidden;" aria-hidden="true">
@@ -1724,7 +1691,7 @@
                         </svg>
                         <div class="demo-grid" id="statesShowcase">
                             <div class="demo-grid__item">
-                                <div class="demo-grid__item-label">Idle &mdash; Awaiting input</div>
+                                <div class="demo-grid__item-label">Idle: awaiting input</div>
                                 <div class="glow-prompt-box glow-prompt-box--full glow-prompt-box--idle theme-live" data-theme="ruby" style="max-width:100%;">
                                     <div class="glow-prompt-box__border-ring"><div class="glow-prompt-box__inner">
                                         <div class="glow-prompt-box__input-row">
@@ -1738,7 +1705,7 @@
                             </div>
 
                             <div class="demo-grid__item">
-                                <div class="demo-grid__item-label">Typing &mdash; User is composing</div>
+                                <div class="demo-grid__item-label">Typing: user is composing</div>
                                 <div class="glow-prompt-box glow-prompt-box--full glow-prompt-box--typing theme-live" data-theme="ruby" style="max-width:100%;">
                                     <div class="glow-prompt-box__border-ring"><div class="glow-prompt-box__inner">
                                         <div class="glow-prompt-box__input-row">
@@ -1752,7 +1719,7 @@
                             </div>
 
                             <div class="demo-grid__item">
-                                <div class="demo-grid__item-label">Processing &mdash; AI is responding</div>
+                                <div class="demo-grid__item-label">Processing: AI is responding</div>
                                 <div class="glow-prompt-box glow-prompt-box--full glow-prompt-box--generating theme-live" data-theme="ruby" style="max-width:100%;">
                                     <div class="glow-prompt-box__border-ring"><div class="glow-prompt-box__inner">
                                         <div class="glow-prompt-box__input-row">
@@ -1766,7 +1733,7 @@
                             </div>
 
                             <div class="demo-grid__item">
-                                <div class="demo-grid__item-label">Listening &mdash; Voice input</div>
+                                <div class="demo-grid__item-label">Listening: voice input</div>
                                 <div class="glow-prompt-box glow-prompt-box--full glow-prompt-box--listening theme-live" data-theme="ruby" style="max-width:100%;">
                                     <div class="glow-prompt-box__border-ring"><div class="glow-prompt-box__inner">
                                         <div class="glow-prompt-box__input-row">
@@ -1781,7 +1748,7 @@
                         </div>
 
                         <!-- ===== Scaling & Auto-Expand ===== -->
-                        <h3 class="heading-3" style="margin-top:32px;">Scaling &amp; Auto-Expand</h3>
+                        <h3 class="heading-3" style="margin-top:32px;">Scaling &amp; auto-expand</h3>
                         <p class="text-body">The prompt box auto-expands from its minimum height to a hard stop at 320px, then triggers internal scroll.</p>
 
                         <div style="display: flex; flex-direction: column; gap: 20px; margin: 1.5rem 0;">
@@ -1826,20 +1793,20 @@
 
                     <!-- ===== Atoms: Chips & Cards ===== -->
                     <section id="atoms" class="section">
-                        <h2 class="heading-2">Atoms &amp; Buttons</h2>
+                        <h2 class="heading-2">Atoms &amp; buttons</h2>
                         <p class="text-body">Reusable building blocks that appear across all AI surfaces. All use the custom Rosewood Sparkle icon.</p>
 
                         <div class="spec-card">
                             <div class="spec-card__header">
                                 <div>
-                                    <h3 class="spec-card__title">Glow Action Buttons</h3>
+                                    <h3 class="spec-card__title">Glow action buttons</h3>
                                     <p class="spec-card__desc">Primary triggers for AI actions. Two styles (Solid + Outlined), two sizes (Big + Small), and multi-action variants. Hover shifts to the Ruby to Plum gradient and tilts the sparkle. Press scales to 0.96x for haptic feedback.</p>
                                 </div>
                                 <span class="spec-card__badge">Atom</span>
                             </div>
                             <div class="spec-card__stage" style="flex-direction:column; align-items:stretch; gap:20px;">
                                 <div>
-                                    <h4 style="font-size:12px; font-weight:600; color:#5f5f5f; text-transform:uppercase; letter-spacing:0.5px; margin:0 0 10px;">Solid Primary</h4>
+                                    <h4 style="font-size:12px; font-weight:600; color:#5f5f5f; text-transform:uppercase; letter-spacing:0.5px; margin:0 0 10px;">Solid primary</h4>
                                     <div class="btn-demo">
                                         <button class="glow-ai-btn glow-ai-btn--big glow-ai-btn--solid glow-ai-btn--shadow"><svg class="glow-sparkle" viewBox="0 0 24 24" fill="none"><path d="M14.19 3.45l1.08 2.89a4.5 4.5 0 002.38 2.38l2.9 1.07c.6.22.6 1.07 0 1.29l-2.9 1.07a4.5 4.5 0 00-2.38 2.38l-1.08 2.89c-.22.6-1.07.6-1.29 0l-1.07-2.89a4.5 4.5 0 00-2.39-2.38l-2.9-1.07c-.6-.22-.6-1.07 0-1.29l2.9-1.07a4.5 4.5 0 002.39-2.38l1.07-2.89c.22-.6 1.07-.6 1.29 0z" fill="white"/><path d="M6.73 14.98l.33.89c.18.5.58.89 1.08 1.08l.89.33c.49.18.49.87 0 1.05l-.89.33c-.5.18-.9.58-1.08 1.08l-.33.89c-.18.49-.87.49-1.05 0l-.33-.89a1.87 1.87 0 00-1.08-1.08l-.89-.33c-.49-.18-.49-.87 0-1.05l.89-.33c.5-.18.9-.58 1.08-1.08l.33-.89c.18-.49.87-.49 1.05 0z" fill="white"/></svg> Summarize</button>
                                         <button class="glow-ai-btn glow-ai-btn--small glow-ai-btn--solid glow-ai-btn--shadow"><svg class="glow-sparkle glow-sparkle--sm" viewBox="0 0 24 24" fill="none"><path d="M14.19 3.45l1.08 2.89a4.5 4.5 0 002.38 2.38l2.9 1.07c.6.22.6 1.07 0 1.29l-2.9 1.07a4.5 4.5 0 00-2.38 2.38l-1.08 2.89c-.22.6-1.07.6-1.29 0l-1.07-2.89a4.5 4.5 0 00-2.39-2.38l-2.9-1.07c-.6-.22-.6-1.07 0-1.29l2.9-1.07a4.5 4.5 0 002.39-2.38l1.07-2.89c.22-.6 1.07-.6 1.29 0z" fill="white"/><path d="M6.73 14.98l.33.89c.18.5.58.89 1.08 1.08l.89.33c.49.18.49.87 0 1.05l-.89.33c-.5.18-.9.58-1.08 1.08l-.33.89c-.18.49-.87.49-1.05 0l-.33-.89a1.87 1.87 0 00-1.08-1.08l-.89-.33c-.49-.18-.49-.87 0-1.05l.89-.33c.5-.18.9-.58 1.08-1.08l.33-.89c.18-.49.87-.49 1.05 0z" fill="white"/></svg> Generate</button>
@@ -1858,7 +1825,7 @@
                                     </div>
                                 </div>
                                 <div>
-                                    <h4 style="font-size:12px; font-weight:600; color:#5f5f5f; text-transform:uppercase; letter-spacing:0.5px; margin:0 0 10px;">Processing (Loading)</h4>
+                                    <h4 style="font-size:12px; font-weight:600; color:#5f5f5f; text-transform:uppercase; letter-spacing:0.5px; margin:0 0 10px;">Processing (loading)</h4>
                                     <div class="btn-demo">
                                         <button class="glow-ai-btn glow-ai-btn--big glow-ai-btn--solid glow-ai-btn--shadow glow-ai-btn--loading"><svg class="glow-sparkle" viewBox="0 0 24 24" fill="none"><path d="M14.19 3.45l1.08 2.89a4.5 4.5 0 002.38 2.38l2.9 1.07c.6.22.6 1.07 0 1.29l-2.9 1.07a4.5 4.5 0 00-2.38 2.38l-1.08 2.89c-.22.6-1.07.6-1.29 0l-1.07-2.89a4.5 4.5 0 00-2.39-2.38l-2.9-1.07c-.6-.22-.6-1.07 0-1.29l2.9-1.07a4.5 4.5 0 002.39-2.38l1.07-2.89c.22-.6 1.07-.6 1.29 0z" fill="white"/><path d="M6.73 14.98l.33.89c.18.5.58.89 1.08 1.08l.89.33c.49.18.49.87 0 1.05l-.89.33c-.5.18-.9.58-1.08 1.08l-.33.89c-.18.49-.87.49-1.05 0l-.33-.89a1.87 1.87 0 00-1.08-1.08l-.89-.33c-.49-.18-.49-.87 0-1.05l.89-.33c.5-.18.9-.58 1.08-1.08l.33-.89c.18-.49.87-.49 1.05 0z" fill="white"/></svg> Summarizing&hellip;</button>
                                         <button class="glow-ai-btn glow-ai-btn--big glow-ai-btn--outlined glow-ai-btn--shadow glow-ai-btn--loading"><svg class="glow-sparkle" viewBox="0 0 24 24" fill="none"><path d="M14.19 3.45l1.08 2.89a4.5 4.5 0 002.38 2.38l2.9 1.07c.6.22.6 1.07 0 1.29l-2.9 1.07a4.5 4.5 0 00-2.38 2.38l-1.08 2.89c-.22.6-1.07.6-1.29 0l-1.07-2.89a4.5 4.5 0 00-2.39-2.38l-2.9-1.07c-.6-.22-.6-1.07 0-1.29l2.9-1.07a4.5 4.5 0 002.39-2.38l1.07-2.89c.22-.6 1.07-.6 1.29 0z" fill="#C0429F"/><path d="M6.73 14.98l.33.89c.18.5.58.89 1.08 1.08l.89.33c.49.18.49.87 0 1.05l-.89.33c-.5.18-.9.58-1.08 1.08l-.33.89c-.18.49-.87.49-1.05 0l-.33-.89a1.87 1.87 0 00-1.08-1.08l-.89-.33c-.49-.18-.49-.87 0-1.05l.89-.33c.5-.18.9-.58 1.08-1.08l.33-.89c.18-.49.87-.49 1.05 0z" fill="#C0429F"/></svg> Generating&hellip;</button>
@@ -1896,7 +1863,7 @@
                         <div class="spec-card">
                             <div class="spec-card__header">
                                 <div>
-                                    <h3 class="spec-card__title">Suggestion Chips</h3>
+                                    <h3 class="spec-card__title">Suggestion chips</h3>
                                     <p class="spec-card__desc">Low-friction triggers that help users "speak" to Glow without typing. Ghost Ruby style, no icon. On hover the Active Spectrum travels around the stroke. Maximum 4 per context.</p>
                                 </div>
                                 <span class="spec-card__badge">Atom</span>
@@ -1912,7 +1879,7 @@
                                     </div>
                                 </div>
                                 <div>
-                                    <h4 style="font-size:12px; font-weight:600; color:#5f5f5f; text-transform:uppercase; letter-spacing:0.5px; margin:0 0 10px;">Hover / Active</h4>
+                                    <h4 style="font-size:12px; font-weight:600; color:#5f5f5f; text-transform:uppercase; letter-spacing:0.5px; margin:0 0 10px;">Hover / active</h4>
                                     <div class="chip-demo">
                                         <button class="glow-chip glow-chip--active">Best channel</button>
                                         <button class="glow-chip">Suggest audience</button>
@@ -1937,7 +1904,7 @@
                         <div class="spec-card">
                             <div class="spec-card__header">
                                 <div>
-                                    <h3 class="spec-card__title">Recommendation Cards</h3>
+                                    <h3 class="spec-card__title">Recommendation cards</h3>
                                     <p class="spec-card__desc">Structured cards that explain "the why" behind Glow's suggestions. Live inside the chat thread or Copilot panel.</p>
                                 </div>
                                 <span class="spec-card__badge spec-card__badge--ready">Ready</span>
@@ -1984,7 +1951,7 @@
                                     </div>
                                 </div>
                                 <div>
-                                    <h4 style="font-size:12px; font-weight:600; color:#5f5f5f; text-transform:uppercase; letter-spacing:0.5px; margin:0 0 6px;">Clickable Card (Single Action)</h4>
+                                    <h4 style="font-size:12px; font-weight:600; color:#5f5f5f; text-transform:uppercase; letter-spacing:0.5px; margin:0 0 6px;">Clickable card (single action)</h4>
                                     <p class="text-body" style="font-size:12px; margin:0 0 10px;">Whole card is the tap target. Sparkle top-right. Use for quick suggestions that don't need rationale.</p>
                                     <div style="display:flex; gap:12px; flex-wrap:wrap;">
                                         <div class="glow-click-card">
@@ -2019,13 +1986,13 @@
                             </div>
                         </div>
 
-                        <h3 class="heading-3">Do / Don't</h3>
+                        <h3 class="heading-3">Do / don't</h3>
                         <div class="do-dont">
                             <div class="do-dont__col do-dont__col--dont">
                                 <span class="do-dont__badge" role="img" aria-label="Don't"><svg class="ic" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></span>
                                 <ul class="do-dont__list">
                                     <li>Use cards for simple navigation tasks (use chips)</li>
-                                    <li>Show more than 4 chips — causes decision paralysis</li>
+                                    <li>Show more than 4 chips (it causes decision paralysis)</li>
                                     <li>Put a sparkle on chips (save it for action buttons)</li>
                                     <li>Auto-dismiss cards without user action</li>
                                     <li>Mix chip and card styles in the same row</li>
@@ -2047,7 +2014,7 @@
                     <!-- ===== Triggers ===== -->
                     <section id="triggers" class="section">
                         <h2 class="heading-2">Triggers</h2>
-                        <p class="text-body">The two global entry points that signal Glow is present and available: the Floating Action Button on mobile/collapsed views, and the Glow mark persona mark in navigation and panel headers.</p>
+                        <p class="text-body">The two global entry points that signal Glow is present and available: the floating action button (FAB) on mobile and collapsed views, and the Glow mark in navigation and panel headers.</p>
 
                         <div class="spec-card">
                             <div class="spec-card__header">
@@ -2092,7 +2059,7 @@
                                         <tr><td>Min clear zone</td><td>16px from any other UI element</td><td>&mdash;</td></tr>
                                     </tbody>
                                 </table>
-                                <p class="spec-card__specs-label">Behavior &amp; Animation</p>
+                                <p class="spec-card__specs-label">Behavior &amp; animation</p>
                                 <table class="properties-table">
                                     <thead><tr><th>Interaction</th><th>Spec</th><th>Applied to</th></tr></thead>
                                     <tbody>
@@ -2104,7 +2071,7 @@
                                         <tr><td>Dismisses</td><td><code>scale(1 → 0)</code> + <code>opacity(1 → 0)</code>, 200ms ease-in</td><td>Button container</td></tr>
                                     </tbody>
                                 </table>
-                                <p class="spec-card__specs-label">Do / Don't</p>
+                                <p class="spec-card__specs-label">Do / don't</p>
                                 <div class="do-dont">
                                     <div class="do-dont__col do-dont__col--dont">
                                         <span class="do-dont__badge" role="img" aria-label="Don't"><svg class="ic" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></span>
@@ -2134,31 +2101,31 @@
                             <div class="spec-card__header">
                                 <div>
                                     <h3 class="spec-card__title">Glow mark</h3>
-                                    <p class="spec-card__desc">The persona mark — used in navigation bars, panel headers, and overlays to signal that Glow is present and active. Minimum display size is 32px. The icon breathes on surfaces where Glow is available but not yet engaged.</p>
+                                    <p class="spec-card__desc">The persona mark, used in navigation bars, panel headers and overlays to signal that Glow is present and active. Minimum display size is 32px. The icon breathes on surfaces where Glow is available but not yet engaged.</p>
                                 </div>
                                 <span class="spec-card__badge spec-card__badge--ready">Ready</span>
                             </div>
                             <div class="spec-card__stage" style="flex-direction:column; align-items:stretch; gap:24px;">
                                 <div>
-                                    <h4 style="font-size:12px; font-weight:600; color:#5f5f5f; text-transform:uppercase; letter-spacing:0.5px; margin:0 0 10px;">Color Variants</h4>
+                                    <h4 style="font-size:12px; font-weight:600; color:#5f5f5f; text-transform:uppercase; letter-spacing:0.5px; margin:0 0 10px;">Color variants</h4>
                                     <div style="display:flex;gap:16px;flex-wrap:wrap;">
                                         <!-- Black on white -->
                                         <div style="background:#ffffff;border:1px solid rgba(40,30,20,0.08);border-radius:12px;padding:24px 32px;display:flex;flex-direction:column;align-items:center;gap:12px;flex:1;min-width:140px;">
-                                            <img class="glow-head-breath" src="images/glow-head.svg" width="32" height="32" alt="Glow mark — Black">
+                                            <img class="glow-head-breath" src="images/glow-head.svg" width="32" height="32" alt="Glow mark, black">
                                             <div style="font-size:12px;font-weight:600;color:#5f5f5f;font-family:Lato,sans-serif;">Black</div>
                                             <code style="font-size:11px;color:#9E9E9E;">#0A0A0A</code>
                                             <div style="font-size:11px;color:#9E9E9E;font-family:Lato,sans-serif;text-align:center;">Light surfaces<br>Default product nav</div>
                                         </div>
                                         <!-- Ruby on light -->
                                         <div style="background:rgba(192,66,159,0.04);border:1px solid rgba(192,66,159,0.12);border-radius:12px;padding:24px 32px;display:flex;flex-direction:column;align-items:center;gap:12px;flex:1;min-width:140px;">
-                                            <img class="glow-head-breath" src="images/glow-head-ruby.svg" width="32" height="32" alt="Glow mark — Ruby">
+                                            <img class="glow-head-breath" src="images/glow-head-ruby.svg" width="32" height="32" alt="Glow mark, Ruby Berry">
                                             <div style="font-size:12px;font-weight:600;color:#C0429F;font-family:Lato,sans-serif;">Ruby Berry</div>
                                             <code style="font-size:11px;color:#C0429F;">#C0429F</code>
                                             <div style="font-size:11px;color:#9E9E9E;font-family:Lato,sans-serif;text-align:center;">Active / engaged state<br>Copilot panel header</div>
                                         </div>
                                         <!-- White on dark -->
                                         <div style="background:#1a1a2e;border-radius:12px;padding:24px 32px;display:flex;flex-direction:column;align-items:center;gap:12px;flex:1;min-width:140px;">
-                                            <img class="glow-head-breath" src="images/glow-head-white.svg" width="32" height="32" alt="Glow mark — White">
+                                            <img class="glow-head-breath" src="images/glow-head-white.svg" width="32" height="32" alt="Glow mark, white">
                                             <div style="font-size:12px;font-weight:600;color:rgba(255,255,255,0.8);font-family:Lato,sans-serif;">White</div>
                                             <code style="font-size:11px;color:rgba(255,255,255,0.5);">#FFFFFF</code>
                                             <div style="font-size:11px;color:rgba(255,255,255,0.4);font-family:Lato,sans-serif;text-align:center;">Dark backgrounds<br>FAB · Overlay header</div>
@@ -2198,7 +2165,7 @@
                                 <table class="properties-table">
                                     <thead><tr><th>Property</th><th>Value</th></tr></thead>
                                     <tbody>
-                                        <tr><td>Minimum size</td><td>32px — never smaller</td></tr>
+                                        <tr><td>Minimum size</td><td>32px, never smaller</td></tr>
                                         <tr><td>Variants</td><td>Black · Ruby Berry · White</td></tr>
                                         <tr><td>File format</td><td>SVG (3 source files per variant)</td></tr>
                                         <tr><td>Eye fill</td><td>Always white regardless of body color</td></tr>
@@ -2214,18 +2181,18 @@
                                         <tr><td>Available (idle)</td><td><code>scale(1.0 → 1.05 → 1.0)</code></td><td>4s ease-in-out ∞</td><td>Glow is available, not yet engaged</td></tr>
                                         <tr><td>Hover</td><td>Breath pauses · <code>rotate(15deg)</code> · brightness +10%</td><td>500ms ease-out transition</td><td>Inviting interaction</td></tr>
                                         <tr><td>Active/click</td><td><code>scale(0.9)</code></td><td>100ms ease</td><td>Haptic-like feedback</td></tr>
-                                        <tr><td>Engaged / generating</td><td>Breath pauses, icon static</td><td>&mdash;</td><td>Glow is working — no competing motion</td></tr>
+                                        <tr><td>Engaged / generating</td><td>Breath pauses, icon static</td><td>&mdash;</td><td>Glow is working, so no competing motion</td></tr>
                                     </tbody>
                                 </table>
-                                <p class="spec-card__specs-label">Usage Contexts</p>
+                                <p class="spec-card__specs-label">Usage contexts</p>
                                 <table class="properties-table">
                                     <thead><tr><th>Surface</th><th>Variant</th><th>Size</th><th>Breath</th></tr></thead>
                                     <tbody>
-                                        <tr><td>Product top nav</td><td>Black</td><td>32px</td><td>Yes — when Glow is available</td></tr>
-                                        <tr><td>Copilot panel header</td><td>Ruby Berry</td><td>32px</td><td>No — static when panel is open</td></tr>
-                                        <tr><td>Overlay backdrop header</td><td>White</td><td>40px</td><td>Yes — before user engages</td></tr>
-                                        <tr><td>Full-page canvas topbar</td><td>Ruby Berry</td><td>32px</td><td>No — static in active session</td></tr>
-                                        <tr><td>FAB (floating button)</td><td>White inside ruby circle</td><td>32px in 56px FAB</td><td>Yes — always breathing</td></tr>
+                                        <tr><td>Product top nav</td><td>Black</td><td>32px</td><td>Yes, when Glow is available</td></tr>
+                                        <tr><td>Copilot panel header</td><td>Ruby Berry</td><td>32px</td><td>No, static when the panel is open</td></tr>
+                                        <tr><td>Overlay backdrop header</td><td>White</td><td>40px</td><td>Yes, until the user engages</td></tr>
+                                        <tr><td>Full-page canvas topbar</td><td>Ruby Berry</td><td>32px</td><td>No, static in an active session</td></tr>
+                                        <tr><td>FAB (floating button)</td><td>White inside ruby circle</td><td>32px in 56px FAB</td><td>Yes, always breathing</td></tr>
                                         <tr><td>Empty state / onboarding</td><td>Ruby Berry</td><td>48px</td><td>Yes</td></tr>
                                     </tbody>
                                 </table>
@@ -2235,7 +2202,7 @@
 
                     <!-- ===== Persona Menu ===== -->
                     <section id="persona-dropdown" class="section">
-                        <h2 class="heading-2">Persona Menu</h2>
+                        <h2 class="heading-2">Persona menu</h2>
                         <p class="text-body">The Glow mark in a panel header opens Glow's menu: new chat, history, prompts and saved work. It's the same drawer used on every surface in the hub playground.</p>
 
                         <style>
@@ -2317,7 +2284,7 @@
                         <div class="spec-card">
                             <div class="spec-card__header">
                                 <div>
-                                    <h3 class="spec-card__title">Persona Menu</h3>
+                                    <h3 class="spec-card__title">Persona menu</h3>
                                     <p class="spec-card__desc">A 200px drawer that slides in from the left edge of the panel, over a soft blurred wash. Click the Glow mark in the Copilot header to try it.</p>
                                 </div>
                                 <span class="spec-card__badge spec-card__badge--ready">Ready</span>
@@ -2423,14 +2390,14 @@
 
                     <!-- ===== Guidelines & Animation ===== -->
                     <section id="guidelines" class="section">
-                        <h2 class="heading-2">Guidelines &amp; Animation</h2>
+                        <h2 class="heading-2">Guidelines &amp; animation</h2>
 
                         <a class="vl-link-card" href="ai-visual-language.html#palette">
                             <span class="vl-link-card__text"><strong>Why Ruby Berry?</strong> The color rationale and full palette live on Visual Language.</span>
                             <span class="vl-link-card__arrow" aria-hidden="true">&rarr;</span>
                         </a>
 
-                        <h3 class="heading-3" style="margin-top:32px;">Animation Specs</h3>
+                        <h3 class="heading-3" style="margin-top:32px;">Animation specs</h3>
                         <table class="properties-table">
                             <thead><tr><th>Animation</th><th>Duration</th><th>Easing</th><th>Trigger</th></tr></thead>
                             <tbody>
@@ -2443,7 +2410,7 @@
                             </tbody>
                         </table>
 
-                        <h3 class="heading-3" style="margin-top:32px; padding-top:24px; border-top:1px solid rgba(40,30,20,0.08);">Keyboard Shortcuts</h3>
+                        <h3 class="heading-3" style="margin-top:32px; padding-top:24px; border-top:1px solid rgba(40,30,20,0.08);">Keyboard shortcuts</h3>
                         <table class="properties-table">
                             <thead><tr><th>Key</th><th>Action</th><th>State</th></tr></thead>
                             <tbody>
@@ -2456,14 +2423,14 @@
 
                     <!-- ===== Component API ===== -->
                     <section id="api" class="section">
-                        <h2 class="heading-2">API &amp; Specs</h2>
+                        <h2 class="heading-2">API &amp; specs</h2>
                         <p class="text-body">Production <code>&lt;glow-prompt-box&gt;</code> Web Component attributes and events.</p>
 
                         <div class="spec-card">
                             <div class="spec-card__header">
                                 <div>
-                                    <h3 class="spec-card__title">Component API (Proposed)</h3>
-                                    <p class="spec-card__desc">Declarative attributes drive state, layout, and theme. Two custom events cover the interaction surface consumers need to wire up.</p>
+                                    <h3 class="spec-card__title">Component API (proposed)</h3>
+                                    <p class="spec-card__desc">Declarative attributes drive state, layout and theme. Two custom events cover the interaction surface consumers need to wire up.</p>
                                 </div>
                                 <span class="spec-card__badge spec-card__badge--core">Core</span>
                             </div>
@@ -2508,11 +2475,11 @@ promptBox.addEventListener('glow-prompt-submit', (e) =&gt; {
                     </section>
 
                     <div class="related-pages">
-                        <h3 class="heading-3">Related Pages</h3>
+                        <h3 class="heading-3">Related pages</h3>
                         <div class="related-pages-list">
-                            <a href="ai-visual-specs.html">AI Visual Specs</a>
-                            <a href="ai-prompt-input.html">Prompt Input Patterns</a>
-                            <a href="ai-processing-states.html">Processing States</a>
+                            <a href="ai-visual-specs.html">AI visual specs</a>
+                            <a href="ai-prompt-input.html">Prompt input patterns</a>
+                            <a href="ai-processing-states.html">Processing states</a>
                         </div>
                     </div>
     </main>
@@ -2749,7 +2716,7 @@ promptBox.addEventListener('glow-prompt-submit', (e) =&gt; {
             clearError();
             if (type === 'validation') {
                 box.classList.add('glow-prompt-box--validation-error');
-                helperText.innerHTML = 'Please enter a prompt to begin.';
+                helperText.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5M12 16.5h.01"/></svg>Please enter a prompt to begin.';
                 // Auto-clear after shake completes
                 setTimeout(function() {
                     box.classList.remove('glow-prompt-box--validation-error');
@@ -2765,7 +2732,7 @@ promptBox.addEventListener('glow-prompt-submit', (e) =&gt; {
                 if (!textarea.value && streamArea.textContent) {
                     textarea.value = streamArea.textContent;
                 }
-                helperText.innerHTML = 'Glow is having a moment. <a onclick="triggerRetry()">Retry?</a>';
+                helperText.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5M12 16.5h.01"/></svg>Glow is having a moment. <button type="button" class="glow-prompt-box__helper-action" onclick="triggerRetry()">Retry</button>';
                 currentState = 'system-error';
             }
             if (type === 'clear') {

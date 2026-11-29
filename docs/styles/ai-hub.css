@@ -320,30 +320,45 @@ body.ai-hub {
 }
 
 /* ===== Properties Table (reused from design system) ===== */
-.ai-hub__table {
+/* One table style for every page (also used by .properties-table on Components) */
+.ai-hub__table,
+.ai-hub__content .properties-table {
     width: 100%;
     border-collapse: collapse;
     font-size: 15px;
     margin: 16px 0;
+    font-family: Lato, sans-serif;
 }
-.ai-hub__table th {
+.ai-hub__table th,
+.ai-hub__content .properties-table th {
     text-align: left;
     padding: 10px 14px;
-    background: #f5f6fa;
+    background: rgba(214, 211, 209, 0.35);
     font-weight: 600;
-    color: #435773;
-    border-bottom: 1px solid rgba(40, 30, 20, 0.08);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: #57534E;
+    border-bottom: 1px solid rgba(40, 30, 20, 0.1);
 }
-.ai-hub__table td {
+.ai-hub__table td,
+.ai-hub__content .properties-table td {
     padding: 10px 14px;
-    border-bottom: 1px solid rgba(40, 30, 20, 0.04);
-    color: #4a4a4a;
+    border-bottom: 1px solid rgba(40, 30, 20, 0.06);
+    font-size: 15px;
+    color: #292524;
+    vertical-align: top;
 }
-.ai-hub__table code {
-    font-size: 14px;
-    background: rgba(0, 0, 0, 0.04);
+.ai-hub__table tr:last-child td,
+.ai-hub__content .properties-table tr:last-child td { border-bottom: none; }
+.ai-hub__table code,
+.ai-hub__content .properties-table code {
+    font-family: 'SF Mono', Consolas, Monaco, monospace;
+    font-size: 13px;
+    color: #6E265C;
+    background: rgba(192, 66, 159, 0.07);
     padding: 2px 6px;
-    border-radius: 3px;
+    border-radius: 4px;
 }
 
 /* ===== Token Swatches ===== */
