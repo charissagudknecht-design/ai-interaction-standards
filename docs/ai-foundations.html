@@ -169,6 +169,64 @@
             color: #9E9E9E;
             font-family: Lato, sans-serif;
         }
+
+        /* ===== Surface previews: mini product frame with each surface ===== */
+        .surface-card__preview.sp {
+            position: relative; display: block; padding: 0; overflow: hidden;
+            min-height: 200px; background: #f0f2f7; border: 1px solid rgba(40,30,20,0.06);
+        }
+        .sp__nav { position: absolute; top: 0; bottom: 0; left: 0; width: 14px; background: #003171; }
+        .sp__top { position: absolute; top: 0; left: 14px; right: 0; height: 22px; background: #fff; border-bottom: 1px solid rgba(0,0,0,0.06); display: flex; align-items: center; gap: 5px; padding: 0 8px; }
+        .sp__brand { width: 34px; height: 5px; border-radius: 3px; background: #003171; opacity: 0.7; }
+        .sp__sp { flex: 1; }
+        .sp__dot { width: 10px; height: 10px; border-radius: 50%; background: #edeff5; }
+        .sp__mark { width: 11px; height: 11px; background: #5A2A7A; -webkit-mask: url("images/glow-head-ruby.svg") center / contain no-repeat; mask: url("images/glow-head-ruby.svg") center / contain no-repeat; }
+        .sp__mark--ruby { background: linear-gradient(137deg, #C0429F, #5A2A7A); }
+        .sp__body { position: absolute; top: 30px; left: 22px; right: 8px; bottom: 8px; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: 26px 1fr; gap: 6px; }
+        .sp__tile { background: #fff; border-radius: 4px; }
+        .sp__tile--wide { grid-column: span 2; }
+        .sp__line { height: 4px; border-radius: 2px; background: #e4e6ee; margin: 6px 6px 0; }
+        .sp__line--s { width: 50%; }
+        .sp__line--ruby { background: rgba(192,66,159,0.35); }
+        /* Assistant overlay */
+        .sp__veil { position: absolute; inset: 0; background: linear-gradient(135deg, rgba(251,236,214,0.55), rgba(192,66,159,0.10)); backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px); }
+        .sp__modal { position: absolute; left: 50%; top: 50%; width: 58%; transform: translate(-50%, -50%); background: #fff; border-radius: 8px; box-shadow: 0 8px 24px rgba(90,42,122,0.15); padding: 10px; }
+        .sp__modal-head { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; }
+        .sp__prompt { height: 16px; border-radius: 4px; border: 1px solid #C0429F; margin-top: 8px; }
+        /* Copilot sidebar */
+        .sp__copilot { position: absolute; top: 30px; right: 8px; bottom: 8px; width: 34%; background: #fff; border-radius: 6px; box-shadow: 0 4px 16px rgba(90,42,122,0.12); padding: 8px; display: flex; flex-direction: column; gap: 5px; }
+        .sp__bubble { height: 14px; border-radius: 6px; background: #f6f1f9; width: 80%; }
+        .sp__bubble--me { align-self: flex-end; background: rgba(192,66,159,0.12); width: 55%; }
+        .sp__copilot .sp__prompt { margin-top: auto; }
+        .sp__body--squeeze { right: calc(34% + 16px); grid-template-columns: repeat(2, 1fr); }
+        /* Canvas */
+        .sp__canvas { position: absolute; top: 22px; left: 14px; right: 0; bottom: 0; background: #fff; display: grid; grid-template-columns: 36% 1fr; }
+        .sp__thread { border-right: 1px solid rgba(0,0,0,0.06); padding: 8px; display: flex; flex-direction: column; gap: 5px; }
+        .sp__doc { padding: 10px 12px; background: #fbf9fc; }
+        .sp__doc-title { height: 7px; width: 45%; border-radius: 3px; background: #0a0a0a; opacity: 0.75; margin-bottom: 8px; }
+        .sp__chart { height: 46px; margin-top: 10px; border-radius: 4px; background: linear-gradient(180deg, rgba(192,66,159,0.18), rgba(192,66,159,0.03)); position: relative; }
+        .sp__chart::after { content: ""; position: absolute; left: 8%; right: 8%; bottom: 10px; height: 22px; border-top: 2px solid #C0429F; border-radius: 50% 50% 0 0; }
+        /* Inline */
+        .sp__spark { position: absolute; top: 4px; right: 5px; width: 10px; height: 10px; background: #C0429F; -webkit-mask: url("images/glow-sparkle.svg") center / contain no-repeat; mask: url("images/glow-sparkle.svg") center / contain no-repeat; }
+        .sp__pop { position: absolute; top: 64px; left: 40%; width: 46%; background: #fff; border-radius: 6px; box-shadow: 0 6px 18px rgba(90,42,122,0.15); padding: 8px; border: 1px solid rgba(192,66,159,0.25); }
+        .sp__pop::before { content: ""; position: absolute; top: -5px; right: 18px; width: 8px; height: 8px; background: #fff; border-left: 1px solid rgba(192,66,159,0.25); border-top: 1px solid rgba(192,66,159,0.25); transform: rotate(45deg); }
+        .sp__chips { display: flex; gap: 4px; margin-top: 7px; }
+        .sp__chip { height: 10px; flex: 1; border-radius: 6px; border: 1px solid rgba(192,66,159,0.35); }
+        .sp__cap { position: absolute; left: 22px; right: 8px; bottom: 6px; font-size: 12px; color: #6b6b6b; text-align: right; }
+        /* Gentle entrance loop for each surface */
+        @keyframes sp-fade { 0%, 12% { opacity: 0; transform: translate(-50%, -46%) scale(0.96); } 24%, 88% { opacity: 1; transform: translate(-50%, -50%) scale(1); } 100% { opacity: 0; transform: translate(-50%, -50%) scale(1); } }
+        @keyframes sp-veil { 0%, 10% { opacity: 0; } 22%, 88% { opacity: 1; } 100% { opacity: 0; } }
+        @keyframes sp-slide { 0%, 12% { transform: translateX(110%); } 26%, 88% { transform: translateX(0); } 100% { transform: translateX(110%); } }
+        @keyframes sp-pop { 0%, 14% { opacity: 0; transform: translateY(-4px); } 26%, 88% { opacity: 1; transform: translateY(0); } 100% { opacity: 0; transform: translateY(0); } }
+        @keyframes sp-grow { 0%, 12% { clip-path: inset(0 0 0 100%); opacity: 1; } 30%, 88% { clip-path: inset(0 0 0 0); opacity: 1; } 100% { clip-path: inset(0 0 0 0); opacity: 0; } }
+        .sp--overlay .sp__modal { animation: sp-fade 6s ease-in-out infinite; }
+        .sp--overlay .sp__veil { animation: sp-veil 6s ease-in-out infinite; }
+        .sp--copilot .sp__copilot { animation: sp-slide 6s cubic-bezier(0.16, 1, 0.3, 1) infinite; }
+        .sp--canvas .sp__canvas { animation: sp-grow 6s cubic-bezier(0.16, 1, 0.3, 1) infinite; }
+        .sp--inline .sp__pop { animation: sp-pop 6s ease-out infinite; }
+        @media (prefers-reduced-motion: reduce) { .sp * { animation: none !important; } }
+        .sp-wrap { flex: 1; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+        .sp-cap { margin: 0; font-size: 14px; color: #6b6b6b; }
         .sc-h { display: flex; align-items: center; gap: 8px; }
         .sc-badge { width: 20px; height: 20px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; color: white; background: #1E6421; flex: none; }
         .sc-h--dont .sc-badge { background: #C55D27; }
@@ -677,7 +735,8 @@
                     <div class="surface-card__trigger">Header Glow mark</div>
                 </div>
                 <div class="surface-card__body">
-                    <div class="surface-card__preview">Fade-in center modal + backdrop blur</div>
+                    <div class="sp-wrap"><div class="surface-card__preview sp sp--overlay" role="img" aria-label="Preview: Fade-in center modal + backdrop blur"><div class="sp__nav"></div><div class="sp__top"><span class="sp__brand"></span><span class="sp__sp"></span><span class="sp__dot"></span><span class="sp__dot"></span><span class="sp__mark"></span></div><div class="sp__body"><div class="sp__tile"><div class="sp__line"></div><div class="sp__line sp__line--s"></div></div><div class="sp__tile"><div class="sp__line"></div><div class="sp__line sp__line--s"></div></div><div class="sp__tile"><div class="sp__line"></div><div class="sp__line sp__line--s"></div></div><div class="sp__tile sp__tile--wide"></div><div class="sp__tile"></div></div><div class="sp__veil"></div><div class="sp__modal"><div class="sp__modal-head"><span class="sp__mark sp__mark--ruby"></span><div class="sp__line" style="margin:0;flex:1;"></div></div><div class="sp__line"></div><div class="sp__line sp__line--s"></div><div class="sp__prompt"></div></div></div>
+                    <p class="sp-cap">Fade-in center modal + backdrop blur</p></div>
                     <div class="surface-card__details">
                         <h4 class="sc-h sc-h--do"><span class="sc-badge"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Use when</h4>
                         <ul>
@@ -704,7 +763,8 @@
                     <div class="surface-card__trigger">Floating FAB</div>
                 </div>
                 <div class="surface-card__body">
-                    <div class="surface-card__preview">Slide-in from right, 16px floating gutter</div>
+                    <div class="sp-wrap"><div class="surface-card__preview sp sp--copilot" role="img" aria-label="Preview: Slide-in from right, 16px floating gutter"><div class="sp__nav"></div><div class="sp__top"><span class="sp__brand"></span><span class="sp__sp"></span><span class="sp__dot"></span><span class="sp__dot"></span><span class="sp__mark"></span></div><div class="sp__body sp__body--squeeze"><div class="sp__tile"><div class="sp__line"></div><div class="sp__line sp__line--s"></div></div><div class="sp__tile"><div class="sp__line"></div><div class="sp__line sp__line--s"></div></div><div class="sp__tile sp__tile--wide"></div><div class="sp__tile"></div></div><div class="sp__copilot"><div style="display:flex;align-items:center;gap:5px;"><span class="sp__mark sp__mark--ruby"></span><div class="sp__line" style="margin:0;width:40%;"></div></div><div class="sp__bubble"></div><div class="sp__bubble sp__bubble--me"></div><div class="sp__bubble" style="width:70%"></div><div class="sp__prompt"></div></div></div>
+                    <p class="sp-cap">Slide-in from right, 16px floating gutter</p></div>
                     <div class="surface-card__details">
                         <h4 class="sc-h sc-h--do"><span class="sc-badge"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Use when</h4>
                         <ul>
@@ -731,7 +791,8 @@
                     <div class="surface-card__trigger">Inline "Optimize" Button</div>
                 </div>
                 <div class="surface-card__body">
-                    <div class="surface-card__preview">Full-page takeover &rarr; split-view (thread + artifacts)</div>
+                    <div class="sp-wrap"><div class="surface-card__preview sp sp--canvas" role="img" aria-label="Preview: Full-page takeover to split-view (thread + artifacts)"><div class="sp__nav"></div><div class="sp__top"><span class="sp__brand"></span><span class="sp__sp"></span><span class="sp__dot"></span><span class="sp__dot"></span><span class="sp__mark"></span></div><div class="sp__body"><div class="sp__tile"><div class="sp__line"></div><div class="sp__line sp__line--s"></div></div><div class="sp__tile"><div class="sp__line"></div><div class="sp__line sp__line--s"></div></div><div class="sp__tile"><div class="sp__line"></div><div class="sp__line sp__line--s"></div></div><div class="sp__tile sp__tile--wide"></div><div class="sp__tile"></div></div><div class="sp__canvas"><div class="sp__thread"><div style="display:flex;align-items:center;gap:5px;"><span class="sp__mark sp__mark--ruby"></span><div class="sp__line" style="margin:0;width:50%;"></div></div><div class="sp__bubble"></div><div class="sp__bubble sp__bubble--me"></div><div class="sp__bubble" style="width:65%"></div><div class="sp__prompt" style="margin-top:auto;"></div></div><div class="sp__doc"><div class="sp__doc-title"></div><div class="sp__line" style="margin:0 0 5px;"></div><div class="sp__line" style="margin:0 0 5px;"></div><div class="sp__line sp__line--s" style="margin:0;"></div><div class="sp__chart"></div></div></div></div>
+                    <p class="sp-cap">Full-page takeover &rarr; split-view (thread + artifacts)</p></div>
                     <div class="surface-card__details">
                         <h4 class="sc-h sc-h--do"><span class="sc-badge"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Use when</h4>
                         <ul>
@@ -758,7 +819,8 @@
                     <div class="surface-card__trigger">Contextual Sparkle</div>
                 </div>
                 <div class="surface-card__body">
-                    <div class="surface-card__preview">Inline expansion or popover (no page shift)</div>
+                    <div class="sp-wrap"><div class="surface-card__preview sp sp--inline" role="img" aria-label="Preview: Inline expansion or popover (no page shift)"><div class="sp__nav"></div><div class="sp__top"><span class="sp__brand"></span><span class="sp__sp"></span><span class="sp__dot"></span><span class="sp__dot"></span><span class="sp__mark"></span></div><div class="sp__body"><div class="sp__tile"><div class="sp__line"></div><div class="sp__line sp__line--s"></div></div><div class="sp__tile" style="position:relative;"><div class="sp__line"></div><div class="sp__line sp__line--s"></div><span class="sp__spark"></span></div><div class="sp__tile"><div class="sp__line"></div><div class="sp__line sp__line--s"></div></div><div class="sp__tile sp__tile--wide"></div><div class="sp__tile"></div></div><div class="sp__pop"><div class="sp__line sp__line--ruby" style="margin:0 0 5px;width:40%;"></div><div class="sp__line" style="margin:0 0 4px;"></div><div class="sp__line sp__line--s" style="margin:0;"></div><div class="sp__chips"><span class="sp__chip"></span><span class="sp__chip"></span><span class="sp__chip"></span></div></div></div>
+                    <p class="sp-cap">Inline expansion or popover (no page shift)</p></div>
                     <div class="surface-card__details">
                         <h4 class="sc-h sc-h--do"><span class="sc-badge"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Use when</h4>
                         <ul>
