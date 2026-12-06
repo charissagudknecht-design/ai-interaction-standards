@@ -1174,17 +1174,17 @@
             letter-spacing: 0.6px; color: #A8A29E; white-space: nowrap;
         }
         .demo-controls__buttons {
-            display: inline-flex; align-items: center; gap: 2px; padding: 4px;
-            background: rgba(214,211,209,0.5); border-radius: 8px; border: 1px solid rgba(214,211,209,0.8);
+            display: inline-flex; align-items: center; gap: 2px; padding: 3px;
+            background: transparent; border-radius: 8px; border: 1px solid #D6D3D1;
         }
         .demo-btn {
             display: inline-flex; align-items: center; justify-content: center;
             height: 32px; padding: 0 12px; border: 1px solid transparent; border-radius: 6px; white-space: nowrap;
             background: transparent; font-size: 12px; font-weight: 500; font-family: Lato, sans-serif;
-            cursor: pointer; color: #78716C; transition: all 150ms ease;
+            cursor: pointer; color: #44403C; transition: all 150ms ease;
         }
-        .demo-btn:hover { color: #44403C; }
-        .demo-btn--active { background: white; color: #1C1917; font-weight: 500; box-shadow: 0 1px 2px rgba(0,0,0,0.06); }
+        .demo-btn:hover { color: #1C1917; background: #F5F5F4; }
+        .demo-btn--active, .demo-btn--active:hover { background: #FBEAF5; color: #A3337F; font-weight: 700; border-color: rgba(192,66,159,0.35); }
 
         .demo-playground {
             padding: 32px; background: #fafafa; border: 1px solid rgba(40,30,20,0.07);
@@ -2886,5 +2886,6 @@ promptBox.addEventListener('glow-prompt-submit', (e) =&gt; {
     check();
 })();
 </script>
+<script src="./scripts/theme.js"></script>
 </body>
 </html>
