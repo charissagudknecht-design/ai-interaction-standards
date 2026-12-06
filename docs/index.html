@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AI Design Hub - Rosewood Design System</title>
+    <link rel="icon" href="./images/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="./images/apple-touch-icon.png">
     <link rel="stylesheet" href="./styles/tokens.css">
     <link rel="stylesheet" href="./styles/theme-toggle.css">
     <script src="./scripts/theme.js"></script>
@@ -614,8 +616,17 @@
                     --color-text-plum: var(--ruby-300);   /* sparkles and AI actions in a bright Glow color */
                 }
                 :root[data-theme="dark"] .surf-vp-nav { background: var(--slate-750); }
-                :root[data-theme="dark"] .surf-vp-topbar__glow::before { background: linear-gradient(137deg, var(--glow-coral) 0%, var(--glow-magenta) 100%); }   /* Coral to Cool Magenta, same direction as the Glow FAB */
-                :root[data-theme="dark"] .surf-vp-topbar__glow:hover::before { background: var(--glow-gradient-warm); }
+                /* Floating Glow panels: a step lighter than the screen plus a deep shadow so their edges read */
+                :root[data-theme="dark"] .surf-assistant-panel,
+                :root[data-theme="dark"] .surf-inline-popover {
+                    background: var(--slate-750);
+                    box-shadow: 0 0 0 1px var(--slate-950), 0 18px 48px color-mix(in srgb, var(--color-shadow) 70%, transparent), 0 4px 12px color-mix(in srgb, var(--color-shadow) 45%, transparent);
+                }
+                :root[data-theme="dark"] .surf-vp-topbar__glow::before { background: linear-gradient(137deg, var(--ruby-500) 0%, var(--purple-550) 100%); }   /* the Glow FAB colors */
+                :root[data-theme="dark"] .surf-vp-topbar__glow:hover::before { background: linear-gradient(137deg, var(--ruby-500) 0%, var(--ruby-750) 100%); }   /* same hover as the FAB */
+                /* Sparkles share the FAB gradient so they read as Glow, not as gray icons */
+                :root[data-theme="dark"] .surf-viewport .surf-ai-action-btn svg path[fill="currentColor"],
+                :root[data-theme="dark"] .surf-viewport .surf-inline-sparkle-icon svg path { fill: url(#glowSparkleGrad); }
                 .surf-sidebar__head {
                     display: flex; align-items: center; justify-content: space-between;
                     padding: 14px 16px;
@@ -800,30 +811,18 @@
                 .surf-inline-suggestion__dot { width: 4px; height: 4px; border-radius: 50%; background: var(--ruby-500); flex-shrink: 0; }
 
                 /* Label badge on viewport */
-                .surf-active-label {
-                    position: absolute;
-                    top: 56px; left: 12px;
-                    background: color-mix(in srgb, var(--ruby-500) 90%, transparent);
-                    color: var(--color-text-on-accent); font-size: 11px; font-weight: 700;
-                    padding: 3px 10px; border-radius: 20px;
-                    font-family: Lato,sans-serif;
-                    z-index: 25;
-                    opacity: 0;
-                    transition: opacity 300ms;
-                    pointer-events: none;
-                    text-transform: uppercase;
-                    letter-spacing: 0.5px;
-                }
-                .surf-active-label.visible { opacity: 1; }
             </style>
 
             <div class="surf-playground">
 
                 <!-- Simulated Product Viewport -->
+                <!-- Shared gradient for sparkle icons in dark mode (matches the Glow FAB) -->
+                <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+                    <linearGradient id="glowSparkleGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color: var(--ruby-500)"/><stop offset="1" style="stop-color: var(--purple-550)"/></linearGradient>
+                </defs></svg>
                 <div class="surf-viewport" id="surfViewport">
 
                     <!-- Active label -->
-                    <div class="surf-active-label" id="surfLabel"></div>
 
                     <!-- Sidebar nav strip -->
                     <div class="surf-vp-nav">
@@ -1236,12 +1235,6 @@
             <script>
             (function() {
                 var viewport = document.getElementById('surfViewport');
-                var label = document.getElementById('surfLabel');
-
-                function setLabel(text) {
-                    if (text) { label.textContent = text; label.classList.add('visible'); }
-                    else { label.classList.remove('visible'); }
-                }
                 function setActiveBtn(id) {
                     document.querySelectorAll('.surf-btn').forEach(function(b) { b.classList.remove('surf-btn--active'); });
                     var overlayIcon = document.querySelector('#btnOverlay img');
@@ -1258,12 +1251,10 @@
                 function openOverlay() {
                     closeAll();
                     if (assistantPanel) assistantPanel.classList.add('open');
-                    setLabel('Surface 1: Assistant panel');
                     setActiveBtn('btnOverlay');
                 }
                 function closeOverlay() {
-                    if (assistantPanel) assistantPanel.classList.remove('open');
-                    setLabel(null); setActiveBtn(null);
+                    if (assistantPanel) assistantPanel.classList.remove('open'); setActiveBtn(null);
                 }
 
                 document.getElementById('btnOverlay').addEventListener('click', openOverlay);
@@ -1278,13 +1269,11 @@
                     closeAll();
                     sidebar.classList.add('open');
                     viewport.classList.add('copilot-open');
-                    setLabel('Surface 2: Copilot sidebar');
                     setActiveBtn('btnSidebar');
                 }
                 function closeSidebar() {
                     sidebar.classList.remove('open');
-                    viewport.classList.remove('copilot-open');
-                    setLabel(null); setActiveBtn(null);
+                    viewport.classList.remove('copilot-open'); setActiveBtn(null);
                 }
 
                 document.getElementById('btnSidebar').addEventListener('click', openSidebar);
@@ -1321,14 +1310,12 @@
                     inlineOpen = true;
                     sparkleBtn.classList.add('active');
                     popover.classList.add('open');
-                    setLabel('Surface 4: Inline widget');
                     setActiveBtn('btnInline');
                 }
                 function closeInline() {
                     inlineOpen = false;
                     sparkleBtn.classList.remove('active');
-                    popover.classList.remove('open');
-                    setLabel(null); setActiveBtn(null);
+                    popover.classList.remove('open'); setActiveBtn(null);
                 }
 
                 document.getElementById('btnInline').addEventListener('click', openInline);
