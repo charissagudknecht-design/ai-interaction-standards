@@ -3,15 +3,19 @@
  *
  * All colors are defined as swappable tokens so the Ruby Berry saturation
  * can be refined without touching component logic.
+ *
+ * Brand colors are fixed palette values (they look the same in light and dark).
+ * Text colors point at the role tokens in docs/styles/tokens.css, so they follow
+ * light and dark mode; the hex after the comma is the light-mode fallback.
  */
 
 export const glow = {
   // ── Brand Colors ──────────────────────────────────────────────────────
   rubyBerry: '#C0429F',
-  champagne: '#FBECD6',
+  champagne: 'var(--color-surface-champagne, #FBECD6)',
   neutralGray: '#9E9E9E',
-  textPrimary: '#0A0A0A',
-  textGhost: '#9E9E9E',
+  textPrimary: 'var(--color-text-primary, #0A0A0A)',
+  textGhost: 'var(--color-text-muted, #9E9E9E)',
 
   // ── Gradient (warm spectrum for "Glow" rainbow border) ───────────────
   gradient: ['#E082C0', '#C0429F', '#FF7584', '#FFB98C'] as const,

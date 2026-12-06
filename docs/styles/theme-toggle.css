@@ -1,0 +1,19 @@
+/* Sun/moon theme toggle, added to the nav by scripts/theme.js */
+.ai-theme-toggle {
+    position: absolute; right: 20px; top: 50%; transform: translateY(-50%);
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 38px; height: 38px; border-radius: 50%; border: 0;
+    background: transparent; color: var(--color-text-primary); cursor: pointer;
+    transition: background-color 0.2s;
+}
+.ai-theme-toggle:hover { background: color-mix(in srgb, var(--color-text-primary) 8%, transparent); }
+.ai-theme-toggle:focus-visible { outline: 2px solid var(--glow-accent); outline-offset: 2px; }
+.ai-theme-toggle svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.ai-theme-toggle__sun { display: none; }
+:root[data-theme="dark"] .ai-theme-toggle__sun { display: block; }
+:root[data-theme="dark"] .ai-theme-toggle__moon { display: none; }
+.ai-theme-toggle--float {
+    position: fixed; top: auto; right: 16px; bottom: 16px; transform: none; z-index: 9999;
+    background: var(--color-surface-default); box-shadow: 0 6px 20px color-mix(in srgb, var(--color-shadow) 18%, transparent);
+}
+@media (max-width: 1120px) { .ai-hub__nav-inner { padding-right: 64px; } }

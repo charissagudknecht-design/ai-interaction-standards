@@ -4,20 +4,23 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Visual Language - AI Design Hub</title>
+    <link rel="stylesheet" href="./styles/tokens.css">
+    <link rel="stylesheet" href="./styles/theme-toggle.css">
+    <script src="./scripts/theme.js"></script>
     <link rel="stylesheet" href="./styles/ai-hub.css" />
     <style>
         .vl-swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; margin: 1.5rem 0; }
-        .vl-swatch { border-radius: 8px; overflow: hidden; border: 1px solid rgba(40,30,20,0.07); background: white; }
+        .vl-swatch { border-radius: 8px; overflow: hidden; border: 1px solid var(--color-rule-hairline); background: var(--color-surface-default); }
         .vl-swatch__color { height: 56px; }
         .vl-swatch__info { padding: 8px 10px; }
-        .vl-swatch__name { font-size: 14px; font-weight: 600; color: #0a0a0a; display: block; }
-        .vl-swatch__value { font-size: 12px; color: #5f5f5f; font-family: Consolas, Monaco, monospace; }
-        .vl-swatch__token { font-size: 11px; color: var(--hub-accent, #C0429F); display: block; margin-top: 2px; }
+        .vl-swatch__name { font-size: 14px; font-weight: 600; color: var(--color-text-primary); display: block; }
+        .vl-swatch__value { font-size: 12px; color: var(--color-text-tertiary); font-family: Consolas, Monaco, monospace; }
+        .vl-swatch__token { font-size: 11px; color: var(--hub-accent, var(--color-text-accent)); display: block; margin-top: 2px; }
         .vl-confidence-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 1.5rem 0; }
         .vl-confidence-col { display: flex; flex-direction: column; gap: 8px; }
         .vl-confidence-col__label {
             font-size: 12px; font-weight: 700; text-transform: uppercase;
-            letter-spacing: 0.6px; color: #78716C;
+            letter-spacing: 0.6px; color: var(--color-text-tertiary-warm);
         }
         .vl-gradient-bar { height: 12px; border-radius: 6px; margin: 1rem 0; }
 
@@ -27,12 +30,12 @@
         .pal-card__title {
             font-size: 16px;
             font-weight: 700;
-            color: #1C1917;
+            color: var(--color-text-primary-soft);
             margin: 0 0 4px;
         }
         .pal-card__desc {
             font-size: 14px;
-            color: #78716C;
+            color: var(--color-text-tertiary-warm);
             margin: 0 0 16px;
         }
         .pal-grid {
@@ -43,8 +46,8 @@
         .pal-swatch {
             border-radius: 10px;
             overflow: hidden;
-            border: 1px solid rgba(214, 211, 209, 0.6);
-            background: white;
+            border: 1px solid color-mix(in srgb, var(--color-border-default) 60%, transparent);
+            background: var(--color-surface-default);
             display: flex; flex-direction: column;
         }
         .pal-swatch__bar {
@@ -57,29 +60,29 @@
             font-weight: 700;
             font-family: Lato, sans-serif;
         }
-        .pal-swatch__bar--light { color: #1C1917; }
-        .pal-swatch__bar--dark { color: white; }
+        .pal-swatch__bar--light { color: var(--neutral-900); }
+        .pal-swatch__bar--dark { color: var(--neutral-0); }
         .pal-swatch__icon { font-size: 15px; line-height: 1; }
         .pal-swatch__meta { padding: 12px 14px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
         .pal-swatch__row {
             display: flex; align-items: baseline; justify-content: space-between; gap: 8px;
         }
-        .pal-swatch__name { font-size: 15px; font-weight: 600; color: #1C1917; }
+        .pal-swatch__name { font-size: 15px; font-weight: 600; color: var(--color-text-primary-soft); }
         .pal-swatch__token {
-            font-size: 11px; color: var(--hub-accent, #C0429F);
+            font-size: 11px; color: var(--hub-accent, var(--color-text-accent));
             font-family: 'SF Mono', Consolas, Monaco, monospace; white-space: nowrap;
         }
         .pal-swatch__hex {
             font-family: 'SF Mono', Consolas, Monaco, monospace;
-            font-size: 14px; color: #78716C;
+            font-size: 14px; color: var(--color-text-tertiary-warm);
         }
-        .pal-swatch__usage { font-size: 14px; line-height: 1.5; color: #57534E; margin: 2px 0 10px; }
+        .pal-swatch__usage { font-size: 14px; line-height: 1.5; color: var(--color-text-secondary-warm); margin: 2px 0 10px; }
         .pal-swatch__bar--gradient {
             justify-content: center;
             position: relative;
             z-index: 10;
             overflow: hidden;
-            border: 1px solid rgba(255, 255, 255, 0.2);
+            border: 1px solid color-mix(in srgb, var(--neutral-0) 20%, transparent);
             background-size: 250% 250%;
             background-position: 0% 50%;
             transform: translateZ(0);
@@ -108,8 +111,8 @@
             z-index: 0;
             pointer-events: none;
         }
-        .pal-swatch__glow--ruby { background: radial-gradient(ellipse at center, rgba(192, 66, 159, 0.9), transparent 70%); }
-        .pal-swatch__glow--amber { background: radial-gradient(ellipse at center, rgba(197, 93, 39, 0.9), transparent 70%); }
+        .pal-swatch__glow--ruby { background: radial-gradient(ellipse at center, color-mix(in srgb, var(--ruby-500) 90%, transparent), transparent 70%); }
+        .pal-swatch__glow--amber { background: radial-gradient(ellipse at center, color-mix(in srgb, var(--orange-550) 90%, transparent), transparent 70%); }
 
         /* Animated gradient stroke preview */
         @property --vl-angle {
@@ -127,7 +130,7 @@
             border-radius: 12px;
             border: 2px solid transparent;
             background:
-                linear-gradient(white, white) padding-box,
+                linear-gradient(var(--color-surface-default), var(--color-surface-default)) padding-box,
                 conic-gradient(from var(--vl-angle, 0deg), var(--g1), var(--g2), var(--g3), var(--g4), var(--g1)) border-box;
             animation: vl-spin 2s linear infinite;
             display: flex;
@@ -136,14 +139,14 @@
             margin: 16px 0;
             font-family: Lato, sans-serif;
             font-size: 14px;
-            color: #9E9E9E;
+            color: var(--color-text-muted);
             letter-spacing: 0.5px;
         }
         /* ===== Confidence ramps ===== */
         .conf-ramp { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-        .conf-ramp__col { display: flex; flex-direction: column; border: 1px solid rgba(40,30,20,0.07); border-radius: 12px; overflow: hidden; background: white; }
-        .conf-ramp__title { font-size: 16px; font-weight: 700; color: #1C1917; padding: 20px 20px 4px; }
-        .conf-ramp__desc { font-size: 14px; line-height: 1.5; color: #57534E; margin: 0; padding: 0 20px 20px; }
+        .conf-ramp__col { display: flex; flex-direction: column; border: 1px solid var(--color-rule-hairline); border-radius: 12px; overflow: hidden; background: var(--color-surface-default); }
+        .conf-ramp__title { font-size: 16px; font-weight: 700; color: var(--color-text-primary-soft); padding: 20px 20px 4px; }
+        .conf-ramp__desc { font-size: 14px; line-height: 1.5; color: var(--color-text-secondary-warm); margin: 0; padding: 0 20px 20px; }
         .conf-ramp__step { min-height: 120px; box-sizing: border-box; padding: 16px 20px; font-size: 15px; font-weight: 700; display: flex; flex-direction: column; justify-content: flex-end; gap: 2px; }
         .conf-ramp__step code { font-size: 12px; font-weight: 400; opacity: 0.85; }
         @media (max-width: 900px) { .conf-ramp { grid-template-columns: 1fr; } }
@@ -152,30 +155,30 @@
             height: 120px; box-sizing: border-box;
             border: 2px solid transparent; border-radius: 10px 10px 0 0;
             background:
-                linear-gradient(#fff, #fff) padding-box,
+                linear-gradient(var(--color-surface-default), var(--color-surface-default)) padding-box,
                 conic-gradient(from var(--vl-angle, 0deg), var(--g1), var(--g2), var(--g3), var(--g4), var(--g1)) border-box;
             animation: vl-spin 3s linear infinite;
         }
         @media (prefers-reduced-motion: reduce) { .pb-ring, .vl-gradient-box { animation: none; } }
         .pal-swatch__contrast { align-self: flex-start; margin-top: auto; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 10px; }
-        .pal-swatch__contrast--pass { background: #E7F4E8; color: #1E6421; }
-        .pal-swatch__contrast--large { background: #FFF1BF; color: #705201; }
-        .pal-swatch__contrast--fail { background: #FFEEE3; color: #8E4018; }
+        .pal-swatch__contrast--pass { background: var(--color-surface-success); color: var(--color-text-success); }
+        .pal-swatch__contrast--large { background: var(--color-surface-caution); color: var(--color-text-caution); }
+        .pal-swatch__contrast--fail { background: var(--color-surface-warning); color: var(--color-text-warning); }
         .vl-subhead { font-size: 16px; font-weight: 700; margin: 24px 0 8px; }
-        .vl-chip { display: inline-block; width: 14px; height: 14px; border-radius: 4px; margin-right: 8px; vertical-align: -2px; border: 1px solid rgba(0,0,0,0.1); }
+        .vl-chip { display: inline-block; width: 14px; height: 14px; border-radius: 4px; margin-right: 8px; vertical-align: -2px; border: 1px solid var(--color-rule-subtle); }
         .vl-dd { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 28px; }
-        .vl-dd__card { position: relative; background: white; border: 1px solid rgba(40,30,20,0.07); border-bottom: 4px solid #1E6421; border-radius: 10px 10px 4px 4px; }
-        .vl-dd__card--dont { border-bottom-color: #C55D27; }
-        .vl-dd__badge { position: absolute; top: -18px; left: -18px; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 20px; font-weight: 700; background: #1E6421; box-shadow: 0 2px 6px rgba(0,0,0,0.12); }
-        .vl-dd__card--dont .vl-dd__badge { background: #C55D27; }
-        .vl-dd__preview { display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 32px 20px; border-bottom: 1px solid rgba(40,30,20,0.06); background: #FCFBFA; border-radius: 10px 10px 0 0; }
+        .vl-dd__card { position: relative; background: var(--color-surface-default); border: 1px solid var(--color-rule-hairline); border-bottom: 4px solid var(--green-800); border-radius: 10px 10px 4px 4px; }
+        .vl-dd__card--dont { border-bottom-color: var(--orange-550); }
+        .vl-dd__badge { position: absolute; top: -18px; left: -18px; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--color-text-on-accent); font-size: 20px; font-weight: 700; background: var(--green-800); box-shadow: 0 2px 6px color-mix(in srgb, var(--color-shadow) 12%, transparent); }
+        .vl-dd__card--dont .vl-dd__badge { background: var(--orange-550); }
+        .vl-dd__preview { display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 32px 20px; border-bottom: 1px solid var(--color-rule-hairline); background: var(--color-surface-subtle); border-radius: 10px 10px 0 0; }
         .vl-dd__btns { display: flex; align-items: center; gap: 12px; }
-        .vl-btn { display: inline-flex; align-items: center; gap: 6px; color: white; font-size: 14px; font-weight: 700; padding: 9px 18px; border-radius: 8px; }
+        .vl-btn { display: inline-flex; align-items: center; gap: 6px; color: var(--color-text-on-accent); font-size: 14px; font-weight: 700; padding: 9px 18px; border-radius: 8px; }
         .vl-pill { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; padding: 4px 12px; border-radius: 20px; }
         .vl-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; }
-        .vl-dd__list { margin: 0; padding: 18px 20px 20px 38px; font-size: 15px; line-height: 1.5; color: #44403C; display: flex; flex-direction: column; gap: 6px; }
+        .vl-dd__list { margin: 0; padding: 18px 20px 20px 38px; font-size: 15px; line-height: 1.5; color: var(--color-text-secondary); display: flex; flex-direction: column; gap: 6px; }
         @media (max-width: 760px) { .vl-dd { grid-template-columns: 1fr; } }
-        .pal-swatch__codes { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 6px; color: #A8A29E; }
+        .pal-swatch__codes { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 6px; color: var(--color-text-muted); }
         .ic { display: inline-block; vertical-align: -0.125em; flex: none; }
         .pal-grid--4 { grid-template-columns: repeat(4, 1fr); }
         @media (max-width: 900px) { .pal-grid, .pal-grid--4 { grid-template-columns: repeat(2, 1fr); } }
@@ -183,25 +186,25 @@
         .theme-banner {
             display: flex; flex-direction: row-reverse; justify-content: space-between; align-items: flex-start; gap: 40px;
             box-sizing: border-box; padding: 28px 32px; margin: 0 0 1.5rem;
-            border-radius: 12px; border: 1px solid rgba(40, 30, 20, 0.06);
-            background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+            border-radius: 12px; border: 1px solid var(--color-rule-hairline);
+            background: var(--color-surface-default); box-shadow: 0 1px 2px color-mix(in srgb, var(--color-shadow) 5%, transparent);
             font-family: Lato, sans-serif;
         }
         .theme-banner__mark {
             flex: none; width: 88px; height: 88px; position: relative; margin: 16px;
             will-change: transform; transform-origin: 50% 55%;
-            background: #C0429F;
+            background: var(--ruby-500);
             -webkit-mask: url("images/glow-head-ruby.svg") center / contain no-repeat;
             mask: url("images/glow-head-ruby.svg") center / contain no-repeat;
         }
         .theme-banner__mark::after {
             content: ""; position: absolute; inset: 0;
-            background: linear-gradient(137deg, #C0429F 0%, #5A2A7A 100%);
+            background: linear-gradient(137deg, var(--ruby-500) 0%, var(--purple-700) 100%);
             opacity: var(--shift, 0);
         }
-        .theme-banner__name { margin: 0; font-size: 22px; font-weight: 700; line-height: 1.3; color: #0A0A0A; }
-        .theme-banner__title { display: block; margin: 10px 0 14px; font-size: 14px; font-weight: 700; color: #0A0A0A; }
-        .theme-banner__body { margin: 0; font-size: 18px; line-height: 1.6; color: #1C1917; max-width: 62ch; transition: opacity 200ms ease; }
+        .theme-banner__name { margin: 0; font-size: 22px; font-weight: 700; line-height: 1.3; color: var(--color-text-primary); }
+        .theme-banner__title { display: block; margin: 10px 0 14px; font-size: 14px; font-weight: 700; color: var(--color-text-primary); }
+        .theme-banner__body { margin: 0; font-size: 18px; line-height: 1.6; color: var(--color-text-primary-soft); max-width: 62ch; transition: opacity 200ms ease; }
         .theme-banner__toggle[hidden] { display: none; }
         @media (max-width: 700px) { .theme-banner { flex-direction: column; align-items: flex-start; gap: 20px; padding: 28px 24px; } .theme-banner__mark { width: 56px; height: 56px; } .theme-banner__name { font-size: 22px; } }
     </style>
@@ -252,7 +255,7 @@
 
                 <div class="pal-grid">
                     <div class="pal-swatch">
-                        <div class="pal-swatch__bar pal-swatch__bar--dark" style="background:#C0429F;"></div>
+                        <div class="pal-swatch__bar pal-swatch__bar--dark" style="background:var(--ruby-500);"></div>
                         <div class="pal-swatch__meta">
                             <div class="pal-swatch__row"><span class="pal-swatch__name">Ruby Berry</span></div>
                             <div class="pal-swatch__codes"><code class="pal-swatch__hex">#C0429F</code><span aria-hidden="true">&middot;</span><code class="pal-swatch__hex">--glow-accent</code></div>
@@ -261,7 +264,7 @@
                         </div>
                     </div>
                     <div class="pal-swatch">
-                        <div class="pal-swatch__bar pal-swatch__bar--dark" style="background:#963DBD;"></div>
+                        <div class="pal-swatch__bar pal-swatch__bar--dark" style="background:var(--purple-550);"></div>
                         <div class="pal-swatch__meta">
                             <div class="pal-swatch__row"><span class="pal-swatch__name">Cool Magenta</span></div>
                             <div class="pal-swatch__codes"><code class="pal-swatch__hex">#963DBD</code><span aria-hidden="true">&middot;</span><code class="pal-swatch__hex">--glow-magenta</code></div>
@@ -270,7 +273,7 @@
                         </div>
                     </div>
                     <div class="pal-swatch">
-                        <div class="pal-swatch__bar pal-swatch__bar--dark" style="background:#5A2A7A;"></div>
+                        <div class="pal-swatch__bar pal-swatch__bar--dark" style="background:var(--purple-700);"></div>
                         <div class="pal-swatch__meta">
                             <div class="pal-swatch__row"><span class="pal-swatch__name">Deep Plum</span></div>
                             <div class="pal-swatch__codes"><code class="pal-swatch__hex">#5A2A7A</code><span aria-hidden="true">&middot;</span><code class="pal-swatch__hex">--glow-plum</code></div>
@@ -279,7 +282,7 @@
                         </div>
                     </div>
                     <div class="pal-swatch">
-                        <div class="pal-swatch__bar pal-swatch__bar--dark" style="background:#6E265C;"></div>
+                        <div class="pal-swatch__bar pal-swatch__bar--dark" style="background:var(--ruby-750);"></div>
                         <div class="pal-swatch__meta">
                             <div class="pal-swatch__row"><span class="pal-swatch__name">Dark Berry</span></div>
                             <div class="pal-swatch__codes"><code class="pal-swatch__hex">#6E265C</code><span aria-hidden="true">&middot;</span><code class="pal-swatch__hex">--glow-dark-berry</code></div>
@@ -288,7 +291,7 @@
                         </div>
                     </div>
                     <div class="pal-swatch">
-                        <div class="pal-swatch__bar pal-swatch__bar--dark" style="background:#FF7584;"></div>
+                        <div class="pal-swatch__bar pal-swatch__bar--dark" style="background:var(--red-300);"></div>
                         <div class="pal-swatch__meta">
                             <div class="pal-swatch__row"><span class="pal-swatch__name">Coral</span></div>
                             <div class="pal-swatch__codes"><code class="pal-swatch__hex">#FF7584</code><span aria-hidden="true">&middot;</span><code class="pal-swatch__hex">--glow-coral</code></div>
@@ -305,7 +308,7 @@
 
                 <div class="pal-grid">
                     <div class="pal-swatch">
-                        <div class="pal-swatch__bar pal-swatch__bar--light" style="background:#FEEEF9;"></div>
+                        <div class="pal-swatch__bar pal-swatch__bar--light" style="background:var(--ruby-50);"></div>
                         <div class="pal-swatch__meta">
                             <div class="pal-swatch__row"><span class="pal-swatch__name">Ruby Wash</span></div>
                             <div class="pal-swatch__codes"><code class="pal-swatch__hex">#FEEEF9</code><span aria-hidden="true">&middot;</span><code class="pal-swatch__hex">--glow-ruby-wash</code></div>
@@ -314,7 +317,7 @@
                         </div>
                     </div>
                     <div class="pal-swatch">
-                        <div class="pal-swatch__bar pal-swatch__bar--light" style="background:#FFEEE3;"></div>
+                        <div class="pal-swatch__bar pal-swatch__bar--light" style="background:var(--orange-50);"></div>
                         <div class="pal-swatch__meta">
                             <div class="pal-swatch__row"><span class="pal-swatch__name">Warm Wash Medium</span></div>
                             <div class="pal-swatch__codes"><code class="pal-swatch__hex">#FFEEE3</code><span aria-hidden="true">&middot;</span><code class="pal-swatch__hex">--glow-warm-wash</code></div>
@@ -323,7 +326,7 @@
                         </div>
                     </div>
                     <div class="pal-swatch">
-                        <div class="pal-swatch__bar pal-swatch__bar--light" style="background:#FFF6F1;"></div>
+                        <div class="pal-swatch__bar pal-swatch__bar--light" style="background:var(--orange-25);"></div>
                         <div class="pal-swatch__meta">
                             <div class="pal-swatch__row"><span class="pal-swatch__name">Warm Wash Light</span></div>
                             <div class="pal-swatch__codes"><code class="pal-swatch__hex">#FFF6F1</code><span aria-hidden="true">&middot;</span><code class="pal-swatch__hex">--glow-warm-wash-light</code></div>
@@ -332,7 +335,7 @@
                         </div>
                     </div>
                     <div class="pal-swatch">
-                        <div class="pal-swatch__bar pal-swatch__bar--light" style="background:linear-gradient(135deg, #FEEEF9 0%, #F1F0FD 100%);"></div>
+                        <div class="pal-swatch__bar pal-swatch__bar--light" style="background:linear-gradient(135deg, var(--ruby-50) 0%, var(--indigo-25) 100%);"></div>
                         <div class="pal-swatch__meta">
                             <div class="pal-swatch__row"><span class="pal-swatch__name">Gradient Wash</span></div>
                             <div class="pal-swatch__codes"><code class="pal-swatch__hex">#FEEEF9 &rarr; #F1F0FD</code><span aria-hidden="true">&middot;</span><code class="pal-swatch__hex">--glow-gradient-wash</code></div>
@@ -340,7 +343,7 @@
                         </div>
                     </div>
                     <div class="pal-swatch">
-                        <div class="pal-swatch__bar pal-swatch__bar--light" style="background:linear-gradient(165deg, #FFFFFF 30%, #EFEAF7 55%, #FFFFFF 80%);"></div>
+                        <div class="pal-swatch__bar pal-swatch__bar--light" style="background:linear-gradient(165deg, var(--neutral-0) 30%, var(--purple-50) 55%, var(--neutral-0) 80%);"></div>
                         <div class="pal-swatch__meta">
                             <div class="pal-swatch__row"><span class="pal-swatch__name">Gradient Highlight</span></div>
                             <div class="pal-swatch__codes"><code class="pal-swatch__hex">#FFFFFF &rarr; #EFEAF7</code><span aria-hidden="true">&middot;</span><code class="pal-swatch__hex">--glow-gradient-highlight</code></div>
@@ -356,7 +359,7 @@
 
                 <div class="pal-grid pal-grid--4">
                     <div class="pal-swatch">
-                        <div class="pal-swatch__bar pal-swatch__bar--dark" style="background:linear-gradient(135deg, #C0429F 0%, #963DBD 100%);"></div>
+                        <div class="pal-swatch__bar pal-swatch__bar--dark" style="background:linear-gradient(135deg, var(--ruby-500) 0%, var(--purple-550) 100%);"></div>
                         <div class="pal-swatch__meta">
                             <div class="pal-swatch__row"><span class="pal-swatch__name">Glow Gradient</span></div>
                             <div class="pal-swatch__codes"><code class="pal-swatch__hex">Berry &rarr; Magenta</code><span aria-hidden="true">&middot;</span><code class="pal-swatch__hex">--glow-gradient</code></div>
@@ -364,7 +367,7 @@
                         </div>
                     </div>
                     <div class="pal-swatch">
-                        <div class="pal-swatch__bar pal-swatch__bar--dark" style="background:linear-gradient(135deg, #C0429F 0%, #963DBD 50%, #5A2A7A 100%);"></div>
+                        <div class="pal-swatch__bar pal-swatch__bar--dark" style="background:linear-gradient(135deg, var(--ruby-500) 0%, var(--purple-550) 50%, var(--purple-700) 100%);"></div>
                         <div class="pal-swatch__meta">
                             <div class="pal-swatch__row"><span class="pal-swatch__name">Deep Berry Gradient</span></div>
                             <div class="pal-swatch__codes"><code class="pal-swatch__hex">Berry &rarr; Magenta &rarr; Plum</code><span aria-hidden="true">&middot;</span><code class="pal-swatch__hex">--glow-gradient-deep</code></div>
@@ -372,7 +375,7 @@
                         </div>
                     </div>
                     <div class="pal-swatch">
-                        <div class="pal-swatch__bar pal-swatch__bar--dark" style="background:linear-gradient(135deg, #C0429F 0%, #5A2A7A 100%);"></div>
+                        <div class="pal-swatch__bar pal-swatch__bar--dark" style="background:linear-gradient(135deg, var(--ruby-500) 0%, var(--purple-700) 100%);"></div>
                         <div class="pal-swatch__meta">
                             <div class="pal-swatch__row"><span class="pal-swatch__name">Dark Berry Gradient</span></div>
                             <div class="pal-swatch__codes"><code class="pal-swatch__hex">Berry &rarr; Plum</code><span aria-hidden="true">&middot;</span><code class="pal-swatch__hex">--glow-gradient-dark</code></div>
@@ -380,7 +383,7 @@
                         </div>
                     </div>
                     <div class="pal-swatch">
-                        <div class="pal-swatch__bar pal-swatch__bar--dark" style="background:linear-gradient(135deg, #C0429F 0%, #FF7584 100%);"></div>
+                        <div class="pal-swatch__bar pal-swatch__bar--dark" style="background:linear-gradient(135deg, var(--ruby-500) 0%, var(--red-300) 100%);"></div>
                         <div class="pal-swatch__meta">
                             <div class="pal-swatch__row"><span class="pal-swatch__name">Warm Gradient</span></div>
                             <div class="pal-swatch__codes"><code class="pal-swatch__hex">Berry &rarr; Coral</code><span aria-hidden="true">&middot;</span><code class="pal-swatch__hex">--glow-gradient-warm</code></div>
@@ -398,26 +401,26 @@
                 <div class="conf-ramp__col">
                     <div class="conf-ramp__title">High (90%+) &middot; confident</div>
                     <p class="conf-ramp__desc">AI is very sure. The user can accept with minimal review.</p>
-                    <div class="conf-ramp__step" style="background:#1E6421;color:#FFFFFF;">Green &middot; Icons and text<code>#1E6421 &middot; 7.2:1</code></div>
-                    <div class="conf-ramp__step" style="background:#418A44;color:#FFFFFF;">Green &middot; Dark accents<code>#418A44 &middot; 4.2:1</code></div>
-                    <div class="conf-ramp__step" style="background:#76AD78;color:#1C1917;">Green &middot; Light accents<code>#76AD78 &middot; 6.7:1</code></div>
-                    <div class="conf-ramp__step" style="background:#E7F4E8;color:#1E6421;">Green &middot; Backgrounds<code>#E7F4E8 &middot; 6.4:1</code></div>
+                    <div class="conf-ramp__step" style="background:var(--green-800);color:var(--neutral-0);">Green &middot; Icons and text<code>#1E6421 &middot; 7.2:1</code></div>
+                    <div class="conf-ramp__step" style="background:var(--green-650);color:var(--neutral-0);">Green &middot; Dark accents<code>#418A44 &middot; 4.2:1</code></div>
+                    <div class="conf-ramp__step" style="background:var(--green-450);color:var(--neutral-900);">Green &middot; Light accents<code>#76AD78 &middot; 6.7:1</code></div>
+                    <div class="conf-ramp__step" style="background:var(--green-50);color:var(--green-800);">Green &middot; Backgrounds<code>#E7F4E8 &middot; 6.4:1</code></div>
                 </div>
                 <div class="conf-ramp__col">
                     <div class="conf-ramp__title">Medium (60&ndash;89%) &middot; likely</div>
                     <p class="conf-ramp__desc">AI is fairly sure. The user should review before accepting.</p>
-                    <div class="conf-ramp__step" style="background:#705201;color:#FFFFFF;">Yellow &middot; Icons and text<code>#705201 &middot; 7.3:1</code></div>
-                    <div class="conf-ramp__step" style="background:#9C7506;color:#FFFFFF;">Yellow &middot; Dark accents<code>#9C7506 &middot; 4.2:1</code></div>
-                    <div class="conf-ramp__step" style="background:#C89A17;color:#1C1917;">Yellow &middot; Light accents<code>#C89A17 &middot; 6.7:1</code></div>
-                    <div class="conf-ramp__step" style="background:#FFF1BF;color:#705201;">Yellow &middot; Backgrounds<code>#FFF1BF &middot; 6.4:1</code></div>
+                    <div class="conf-ramp__step" style="background:var(--yellow-800);color:var(--neutral-0);">Yellow &middot; Icons and text<code>#705201 &middot; 7.3:1</code></div>
+                    <div class="conf-ramp__step" style="background:var(--yellow-700);color:var(--neutral-0);">Yellow &middot; Dark accents<code>#9C7506 &middot; 4.2:1</code></div>
+                    <div class="conf-ramp__step" style="background:var(--yellow-600);color:var(--neutral-900);">Yellow &middot; Light accents<code>#C89A17 &middot; 6.7:1</code></div>
+                    <div class="conf-ramp__step" style="background:var(--yellow-150);color:var(--yellow-800);">Yellow &middot; Backgrounds<code>#FFF1BF &middot; 6.4:1</code></div>
                 </div>
                 <div class="conf-ramp__col">
                     <div class="conf-ramp__title">Low (under 60%) &middot; uncertain</div>
                     <p class="conf-ramp__desc">AI is unsure. The user needs to verify or try another approach.</p>
-                    <div class="conf-ramp__step" style="background:#8E4018;color:#FFFFFF;">Orange &middot; Icons and text<code>#8E4018 &middot; 7.2:1</code></div>
-                    <div class="conf-ramp__step" style="background:#C55D27;color:#FFFFFF;">Orange &middot; Dark accents<code>#C55D27 &middot; 4.2:1</code></div>
-                    <div class="conf-ramp__step" style="background:#FA7E3F;color:#1C1917;">Orange &middot; Light accents<code>#FA7E3F &middot; 6.8:1</code></div>
-                    <div class="conf-ramp__step" style="background:#FFEEE3;color:#8E4018;">Orange &middot; Backgrounds<code>#FFEEE3 &middot; 6.4:1</code></div>
+                    <div class="conf-ramp__step" style="background:var(--orange-700);color:var(--neutral-0);">Orange &middot; Icons and text<code>#8E4018 &middot; 7.2:1</code></div>
+                    <div class="conf-ramp__step" style="background:var(--orange-550);color:var(--neutral-0);">Orange &middot; Dark accents<code>#C55D27 &middot; 4.2:1</code></div>
+                    <div class="conf-ramp__step" style="background:var(--orange-400);color:var(--neutral-900);">Orange &middot; Light accents<code>#FA7E3F &middot; 6.8:1</code></div>
+                    <div class="conf-ramp__step" style="background:var(--orange-50);color:var(--orange-700);">Orange &middot; Backgrounds<code>#FFEEE3 &middot; 6.4:1</code></div>
                 </div>
                 </div>
         </section>
@@ -428,7 +431,7 @@
 
                 <div class="pal-grid">
                     <div class="pal-swatch">
-                        <div class="pb-ring" style="--g1:#C0429F; --g2:#E082C0; --g3:#FBECD6; --g4:#E082C0;"></div>
+                        <div class="pb-ring" style="--g1:var(--ruby-500); --g2:var(--ruby-300); --g3:var(--color-surface-champagne); --g4:var(--ruby-300);"></div>
                         <div class="pal-swatch__meta">
                             <div class="pal-swatch__row"><span class="pal-swatch__name">Active Spectrum</span></div>
                             <code class="pal-swatch__hex">#C0429F &rarr; #E082C0 &rarr; #FBECD6 &rarr; #E082C0</code>
@@ -436,7 +439,7 @@
                         </div>
                     </div>
                     <div class="pal-swatch">
-                        <div class="pb-ring" style="--g1:#C0429F; --g2:#FA7E3F; --g3:#FFEEE3; --g4:#C55D27;"></div>
+                        <div class="pb-ring" style="--g1:var(--ruby-500); --g2:var(--orange-400); --g3:var(--color-surface-warning); --g4:var(--orange-550);"></div>
                         <div class="pal-swatch__meta">
                             <div class="pal-swatch__row"><span class="pal-swatch__name">Error Spectrum</span></div>
                             <code class="pal-swatch__hex">#C0429F &rarr; #FA7E3F &rarr; #FFEEE3 &rarr; #C55D27</code>
@@ -454,12 +457,12 @@
                     <span class="vl-dd__badge" aria-label="Don't"><svg class="ic" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></span>
                     <div class="vl-dd__preview">
                         <div class="vl-dd__btns">
-                            <span class="vl-btn" style="background:#C0429F;">Save</span>
-                            <span class="vl-btn" style="background:#FA7E3F;"><span aria-hidden="true">&#10022;</span> Ask Glow</span>
+                            <span class="vl-btn" style="background:var(--ruby-500);">Save</span>
+                            <span class="vl-btn" style="background:var(--orange-400);"><span aria-hidden="true">&#10022;</span> Ask Glow</span>
                         </div>
                         <div class="vl-dd__btns">
-                            <span class="vl-pill" style="background:#FF7584;color:#fff;">New</span>
-                            <span class="vl-dot" style="background:#C89A17;"></span>
+                            <span class="vl-pill" style="background:var(--red-300);color:var(--color-text-on-accent);">New</span>
+                            <span class="vl-dot" style="background:var(--yellow-600);"></span>
                         </div>
                     </div>
                     <ul class="vl-dd__list">
@@ -474,12 +477,12 @@
                     <span class="vl-dd__badge" aria-label="Do"><svg class="ic" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
                     <div class="vl-dd__preview">
                         <div class="vl-dd__btns">
-                            <span class="vl-btn" style="background:#1A78C1;">Save</span>
-                            <span class="vl-btn" style="background:#C0429F;"><span aria-hidden="true">&#10022;</span> Ask Glow</span>
+                            <span class="vl-btn" style="background:var(--blue-600);">Save</span>
+                            <span class="vl-btn" style="background:var(--ruby-500);"><span aria-hidden="true">&#10022;</span> Ask Glow</span>
                         </div>
                         <div class="vl-dd__btns">
-                            <span class="vl-pill" style="background:#FEEEF9;color:#5A2A7A;">New</span>
-                            <span class="vl-pill" style="background:#FFF1BF;color:#705201;"><span class="vl-dot" style="background:#C89A17;"></span> Likely &middot; 72%</span>
+                            <span class="vl-pill" style="background:var(--color-surface-accent-subtle);color:var(--color-text-plum);">New</span>
+                            <span class="vl-pill" style="background:var(--color-surface-caution);color:var(--color-text-caution);"><span class="vl-dot" style="background:var(--yellow-600);"></span> Likely &middot; 72%</span>
                         </div>
                     </div>
                     <ul class="vl-dd__list">
@@ -502,12 +505,12 @@
                 <tbody>
                     <tr><td><span style="font-size:28px;font-weight:700;line-height:1.2">Page title</span></td><td>28px / 700</td><td>1.2</td><td>#0A0A0A</td></tr>
                     <tr><td><span style="font-size:22px;font-weight:700;line-height:1.3">Section heading</span></td><td>22px / 700</td><td>1.3</td><td>#0A0A0A</td></tr>
-                    <tr><td><span style="font-size:18px;line-height:1.6;color:#57534E">Lead</span></td><td>18px / 400</td><td>1.6</td><td>#57534E</td></tr>
+                    <tr><td><span style="font-size:18px;line-height:1.6;color:var(--color-text-secondary-warm)">Lead</span></td><td>18px / 400</td><td>1.6</td><td>#57534E</td></tr>
                     <tr><td><span style="font-size:16px;font-weight:700">Card title</span></td><td>16px / 700</td><td>1.4</td><td>#1C1917</td></tr>
                     <tr><td><span style="font-size:16px;line-height:1.6">Body</span></td><td>16px / 400</td><td>1.6</td><td>#0A0A0A</td></tr>
-                    <tr><td><span style="font-size:14px;line-height:1.5;color:#57534E">Small body</span></td><td>14px / 400</td><td>1.5</td><td>#57534E</td></tr>
-                    <tr><td><span style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.6px;color:#78716C">Label</span></td><td>12px / 700, caps</td><td>1.4</td><td>#78716C</td></tr>
-                    <tr><td><span style="font-size:12px;font-family:'SF Mono',Consolas,Monaco,monospace;color:#78716C">Code and tokens</span></td><td>12px / 400 mono</td><td>1.4</td><td>#78716C</td></tr>
+                    <tr><td><span style="font-size:14px;line-height:1.5;color:var(--color-text-secondary-warm)">Small body</span></td><td>14px / 400</td><td>1.5</td><td>#57534E</td></tr>
+                    <tr><td><span style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.6px;color:var(--color-text-tertiary-warm)">Label</span></td><td>12px / 700, caps</td><td>1.4</td><td>#78716C</td></tr>
+                    <tr><td><span style="font-size:12px;font-family:'SF Mono',Consolas,Monaco,monospace;color:var(--color-text-tertiary-warm)">Code and tokens</span></td><td>12px / 400 mono</td><td>1.4</td><td>#78716C</td></tr>
                 </tbody>
             </table>
             <h3 class="vl-subhead">AI elements</h3>
@@ -537,12 +540,12 @@
             <table class="ai-hub__table">
                 <thead><tr><th style="width:60px;">Icon</th><th>Name</th><th>Size</th><th>Usage</th></tr></thead>
                 <tbody>
-                    <tr><td><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M14.19 3.45l1.08 2.89a4.5 4.5 0 002.38 2.38l2.9 1.07c.6.22.6 1.07 0 1.29l-2.9 1.07a4.5 4.5 0 00-2.38 2.38l-1.08 2.89c-.22.6-1.07.6-1.29 0l-1.07-2.89a4.5 4.5 0 00-2.39-2.38l-2.9-1.07c-.6-.22-.6-1.07 0-1.29l2.9-1.07a4.5 4.5 0 002.39-2.38l1.07-2.89c.22-.6 1.07-.6 1.29 0z" fill="#C0429F"/><path d="M6.73 14.98l.33.89c.18.5.58.89 1.08 1.08l.89.33c.49.18.49.87 0 1.05l-.89.33c-.5.18-.9.58-1.08 1.08l-.33.89c-.18.49-.87.49-1.05 0l-.33-.89a1.87 1.87 0 00-1.08-1.08l-.89-.33c-.49-.18-.49-.87 0-1.05l.89-.33c.5-.18.9-.58 1.08-1.08l.33-.89c.18-.49.87-.49 1.05 0z" fill="#C0429F"/></svg></td><td><strong>Sparkle (attribution)</strong></td><td>24px / 20px</td><td>Prompt box prefix, suggestion chip prefix, AI audit trail</td></tr>
-                    <tr><td><svg width="24" height="24" viewBox="0 0 20 20" fill="none" stroke="#0a0a0a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 16V4M5 9l5-5 5 5"/></svg></td><td><strong>Send arrow</strong></td><td>24px / 20px</td><td>Submit prompt (idle/typing states)</td></tr>
-                    <tr><td><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M8 4.75H16C17.7949 4.75 19.25 6.20507 19.25 8V16C19.25 17.7949 17.7949 19.25 16 19.25H8C6.20507 19.25 4.75 17.7949 4.75 16V8C4.75 6.20507 6.20507 4.75 8 4.75Z" stroke="#0a0a0a" stroke-width="1.5"/></svg></td><td><strong>Stop square</strong></td><td>24px / 20px</td><td>Cancel generation or listening</td></tr>
-                    <tr><td><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M4 10.93C4 15.32 7.58 18.88 12 18.88C15.8 18.88 18.99 16.24 19.8 12.7C19.93 12.13 20 11.54 20 10.93M12 19.01V21.81M7.1 22H16.9M12 14.57C9.97864 14.57 8.34 12.9314 8.34 10.91V5.66C8.34 3.63864 9.97864 2 12 2C14.0214 2 15.66 3.63864 15.66 5.66V10.91C15.66 12.9314 14.0214 14.57 12 14.57Z" stroke="#0a0a0a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></td><td><strong>Microphone</strong></td><td>24px / 20px</td><td>Voice input trigger (whisper enabled)</td></tr>
-                    <tr><td><svg width="24" height="24" viewBox="0 0 20 20" fill="none" stroke="#0a0a0a" stroke-width="1.5" stroke-linecap="round"><line x1="10" y1="4" x2="10" y2="16"/><line x1="4" y1="10" x2="16" y2="10"/></svg></td><td><strong>Plus</strong></td><td>18px / 14px</td><td>Add context, attachments (secondary action)</td></tr>
-                    <tr><td><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M4.95112 8.28726C5.78848 6.70072 7.12033 5.44151 8.73778 4.70713C10.3552 3.97276 12.1668 3.80476 13.8883 4.22948C15.6099 4.65421 17.144 5.64763 18.2501 7.05394C19.3562 8.46026 19.9716 10.1999 20 12M4.4889 4.82744V8.46793H8.08001M18.9867 15.8302C18.1233 17.4033 16.7703 18.6405 15.1401 19.3475C13.5099 20.0545 11.6949 20.1914 9.97987 19.7365C8.26488 19.2817 6.74709 18.2609 5.66476 16.8345C4.58244 15.4081 3.99688 13.6567 4.00001 11.8555M19.3956 19.29L19.4578 15.6405L15.8667 15.5863" stroke="#0a0a0a" stroke-width="1.5" stroke-miterlimit="10"/></svg></td><td><strong>Retry</strong></td><td>24px / 20px</td><td>System error recovery</td></tr>
+                    <tr><td><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M14.19 3.45l1.08 2.89a4.5 4.5 0 002.38 2.38l2.9 1.07c.6.22.6 1.07 0 1.29l-2.9 1.07a4.5 4.5 0 00-2.38 2.38l-1.08 2.89c-.22.6-1.07.6-1.29 0l-1.07-2.89a4.5 4.5 0 00-2.39-2.38l-2.9-1.07c-.6-.22-.6-1.07 0-1.29l2.9-1.07a4.5 4.5 0 002.39-2.38l1.07-2.89c.22-.6 1.07-.6 1.29 0z" style="fill: var(--color-text-accent)"/><path d="M6.73 14.98l.33.89c.18.5.58.89 1.08 1.08l.89.33c.49.18.49.87 0 1.05l-.89.33c-.5.18-.9.58-1.08 1.08l-.33.89c-.18.49-.87.49-1.05 0l-.33-.89a1.87 1.87 0 00-1.08-1.08l-.89-.33c-.49-.18-.49-.87 0-1.05l.89-.33c.5-.18.9-.58 1.08-1.08l.33-.89c.18-.49.87-.49 1.05 0z" style="fill: var(--color-text-accent)"/></svg></td><td><strong>Sparkle (attribution)</strong></td><td>24px / 20px</td><td>Prompt box prefix, suggestion chip prefix, AI audit trail</td></tr>
+                    <tr><td><svg width="24" height="24" viewBox="0 0 20 20" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="stroke: var(--color-text-primary)"><path d="M10 16V4M5 9l5-5 5 5"/></svg></td><td><strong>Send arrow</strong></td><td>24px / 20px</td><td>Submit prompt (idle/typing states)</td></tr>
+                    <tr><td><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M8 4.75H16C17.7949 4.75 19.25 6.20507 19.25 8V16C19.25 17.7949 17.7949 19.25 16 19.25H8C6.20507 19.25 4.75 17.7949 4.75 16V8C4.75 6.20507 6.20507 4.75 8 4.75Z" stroke-width="1.5" style="stroke: var(--color-text-primary)"/></svg></td><td><strong>Stop square</strong></td><td>24px / 20px</td><td>Cancel generation or listening</td></tr>
+                    <tr><td><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M4 10.93C4 15.32 7.58 18.88 12 18.88C15.8 18.88 18.99 16.24 19.8 12.7C19.93 12.13 20 11.54 20 10.93M12 19.01V21.81M7.1 22H16.9M12 14.57C9.97864 14.57 8.34 12.9314 8.34 10.91V5.66C8.34 3.63864 9.97864 2 12 2C14.0214 2 15.66 3.63864 15.66 5.66V10.91C15.66 12.9314 14.0214 14.57 12 14.57Z" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="stroke: var(--color-text-primary)"/></svg></td><td><strong>Microphone</strong></td><td>24px / 20px</td><td>Voice input trigger (whisper enabled)</td></tr>
+                    <tr><td><svg width="24" height="24" viewBox="0 0 20 20" fill="none" stroke-width="1.5" stroke-linecap="round" style="stroke: var(--color-text-primary)"><line x1="10" y1="4" x2="10" y2="16"/><line x1="4" y1="10" x2="16" y2="10"/></svg></td><td><strong>Plus</strong></td><td>18px / 14px</td><td>Add context, attachments (secondary action)</td></tr>
+                    <tr><td><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M4.95112 8.28726C5.78848 6.70072 7.12033 5.44151 8.73778 4.70713C10.3552 3.97276 12.1668 3.80476 13.8883 4.22948C15.6099 4.65421 17.144 5.64763 18.2501 7.05394C19.3562 8.46026 19.9716 10.1999 20 12M4.4889 4.82744V8.46793H8.08001M18.9867 15.8302C18.1233 17.4033 16.7703 18.6405 15.1401 19.3475C13.5099 20.0545 11.6949 20.1914 9.97987 19.7365C8.26488 19.2817 6.74709 18.2609 5.66476 16.8345C4.58244 15.4081 3.99688 13.6567 4.00001 11.8555M19.3956 19.29L19.4578 15.6405L15.8667 15.5863" stroke-width="1.5" stroke-miterlimit="10" style="stroke: var(--color-text-primary)"/></svg></td><td><strong>Retry</strong></td><td>24px / 20px</td><td>System error recovery</td></tr>
                 </tbody>
             </table>
         </section>
@@ -613,18 +616,18 @@
             <table class="ai-hub__table">
                 <thead><tr><th>Token</th><th>Light</th><th>Dark</th><th>Use and contrast</th></tr></thead>
                 <tbody>
-                    <tr><td>Ruby Berry</td><td><span class="vl-chip" style="background:#C0429F;"></span>#C0429F</td><td><span class="vl-chip" style="background:#E082C0;"></span>#E082C0</td><td>Lightened for contrast on dark surfaces. 6.6:1 on #1C1B22</td></tr>
-                    <tr><td>Cool Magenta</td><td><span class="vl-chip" style="background:#963DBD;"></span>#963DBD</td><td><span class="vl-chip" style="background:#C49BE8;"></span>#C49BE8</td><td>Gradient transitions and badge fills. 7.5:1 on #1C1B22</td></tr>
-                    <tr><td>Deep Plum</td><td><span class="vl-chip" style="background:#5A2A7A;"></span>#5A2A7A</td><td><span class="vl-chip" style="background:#2A1E3A;"></span>#2A1E3A</td><td>Becomes an elevated AI surface. Surface for #EDEFF5 text, 13.6:1</td></tr>
-                    <tr><td>Dark Berry</td><td><span class="vl-chip" style="background:#6E265C;"></span>#6E265C</td><td><span class="vl-chip" style="background:#F2B8E0;"></span>#F2B8E0</td><td>Flips to light text emphasis. 10.3:1 on #1C1B22</td></tr>
-                    <tr><td>Coral</td><td><span class="vl-chip" style="background:#FF7584;"></span>#FF7584</td><td><span class="vl-chip" style="background:#FF8F9B;"></span>#FF8F9B</td><td>Highlights and gradient endpoints. 7.9:1 on #1C1B22</td></tr>
-                    <tr><td>Ruby Wash</td><td><span class="vl-chip" style="background:#FEEEF9;"></span>#FEEEF9</td><td><span class="vl-chip" style="background:#33202F;"></span>#33202F</td><td>AI chat bubbles and suggestion cards. Surface for #EDEFF5 text, 13.2:1</td></tr>
-                    <tr><td>Warm Wash Medium</td><td><span class="vl-chip" style="background:#FFEEE3;"></span>#FFEEE3</td><td><span class="vl-chip" style="background:#33261F;"></span>#33261F</td><td>User chat bubbles and chip hovers. Surface for #EDEFF5 text, 12.7:1</td></tr>
-                    <tr><td>Warm Wash Light</td><td><span class="vl-chip" style="background:#FFF6F1;"></span>#FFF6F1</td><td><span class="vl-chip" style="background:#28211E;"></span>#28211E</td><td>Empty states and subtle AI surfaces. Surface for #EDEFF5 text, 13.8:1</td></tr>
-                    <tr><td>Confidence high</td><td><span class="vl-chip" style="background:#1E6421;"></span>#1E6421</td><td><span class="vl-chip" style="background:#7BD88A;"></span>#7BD88A</td><td>Icons and text. 9.8:1 on #1C1B22</td></tr>
-                    <tr><td>Confidence medium</td><td><span class="vl-chip" style="background:#705201;"></span>#705201</td><td><span class="vl-chip" style="background:#E8C35A;"></span>#E8C35A</td><td>Icons and text. 10.1:1 on #1C1B22</td></tr>
-                    <tr><td>Confidence low</td><td><span class="vl-chip" style="background:#8E4018;"></span>#8E4018</td><td><span class="vl-chip" style="background:#FA9A66;"></span>#FA9A66</td><td>Icons and text. 8.0:1 on #1C1B22</td></tr>
-                    <tr><td>Text primary</td><td><span class="vl-chip" style="background:#0A0A0A;"></span>#0A0A0A</td><td><span class="vl-chip" style="background:#EDEFF5;"></span>#EDEFF5</td><td>Body copy. 14.9:1 on #1C1B22</td></tr>
+                    <tr><td>Ruby Berry</td><td><span class="vl-chip" style="background:var(--ruby-500);"></span>#C0429F</td><td><span class="vl-chip" style="background:var(--ruby-300);"></span>#E082C0</td><td>Lightened for contrast on dark surfaces. 6.6:1 on #1C1B22</td></tr>
+                    <tr><td>Cool Magenta</td><td><span class="vl-chip" style="background:var(--purple-550);"></span>#963DBD</td><td><span class="vl-chip" style="background:var(--purple-250);"></span>#C49BE8</td><td>Gradient transitions and badge fills. 7.5:1 on #1C1B22</td></tr>
+                    <tr><td>Deep Plum</td><td><span class="vl-chip" style="background:var(--purple-700);"></span>#5A2A7A</td><td><span class="vl-chip" style="background:var(--purple-850);"></span>#2A1E3A</td><td>Becomes an elevated AI surface. Surface for #EDEFF5 text, 13.6:1</td></tr>
+                    <tr><td>Dark Berry</td><td><span class="vl-chip" style="background:var(--ruby-750);"></span>#6E265C</td><td><span class="vl-chip" style="background:var(--color-surface-accent-soft);"></span>#F2B8E0</td><td>Flips to light text emphasis. 10.3:1 on #1C1B22</td></tr>
+                    <tr><td>Coral</td><td><span class="vl-chip" style="background:var(--red-300);"></span>#FF7584</td><td><span class="vl-chip" style="background:var(--red-250);"></span>#FF8F9B</td><td>Highlights and gradient endpoints. 7.9:1 on #1C1B22</td></tr>
+                    <tr><td>Ruby Wash</td><td><span class="vl-chip" style="background:var(--color-surface-accent-subtle);"></span>#FEEEF9</td><td><span class="vl-chip" style="background:var(--ruby-900);"></span>#33202F</td><td>AI chat bubbles and suggestion cards. Surface for #EDEFF5 text, 13.2:1</td></tr>
+                    <tr><td>Warm Wash Medium</td><td><span class="vl-chip" style="background:var(--color-surface-warning);"></span>#FFEEE3</td><td><span class="vl-chip" style="background:var(--orange-900);"></span>#33261F</td><td>User chat bubbles and chip hovers. Surface for #EDEFF5 text, 12.7:1</td></tr>
+                    <tr><td>Warm Wash Light</td><td><span class="vl-chip" style="background:var(--color-surface-warning-subtle);"></span>#FFF6F1</td><td><span class="vl-chip" style="background:var(--orange-875);"></span>#28211E</td><td>Empty states and subtle AI surfaces. Surface for #EDEFF5 text, 13.8:1</td></tr>
+                    <tr><td>Confidence high</td><td><span class="vl-chip" style="background:var(--green-800);"></span>#1E6421</td><td><span class="vl-chip" style="background:var(--green-350);"></span>#7BD88A</td><td>Icons and text. 9.8:1 on #1C1B22</td></tr>
+                    <tr><td>Confidence medium</td><td><span class="vl-chip" style="background:var(--yellow-800);"></span>#705201</td><td><span class="vl-chip" style="background:var(--yellow-400);"></span>#E8C35A</td><td>Icons and text. 10.1:1 on #1C1B22</td></tr>
+                    <tr><td>Confidence low</td><td><span class="vl-chip" style="background:var(--orange-700);"></span>#8E4018</td><td><span class="vl-chip" style="background:var(--orange-350);"></span>#FA9A66</td><td>Icons and text. 8.0:1 on #1C1B22</td></tr>
+                    <tr><td>Text primary</td><td><span class="vl-chip" style="background:var(--color-surface-neutral-950);"></span>#0A0A0A</td><td><span class="vl-chip" style="background:var(--color-surface-app);"></span>#EDEFF5</td><td>Body copy. 14.9:1 on #1C1B22</td></tr>
                 </tbody>
             </table>
         </section>
@@ -733,6 +736,5 @@
     check();
 })();
 </script>
-<script src="./scripts/theme.js"></script>
 </body>
 </html>

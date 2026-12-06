@@ -18,6 +18,17 @@ This system was built alongside a visual-identity pivot for the AI assistant —
 - `docs/ai-components.html` — the Glow Prompt Box: states, layouts, and API
 - `docs/ai-trust.html` — confidence markers, processing states, and documented anti-patterns
 - `docs/components/GlowPromptBox/` — a standalone React implementation of the prompt box
+- `docs/styles/tokens.css` — every color as a design token, with light and dark values
+
+## Color tokens and dark mode
+
+Pages never use raw hex values. Colors come from `docs/styles/tokens.css` in three layers:
+
+1. **Palette:** each color named by family and lightness step, such as `--ruby-500` (Ruby Berry) or `--neutral-950`. These never change between themes.
+2. **Brand:** the Glow names documented on the Visual Language page, such as `--glow-accent` and `--glow-plum`.
+3. **Roles:** what the pages actually use, such as `--color-text-primary`, `--color-surface-default` and `--color-rule-subtle`. Each role has a light value and a dark value.
+
+Dark mode switches the role values under `:root[data-theme="dark"]`, and follows the visitor's system setting until they pick a theme with the sun/moon toggle (`docs/scripts/theme.js`). Brand fills like buttons and gradients use the palette directly, so they stay just as bright in dark mode.
 
 ## A note on the data
 

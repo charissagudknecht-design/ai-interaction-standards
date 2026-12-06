@@ -4,6 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AI Visual Specs - Rosewood Design System</title>
+    <link rel="stylesheet" href="./styles/tokens.css">
+    <link rel="stylesheet" href="./styles/theme-toggle.css">
+    <script src="./scripts/theme.js"></script>
     <link rel="stylesheet" href="styles/rosewood-base.css" />
     <link rel="stylesheet" href="./styles/documentation.css" />
     <style>
@@ -17,7 +20,7 @@
             border-radius: 8px;
             overflow: hidden;
             border: 1px solid var(--stroke-neutral-Light);
-            background: white;
+            background: var(--color-surface-default);
         }
         .color-swatch__preview {
             height: 64px;
@@ -60,8 +63,8 @@
             font-size: 0.875rem;
         }
         .chat-demo__header {
-            background: var(--accent-dark-lavender, #505382);
-            color: white;
+            background: var(--accent-dark-lavender, var(--indigo-600));
+            color: var(--color-text-on-accent);
             padding: 12px 16px;
             font-weight: 600;
             font-size: 0.8rem;
@@ -71,7 +74,7 @@
         }
         .chat-demo__body {
             padding: 16px;
-            background: var(--bg-light-cool-gray, #f5f6fa);
+            background: var(--bg-light-cool-gray, var(--color-surface-muted));
             display: flex;
             flex-direction: column;
             gap: 12px;
@@ -84,21 +87,21 @@
         }
         .chat-demo__msg--user {
             background: var(--bg-cta-blue);
-            color: white;
+            color: var(--color-text-on-accent);
             align-self: flex-end;
             border-bottom-right-radius: 4px;
         }
         .chat-demo__msg--ai {
-            background: var(--bg-lavender, #eff0fd);
+            background: var(--bg-lavender, var(--color-surface-indigo-25));
             color: var(--text-primary);
             align-self: flex-start;
             border-bottom-left-radius: 4px;
-            border-left: 3px solid var(--accent-dark-lavender, #505382);
+            border-left: 3px solid var(--accent-dark-lavender, var(--indigo-600));
         }
         .chat-demo__msg--ai .ai-label {
             font-size: 0.65rem;
             font-weight: 600;
-            color: var(--accent-dark-lavender, #505382);
+            color: var(--accent-dark-lavender, var(--color-text-indigo-600));
             text-transform: uppercase;
             letter-spacing: 0.5px;
             margin-bottom: 4px;
@@ -109,7 +112,7 @@
         .chat-demo__input {
             padding: 12px 16px;
             border-top: 1px solid var(--stroke-neutral-Light);
-            background: white;
+            background: var(--color-surface-default);
             display: flex;
             align-items: center;
             gap: 8px;
@@ -126,7 +129,7 @@
             width: 32px;
             height: 32px;
             border-radius: 8px;
-            background: var(--accent-dark-lavender, #505382);
+            background: var(--accent-dark-lavender, var(--indigo-600));
             border: none;
             display: flex;
             align-items: center;
@@ -138,8 +141,8 @@
             align-items: center;
             gap: 16px;
             padding: 12px 16px;
-            background: #ffffff;
-            border: 1px solid rgba(0,0,0,0.2);
+            background: var(--color-surface-default);
+            border: 1px solid var(--color-rule-soft);
             border-radius: 4px;
             position: relative;
             overflow: hidden;
@@ -156,14 +159,14 @@
             width: 4px;
             background: linear-gradient(
                 to bottom,
-                #ffb98c,
-                #eeb8db,
-                #c0c4ff,
-                #99cdf5,
-                #87d5d3,
-                #aed1af,
-                #f3c233,
-                #ffb4bc
+                var(--orange-250),
+                var(--color-surface-accent-soft),
+                var(--color-surface-indigo-150),
+                var(--blue-250),
+                var(--teal-350),
+                var(--green-250),
+                var(--yellow-450),
+                var(--color-surface-red-150)
             );
             border-radius: 4px 0 0 4px;
         }
@@ -174,14 +177,14 @@
         .ai-suggestion-card__title {
             font-size: 14px;
             font-weight: 600;
-            color: var(--text-primary, #0a0a0a);
+            color: var(--text-primary, var(--color-text-primary));
             line-height: 22px;
             margin: 0;
         }
         .ai-suggestion-card__desc {
             font-size: 12px;
             font-weight: 400;
-            color: var(--text-secondary, #4a4a4a);
+            color: var(--text-secondary, var(--color-text-secondary));
             line-height: 18px;
             margin: 4px 0 0 0;
         }
@@ -194,18 +197,18 @@
         .ai-suggestion-card__action {
             flex-shrink: 0;
             padding: 8px 16px;
-            border: 1px solid rgba(0,0,0,0.2);
+            border: 1px solid var(--color-rule-soft);
             border-radius: 6px;
-            background: #ffffff;
+            background: var(--color-surface-default);
             font-size: 14px;
             font-weight: 600;
-            color: var(--text-primary, #0a0a0a);
+            color: var(--text-primary, var(--color-text-primary));
             cursor: pointer;
             white-space: nowrap;
             font-family: Lato, sans-serif;
         }
         .ai-suggestion-card__action:hover {
-            background: var(--bg-light-cool-gray, #f5f6fa);
+            background: var(--bg-light-cool-gray, var(--color-surface-muted));
         }
 
         /* AI Gradient Stroke Swatches */
@@ -223,12 +226,12 @@
 
         /* Updated chat demo with gradient border option */
         .chat-demo__msg--ai-gradient {
-            background: var(--bg-white, #ffffff);
-            color: var(--text-primary, #0a0a0a);
+            background: var(--bg-var(--color-surface-default), var(--color-surface-default));
+            color: var(--text-primary, var(--color-text-primary));
             align-self: flex-start;
             border-bottom-left-radius: 4px;
             position: relative;
-            border: 1px solid rgba(0,0,0,0.2);
+            border: 1px solid var(--color-rule-soft);
             padding-left: 18px !important;
         }
         .chat-demo__msg--ai-gradient::before {
@@ -240,21 +243,21 @@
             width: 4px;
             background: linear-gradient(
                 to bottom,
-                #ffb98c,
-                #eeb8db,
-                #c0c4ff,
-                #99cdf5,
-                #87d5d3,
-                #aed1af,
-                #f3c233,
-                #ffb4bc
+                var(--orange-250),
+                var(--color-surface-accent-soft),
+                var(--color-surface-indigo-150),
+                var(--blue-250),
+                var(--teal-350),
+                var(--green-250),
+                var(--yellow-450),
+                var(--color-surface-red-150)
             );
             border-radius: 12px 0 0 12px;
         }
         .chat-demo__msg--ai-gradient .ai-label {
             font-size: 0.65rem;
             font-weight: 600;
-            color: var(--accent-dark-lavender, #505382);
+            color: var(--accent-dark-lavender, var(--color-text-indigo-600));
             text-transform: uppercase;
             letter-spacing: 0.5px;
             margin-bottom: 4px;
@@ -272,7 +275,7 @@
             font-size: 11px;
             font-weight: 400;
             line-height: 16px;
-            color: var(--text-tertiary, #5f5f5f);
+            color: var(--text-tertiary, var(--color-text-tertiary));
             letter-spacing: 0;
         }
         .glow-attribution__icon {
@@ -291,7 +294,7 @@
             border-radius: 4px;
             vertical-align: middle;
             margin-right: 6px;
-            border: 1px solid rgba(0,0,0,0.1);
+            border: 1px solid color-mix(in srgb, var(--neutral-1000) 10%, transparent);
         }
         .ic { display: inline-block; vertical-align: -0.125em; flex: none; }
 </style>
@@ -315,7 +318,7 @@
                         <p class="text-body">Derived from the design system's existing Lavender palette. Used for AI attribution badges, borders on AI content, and interactive AI elements.</p>
                         <div class="color-swatches">
                             <div class="color-swatch">
-                                <div class="color-swatch__preview" style="background: #505382;"></div>
+                                <div class="color-swatch__preview" style="background: var(--indigo-600);"></div>
                                 <div class="color-swatch__info">
                                     <span class="color-swatch__name">AI Primary</span>
                                     <span class="color-swatch__value">#505382</span>
@@ -323,7 +326,7 @@
                                 </div>
                             </div>
                             <div class="color-swatch">
-                                <div class="color-swatch__preview" style="background: #a4a4d9;"></div>
+                                <div class="color-swatch__preview" style="background: var(--indigo-250);"></div>
                                 <div class="color-swatch__info">
                                     <span class="color-swatch__name">AI Secondary</span>
                                     <span class="color-swatch__value">#a4a4d9</span>
@@ -331,7 +334,7 @@
                                 </div>
                             </div>
                             <div class="color-swatch">
-                                <div class="color-swatch__preview" style="background: #eff0fd;"></div>
+                                <div class="color-swatch__preview" style="background: var(--indigo-25);"></div>
                                 <div class="color-swatch__info">
                                     <span class="color-swatch__name">AI Surface</span>
                                     <span class="color-swatch__value">#eff0fd</span>
@@ -339,7 +342,7 @@
                                 </div>
                             </div>
                             <div class="color-swatch">
-                                <div class="color-swatch__preview" style="background: #f8f7ff;"></div>
+                                <div class="color-swatch__preview" style="background: var(--indigo-75);"></div>
                                 <div class="color-swatch__info">
                                     <span class="color-swatch__name">AI Surface Light</span>
                                     <span class="color-swatch__value">#f8f7ff</span>
@@ -352,7 +355,7 @@
                         <p class="text-body">Mapped from the design system's existing semantic color families. These communicate how certain the AI is about a given output.</p>
                         <div class="color-swatches">
                             <div class="color-swatch">
-                                <div class="color-swatch__preview" style="background: #1e6421;"></div>
+                                <div class="color-swatch__preview" style="background: var(--green-800);"></div>
                                 <div class="color-swatch__info">
                                     <span class="color-swatch__name">High Confidence</span>
                                     <span class="color-swatch__value">#1e6421</span>
@@ -360,7 +363,7 @@
                                 </div>
                             </div>
                             <div class="color-swatch">
-                                <div class="color-swatch__preview" style="background: #e7f4e8;"></div>
+                                <div class="color-swatch__preview" style="background: var(--green-50);"></div>
                                 <div class="color-swatch__info">
                                     <span class="color-swatch__name">High Conf. BG</span>
                                     <span class="color-swatch__value">#e7f4e8</span>
@@ -368,7 +371,7 @@
                                 </div>
                             </div>
                             <div class="color-swatch">
-                                <div class="color-swatch__preview" style="background: #9c7506;"></div>
+                                <div class="color-swatch__preview" style="background: var(--yellow-700);"></div>
                                 <div class="color-swatch__info">
                                     <span class="color-swatch__name">Medium Confidence</span>
                                     <span class="color-swatch__value">#9c7506</span>
@@ -376,7 +379,7 @@
                                 </div>
                             </div>
                             <div class="color-swatch">
-                                <div class="color-swatch__preview" style="background: #fff1bf;"></div>
+                                <div class="color-swatch__preview" style="background: var(--yellow-150);"></div>
                                 <div class="color-swatch__info">
                                     <span class="color-swatch__name">Med. Conf. BG</span>
                                     <span class="color-swatch__value">#fff1bf</span>
@@ -384,7 +387,7 @@
                                 </div>
                             </div>
                             <div class="color-swatch">
-                                <div class="color-swatch__preview" style="background: #e63447;"></div>
+                                <div class="color-swatch__preview" style="background: var(--red-450);"></div>
                                 <div class="color-swatch__info">
                                     <span class="color-swatch__name">Low Confidence</span>
                                     <span class="color-swatch__value">#e63447</span>
@@ -392,7 +395,7 @@
                                 </div>
                             </div>
                             <div class="color-swatch">
-                                <div class="color-swatch__preview" style="background: #ffecee;"></div>
+                                <div class="color-swatch__preview" style="background: var(--red-50);"></div>
                                 <div class="color-swatch__info">
                                     <span class="color-swatch__name">Low Conf. BG</span>
                                     <span class="color-swatch__value">#ffecee</span>
@@ -404,11 +407,11 @@
                         <h3 class="heading-3">AI Gradient Stroke Colors</h3>
                         <p class="text-body">The AI rainbow gradient stroke is used on suggestion cards and AI-originated containers to visually signal AI involvement. The gradient uses eight accent colors from the design system's palette in a top-to-bottom linear gradient.</p>
                         <div style="max-width:520px; margin: 1rem 0;">
-                            <div class="gradient-bar-preview" style="height:12px; background: linear-gradient(to right, #ffb98c, #eeb8db, #c0c4ff, #99cdf5, #87d5d3, #aed1af, #f3c233, #ffb4bc);"></div>
+                            <div class="gradient-bar-preview" style="height:12px; background: linear-gradient(to right, var(--orange-250), var(--color-surface-accent-soft), var(--color-surface-indigo-150), var(--blue-250), var(--teal-350), var(--green-250), var(--yellow-450), var(--color-surface-red-150));"></div>
                         </div>
                         <div class="color-swatches">
                             <div class="color-swatch">
-                                <div class="color-swatch__preview" style="background: #ffb98c;"></div>
+                                <div class="color-swatch__preview" style="background: var(--orange-250);"></div>
                                 <div class="color-swatch__info">
                                     <span class="color-swatch__name">Orange 200</span>
                                     <span class="color-swatch__value">#ffb98c</span>
@@ -416,7 +419,7 @@
                                 </div>
                             </div>
                             <div class="color-swatch">
-                                <div class="color-swatch__preview" style="background: #eeb8db;"></div>
+                                <div class="color-swatch__preview" style="background: var(--ruby-150);"></div>
                                 <div class="color-swatch__info">
                                     <span class="color-swatch__name">Pink 200</span>
                                     <span class="color-swatch__value">#eeb8db</span>
@@ -424,7 +427,7 @@
                                 </div>
                             </div>
                             <div class="color-swatch">
-                                <div class="color-swatch__preview" style="background: #c0c4ff;"></div>
+                                <div class="color-swatch__preview" style="background: var(--indigo-150);"></div>
                                 <div class="color-swatch__info">
                                     <span class="color-swatch__name">Lavender 200</span>
                                     <span class="color-swatch__value">#c0c4ff</span>
@@ -432,7 +435,7 @@
                                 </div>
                             </div>
                             <div class="color-swatch">
-                                <div class="color-swatch__preview" style="background: #99cdf5;"></div>
+                                <div class="color-swatch__preview" style="background: var(--blue-250);"></div>
                                 <div class="color-swatch__info">
                                     <span class="color-swatch__name">Blue 200</span>
                                     <span class="color-swatch__value">#99cdf5</span>
@@ -440,7 +443,7 @@
                                 </div>
                             </div>
                             <div class="color-swatch">
-                                <div class="color-swatch__preview" style="background: #87d5d3;"></div>
+                                <div class="color-swatch__preview" style="background: var(--teal-350);"></div>
                                 <div class="color-swatch__info">
                                     <span class="color-swatch__name">Teal 200</span>
                                     <span class="color-swatch__value">#87d5d3</span>
@@ -448,7 +451,7 @@
                                 </div>
                             </div>
                             <div class="color-swatch">
-                                <div class="color-swatch__preview" style="background: #aed1af;"></div>
+                                <div class="color-swatch__preview" style="background: var(--green-250);"></div>
                                 <div class="color-swatch__info">
                                     <span class="color-swatch__name">Green 200</span>
                                     <span class="color-swatch__value">#aed1af</span>
@@ -456,7 +459,7 @@
                                 </div>
                             </div>
                             <div class="color-swatch">
-                                <div class="color-swatch__preview" style="background: #f3c233;"></div>
+                                <div class="color-swatch__preview" style="background: var(--yellow-450);"></div>
                                 <div class="color-swatch__info">
                                     <span class="color-swatch__name">Yellow 200</span>
                                     <span class="color-swatch__value">#f3c233</span>
@@ -464,7 +467,7 @@
                                 </div>
                             </div>
                             <div class="color-swatch">
-                                <div class="color-swatch__preview" style="background: #ffb4bc;"></div>
+                                <div class="color-swatch__preview" style="background: var(--red-150);"></div>
                                 <div class="color-swatch__info">
                                     <span class="color-swatch__name">Red 200</span>
                                     <span class="color-swatch__value">#ffb4bc</span>
@@ -494,7 +497,7 @@
                         <p class="text-body">Specific color assignments for the AI chat interface used in Analytics and other conversational surfaces.</p>
                         <div class="color-swatches">
                             <div class="color-swatch">
-                                <div class="color-swatch__preview" style="background: #1a78c1;"></div>
+                                <div class="color-swatch__preview" style="background: var(--blue-600);"></div>
                                 <div class="color-swatch__info">
                                     <span class="color-swatch__name">User Bubble</span>
                                     <span class="color-swatch__value">#1a78c1</span>
@@ -502,7 +505,7 @@
                                 </div>
                             </div>
                             <div class="color-swatch">
-                                <div class="color-swatch__preview" style="background: #eff0fd;"></div>
+                                <div class="color-swatch__preview" style="background: var(--indigo-25);"></div>
                                 <div class="color-swatch__info">
                                     <span class="color-swatch__name">AI Bubble</span>
                                     <span class="color-swatch__value">#eff0fd</span>
@@ -510,7 +513,7 @@
                                 </div>
                             </div>
                             <div class="color-swatch">
-                                <div class="color-swatch__preview" style="background: #505382;"></div>
+                                <div class="color-swatch__preview" style="background: var(--indigo-600);"></div>
                                 <div class="color-swatch__info">
                                     <span class="color-swatch__name">AI Bubble Border</span>
                                     <span class="color-swatch__value">#505382</span>
@@ -518,7 +521,7 @@
                                 </div>
                             </div>
                             <div class="color-swatch">
-                                <div class="color-swatch__preview" style="background: #f5f6fa;"></div>
+                                <div class="color-swatch__preview" style="background: var(--neutral-50);"></div>
                                 <div class="color-swatch__info">
                                     <span class="color-swatch__name">Chat Background</span>
                                     <span class="color-swatch__value">#f5f6fa</span>
@@ -629,7 +632,7 @@
                                 <p class="ai-suggestion-card__desc">Would you like me to create this promo and send personalized rebooking messages to these guests?</p>
                             </div>
                             <svg class="ai-suggestion-card__sparkle" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M12 2L13.09 8.26L18 6L14.5 11L20 12L14.5 13L18 18L13.09 15.74L12 22L10.91 15.74L6 18L9.5 13L4 12L9.5 11L6 6L10.91 8.26L12 2Z" fill="#c0c4ff" stroke="#a4a4d9" stroke-width="0.5"/>
+                                <path d="M12 2L13.09 8.26L18 6L14.5 11L20 12L14.5 13L18 18L13.09 15.74L12 22L10.91 15.74L6 18L9.5 13L4 12L9.5 11L6 6L10.91 8.26L12 2Z" stroke-width="0.5" style="fill: var(--indigo-150); stroke: var(--indigo-250)"/>
                             </svg>
                             <button class="ai-suggestion-card__action">Create and send</button>
                         </div>
@@ -656,7 +659,7 @@
                         <div class="chat-demo">
                             <div class="chat-demo__header">
                                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                    <path d="M12 2L13.09 8.26L18 6L14.5 11L20 12L14.5 13L18 18L13.09 15.74L12 22L10.91 15.74L6 18L9.5 13L4 12L9.5 11L6 6L10.91 8.26L12 2Z" fill="white" stroke="white" stroke-width="0.5"/>
+                                    <path d="M12 2L13.09 8.26L18 6L14.5 11L20 12L14.5 13L18 18L13.09 15.74L12 22L10.91 15.74L6 18L9.5 13L4 12L9.5 11L6 6L10.91 8.26L12 2Z" stroke-width="0.5" style="fill: var(--color-text-on-accent); stroke: var(--color-text-on-accent)"/>
                                 </svg>
                                 Rosewood AI Analytics
                             </div>
@@ -667,7 +670,7 @@
                                 <div class="chat-demo__msg chat-demo__msg--ai-gradient">
                                     <div class="ai-label">
                                         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                            <path d="M12 2L13.09 8.26L18 6L14.5 11L20 12L14.5 13L18 18L13.09 15.74L12 22L10.91 15.74L6 18L9.5 13L4 12L9.5 11L6 6L10.91 8.26L12 2Z" fill="#c0c4ff" stroke="#a4a4d9" stroke-width="0.5"/>
+                                            <path d="M12 2L13.09 8.26L18 6L14.5 11L20 12L14.5 13L18 18L13.09 15.74L12 22L10.91 15.74L6 18L9.5 13L4 12L9.5 11L6 6L10.91 8.26L12 2Z" stroke-width="0.5" style="fill: var(--indigo-150); stroke: var(--indigo-250)"/>
                                         </svg>
                                         AI Generated
                                     </div>
@@ -679,7 +682,7 @@
                                 <div class="chat-demo__msg chat-demo__msg--ai-gradient">
                                     <div class="ai-label">
                                         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                            <path d="M12 2L13.09 8.26L18 6L14.5 11L20 12L14.5 13L18 18L13.09 15.74L12 22L10.91 15.74L6 18L9.5 13L4 12L9.5 11L6 6L10.91 8.26L12 2Z" fill="#c0c4ff" stroke="#a4a4d9" stroke-width="0.5"/>
+                                            <path d="M12 2L13.09 8.26L18 6L14.5 11L20 12L14.5 13L18 18L13.09 15.74L12 22L10.91 15.74L6 18L9.5 13L4 12L9.5 11L6 6L10.91 8.26L12 2Z" stroke-width="0.5" style="fill: var(--indigo-150); stroke: var(--indigo-250)"/>
                                         </svg>
                                         AI Generated
                                     </div>
@@ -693,7 +696,7 @@
                                         <p class="ai-suggestion-card__desc">Based on the high demand, a targeted campaign could increase bookings by an estimated 15–20%.</p>
                                     </div>
                                     <svg class="ai-suggestion-card__sparkle" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                        <path d="M12 2L13.09 8.26L18 6L14.5 11L20 12L14.5 13L18 18L13.09 15.74L12 22L10.91 15.74L6 18L9.5 13L4 12L9.5 11L6 6L10.91 8.26L12 2Z" fill="#c0c4ff" stroke="#a4a4d9" stroke-width="0.5"/>
+                                        <path d="M12 2L13.09 8.26L18 6L14.5 11L20 12L14.5 13L18 18L13.09 15.74L12 22L10.91 15.74L6 18L9.5 13L4 12L9.5 11L6 6L10.91 8.26L12 2Z" stroke-width="0.5" style="fill: var(--indigo-150); stroke: var(--indigo-250)"/>
                                     </svg>
                                     <button class="ai-suggestion-card__action">Create campaign</button>
                                 </div>
@@ -701,10 +704,10 @@
                             <div class="chat-demo__input">
                                 <div class="chat-demo__input-field">Ask about your analytics...</div>
                                 <div class="chat-demo__send">
-                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M22 2L11 13M22 2L15 22L11 13M22 2L2 9L11 13"/></svg>
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="2" style="stroke: var(--color-text-on-accent)"><path d="M22 2L11 13M22 2L15 22L11 13M22 2L2 9L11 13"/></svg>
                                 </div>
                             </div>
-                            <div style="padding: 6px 16px 10px; background: white; display:flex; justify-content:flex-end;">
+                            <div style="padding: 6px 16px 10px; background: var(--color-surface-default); display:flex; justify-content:flex-end;">
                                 <span class="glow-attribution">
                                     Powered by Glow
                                     <svg class="glow-attribution__icon" viewBox="0 0 24.0001 14.1179" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -714,11 +717,11 @@
                                         <path d="M2.49545 3.51627C2.05313 3.70099 2.30834 4.28491 2.4519 4.58203C2.61018 4.91075 2.86845 5.27714 2.67091 5.64536C2.67766 5.6484 2.70956 5.63867 2.74576 5.62834C2.79913 5.61376 2.86109 5.59857 2.86477 5.62652C2.86477 5.6247 2.64085 5.69579 2.46785 5.84709C2.49177 5.75655 2.5887 5.73772 2.61999 5.66845C2.2703 5.59857 2.1838 5.27107 2.06417 4.98549C1.98933 4.80563 1.88749 4.63368 1.7654 4.48177C1.51019 4.16338 1.00714 4.02545 0.790574 4.36025C0.555609 4.723 0.981369 5.10033 1.22615 5.30509C1.38566 5.43816 1.55989 5.56029 1.69301 5.72131C1.77461 5.82035 1.83411 5.93397 1.8562 6.06036C1.8697 6.13692 1.88994 6.20436 1.8654 6.29247C1.8378 6.3909 1.79792 6.51303 1.72982 6.52397C1.72491 6.52579 1.71939 6.5264 1.71448 6.52579C1.72001 6.52579 1.72491 6.52458 1.72982 6.52397C1.80099 6.49845 1.82246 6.25237 1.82614 6.21287C1.30713 6.36356 1.02247 5.80941 0.550088 5.74197C0.126782 5.68181 -0.1499 6.0555 0.087519 6.42067C0.452543 6.98211 1.39915 6.58473 1.77031 7.16865C1.73289 7.08662 1.70467 6.99973 1.69056 6.91102C1.71448 7.06292 1.86786 7.27194 1.96601 7.40015C2.09178 7.5636 2.24024 7.71004 2.40282 7.83703C2.54269 7.94701 2.67827 8.08372 2.89545 8.16575C3.09912 8.24231 3.25127 8.2338 3.31507 8.22529C3.33593 8.22226 3.34759 8.21983 3.34759 8.21983C3.35065 8.25142 3.19851 8.26297 3.17826 8.26418C3.25434 8.43067 3.04759 8.74784 3.33532 8.79463C3.53102 8.82623 3.75126 8.73204 3.92549 8.65427C4.12978 8.56373 4.30831 8.45254 4.46965 8.29699C4.6948 8.07947 4.83774 7.68998 4.45554 7.5399C4.50094 7.77383 4.24573 8.00169 4.0807 8.12625C3.86844 8.28666 3.64513 8.36505 3.39237 8.38935C3.65003 8.36383 3.90831 8.23623 4.10217 8.06974C4.2488 7.94397 4.48315 7.65839 4.34327 7.47306C4.1169 7.69849 3.80095 7.75075 3.49482 7.68512C3.65924 7.71915 3.91936 7.66811 4.07641 7.60249C4.27763 7.51924 4.39603 7.35337 4.48744 7.1644C4.6764 6.77431 4.77456 6.34229 5.1997 6.13206C5.40154 6.03241 5.6727 5.94005 5.78926 5.73407C5.93895 5.47097 5.56534 5.2018 5.32915 5.19694C4.89418 5.18843 4.78069 5.71949 4.42241 5.86471C4.06843 6.0075 3.69175 5.73954 3.58685 5.40656C3.45556 4.98731 3.50464 4.53281 3.34759 4.12024C3.24268 3.84439 2.9979 3.4786 2.67459 3.4786C2.61692 3.4786 2.55619 3.49015 2.49361 3.51627" fill="url(#glow-grad4)"/>
                                         <path d="M19.2073 10.0573C19.1711 10.2906 19.3269 10.5294 19.4238 10.7305C19.6275 11.1552 19.4361 11.5557 19.3416 11.9786C19.2962 12.1833 19.2864 12.3863 19.3925 12.5746C19.4753 12.7217 19.6483 12.921 19.7993 12.9951C19.5177 12.8602 19.3017 12.6263 19.2637 12.3103C19.0379 12.3705 19.0447 12.7387 19.0821 12.927C19.1312 13.1768 19.2545 13.435 19.4416 13.6124C19.2576 13.4393 19.1306 13.2412 19.0637 12.9854C19.0116 12.7867 18.9527 12.4507 19.1336 12.2945C18.7398 12.1791 18.6097 12.5734 18.6514 12.8821C18.6815 13.1033 18.7527 13.2995 18.857 13.4958C18.9459 13.6635 19.0606 13.8719 19.2342 13.9667C19.4895 14.1058 19.5238 13.7297 19.6876 13.6452C19.6723 13.6325 19.56 13.5304 19.5821 13.5073C19.5827 13.5061 19.6937 13.655 19.9717 13.7406C20.1937 13.8087 20.3858 13.7838 20.5643 13.7826C20.7716 13.782 20.9796 13.757 21.1802 13.7054C21.3379 13.6647 21.5888 13.5936 21.7017 13.4891C21.6354 13.5505 21.5594 13.6015 21.4784 13.6434C21.8084 13.5262 22.0986 13.6939 22.3863 13.8609C22.6704 14.0262 22.9526 14.1915 23.2691 14.0827C23.6839 13.9405 23.698 13.4769 23.3274 13.2661C22.9133 13.0303 22.344 13.2928 22.0299 12.8572C22.0084 12.8906 21.8716 13.0972 21.9115 13.161C21.9152 13.1646 21.9176 13.1689 21.9225 13.1719C21.9176 13.1689 21.9146 13.1652 21.9115 13.161C21.8649 13.1105 21.9097 12.9902 21.9489 12.8961C21.9839 12.8116 22.0422 12.7709 22.1005 12.7186C22.1968 12.6323 22.3139 12.5795 22.4397 12.5515C22.6446 12.506 22.8581 12.5163 23.0667 12.509C23.3863 12.4975 23.9569 12.4604 23.998 12.0314C24.036 11.6359 23.5544 11.4366 23.155 11.5313C22.9642 11.5769 22.7771 11.6504 22.6066 11.7458C22.3342 11.8977 22.0624 12.1025 21.7434 11.9439C21.725 12.0168 21.79 12.0916 21.752 12.1772C21.7103 11.9524 21.5784 11.7598 21.5772 11.761C21.6109 11.7282 21.6998 11.8898 21.7183 11.8947C21.7925 11.484 22.2238 11.3533 22.5532 11.1911C22.8514 11.0446 23.4164 10.7408 23.1826 10.3258C22.9649 9.93879 22.4342 10.0986 22.1342 10.2791C21.7532 10.5081 21.5091 10.8958 21.1446 11.1455C20.8545 11.3442 20.3907 11.3248 20.2017 10.996C20.0103 10.6631 20.252 10.1758 19.9036 9.91692C19.8232 9.85676 19.6931 9.8197 19.5674 9.8197C19.3974 9.8197 19.2336 9.88714 19.2073 10.0585" fill="url(#glow-grad5)"/>
                                         <defs>
-                                            <linearGradient id="glow-grad1" x1="0" y1="7.06" x2="24" y2="7.06" gradientUnits="userSpaceOnUse"><stop stop-color="#1AB2E7"/><stop offset="0.37" stop-color="#23AFB4"/><stop offset="0.79" stop-color="#2DAC7E"/><stop offset="1" stop-color="#31AB6A"/></linearGradient>
-                                            <linearGradient id="glow-grad2" x1="0" y1="7.06" x2="24" y2="7.06" gradientUnits="userSpaceOnUse"><stop stop-color="#1AB2E7"/><stop offset="0.37" stop-color="#23AFB4"/><stop offset="0.79" stop-color="#2DAC7E"/><stop offset="1" stop-color="#31AB6A"/></linearGradient>
-                                            <linearGradient id="glow-grad3" x1="0" y1="7.06" x2="24" y2="7.06" gradientUnits="userSpaceOnUse"><stop stop-color="#1AB2E7"/><stop offset="0.37" stop-color="#23AFB4"/><stop offset="0.79" stop-color="#2DAC7E"/><stop offset="1" stop-color="#31AB6A"/></linearGradient>
-                                            <linearGradient id="glow-grad4" x1="0" y1="7.06" x2="24" y2="7.06" gradientUnits="userSpaceOnUse"><stop stop-color="#1AB2E7"/><stop offset="0.37" stop-color="#23AFB4"/><stop offset="0.79" stop-color="#2DAC7E"/><stop offset="1" stop-color="#31AB6A"/></linearGradient>
-                                            <linearGradient id="glow-grad5" x1="0" y1="7.06" x2="24" y2="7.06" gradientUnits="userSpaceOnUse"><stop stop-color="#1AB2E7"/><stop offset="0.37" stop-color="#23AFB4"/><stop offset="0.79" stop-color="#2DAC7E"/><stop offset="1" stop-color="#31AB6A"/></linearGradient>
+                                            <linearGradient id="glow-grad1" x1="0" y1="7.06" x2="24" y2="7.06" gradientUnits="userSpaceOnUse"><stop style="stop-color: var(--blue-500)"/><stop offset="0.37" style="stop-color: var(--teal-600)"/><stop offset="0.79" style="stop-color: var(--green-600)"/><stop offset="1" style="stop-color: var(--green-575)"/></linearGradient>
+                                            <linearGradient id="glow-grad2" x1="0" y1="7.06" x2="24" y2="7.06" gradientUnits="userSpaceOnUse"><stop style="stop-color: var(--blue-500)"/><stop offset="0.37" style="stop-color: var(--teal-600)"/><stop offset="0.79" style="stop-color: var(--green-600)"/><stop offset="1" style="stop-color: var(--green-575)"/></linearGradient>
+                                            <linearGradient id="glow-grad3" x1="0" y1="7.06" x2="24" y2="7.06" gradientUnits="userSpaceOnUse"><stop style="stop-color: var(--blue-500)"/><stop offset="0.37" style="stop-color: var(--teal-600)"/><stop offset="0.79" style="stop-color: var(--green-600)"/><stop offset="1" style="stop-color: var(--green-575)"/></linearGradient>
+                                            <linearGradient id="glow-grad4" x1="0" y1="7.06" x2="24" y2="7.06" gradientUnits="userSpaceOnUse"><stop style="stop-color: var(--blue-500)"/><stop offset="0.37" style="stop-color: var(--teal-600)"/><stop offset="0.79" style="stop-color: var(--green-600)"/><stop offset="1" style="stop-color: var(--green-575)"/></linearGradient>
+                                            <linearGradient id="glow-grad5" x1="0" y1="7.06" x2="24" y2="7.06" gradientUnits="userSpaceOnUse"><stop style="stop-color: var(--blue-500)"/><stop offset="0.37" style="stop-color: var(--teal-600)"/><stop offset="0.79" style="stop-color: var(--green-600)"/><stop offset="1" style="stop-color: var(--green-575)"/></linearGradient>
                                         </defs>
                                     </svg>
                                 </span>
@@ -728,9 +731,9 @@
                         <h3 class="heading-3">Glow Attribution</h3>
                         <p class="text-body">Every AI surface must include the "Powered by Glow" attribution. Glow is Rosewood's AI brand identity — the mascot logo uses a blue-to-green gradient (<code>#1AB2E7</code> → <code>#31AB6A</code>).</p>
 
-                        <div style="display:flex; gap: 24px; align-items: center; margin: 1.5rem 0; padding: 20px; background: #f8f9fc; border-radius: 8px; border: 1px solid var(--stroke-neutral-Light);">
+                        <div style="display:flex; gap: 24px; align-items: center; margin: 1.5rem 0; padding: 20px; background: var(--color-surface-subtle); border-radius: 8px; border: 1px solid var(--stroke-neutral-Light);">
                             <div>
-                                <div style="font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.5px; color: #5f5f5f; margin-bottom: 8px; font-weight: 600;">Default</div>
+                                <div style="font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.5px; color: var(--color-text-tertiary); margin-bottom: 8px; font-weight: 600;">Default</div>
                                 <span class="glow-attribution">
                                     Powered by Glow
                                     <svg class="glow-attribution__icon" viewBox="0 0 24.0001 14.1179" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -740,11 +743,11 @@
                                         <path d="M2.49545 3.51627C2.05313 3.70099 2.30834 4.28491 2.4519 4.58203C2.61018 4.91075 2.86845 5.27714 2.67091 5.64536C2.67766 5.6484 2.70956 5.63867 2.74576 5.62834C2.79913 5.61376 2.86109 5.59857 2.86477 5.62652C2.86477 5.6247 2.64085 5.69579 2.46785 5.84709C2.49177 5.75655 2.5887 5.73772 2.61999 5.66845C2.2703 5.59857 2.1838 5.27107 2.06417 4.98549C1.98933 4.80563 1.88749 4.63368 1.7654 4.48177C1.51019 4.16338 1.00714 4.02545 0.790574 4.36025C0.555609 4.723 0.981369 5.10033 1.22615 5.30509C1.38566 5.43816 1.55989 5.56029 1.69301 5.72131C1.77461 5.82035 1.83411 5.93397 1.8562 6.06036C1.8697 6.13692 1.88994 6.20436 1.8654 6.29247C1.8378 6.3909 1.79792 6.51303 1.72982 6.52397C1.72491 6.52579 1.71939 6.5264 1.71448 6.52579C1.72001 6.52579 1.72491 6.52458 1.72982 6.52397C1.80099 6.49845 1.82246 6.25237 1.82614 6.21287C1.30713 6.36356 1.02247 5.80941 0.550088 5.74197C0.126782 5.68181 -0.1499 6.0555 0.087519 6.42067C0.452543 6.98211 1.39915 6.58473 1.77031 7.16865C1.73289 7.08662 1.70467 6.99973 1.69056 6.91102C1.71448 7.06292 1.86786 7.27194 1.96601 7.40015C2.09178 7.5636 2.24024 7.71004 2.40282 7.83703C2.54269 7.94701 2.67827 8.08372 2.89545 8.16575C3.09912 8.24231 3.25127 8.2338 3.31507 8.22529C3.33593 8.22226 3.34759 8.21983 3.34759 8.21983C3.35065 8.25142 3.19851 8.26297 3.17826 8.26418C3.25434 8.43067 3.04759 8.74784 3.33532 8.79463C3.53102 8.82623 3.75126 8.73204 3.92549 8.65427C4.12978 8.56373 4.30831 8.45254 4.46965 8.29699C4.6948 8.07947 4.83774 7.68998 4.45554 7.5399C4.50094 7.77383 4.24573 8.00169 4.0807 8.12625C3.86844 8.28666 3.64513 8.36505 3.39237 8.38935C3.65003 8.36383 3.90831 8.23623 4.10217 8.06974C4.2488 7.94397 4.48315 7.65839 4.34327 7.47306C4.1169 7.69849 3.80095 7.75075 3.49482 7.68512C3.65924 7.71915 3.91936 7.66811 4.07641 7.60249C4.27763 7.51924 4.39603 7.35337 4.48744 7.1644C4.6764 6.77431 4.77456 6.34229 5.1997 6.13206C5.40154 6.03241 5.6727 5.94005 5.78926 5.73407C5.93895 5.47097 5.56534 5.2018 5.32915 5.19694C4.89418 5.18843 4.78069 5.71949 4.42241 5.86471C4.06843 6.0075 3.69175 5.73954 3.58685 5.40656C3.45556 4.98731 3.50464 4.53281 3.34759 4.12024C3.24268 3.84439 2.9979 3.4786 2.67459 3.4786C2.61692 3.4786 2.55619 3.49015 2.49361 3.51627" fill="url(#zg4)"/>
                                         <path d="M19.2073 10.0573C19.1711 10.2906 19.3269 10.5294 19.4238 10.7305C19.6275 11.1552 19.4361 11.5557 19.3416 11.9786C19.2962 12.1833 19.2864 12.3863 19.3925 12.5746C19.4753 12.7217 19.6483 12.921 19.7993 12.9951C19.5177 12.8602 19.3017 12.6263 19.2637 12.3103C19.0379 12.3705 19.0447 12.7387 19.0821 12.927C19.1312 13.1768 19.2545 13.435 19.4416 13.6124C19.2576 13.4393 19.1306 13.2412 19.0637 12.9854C19.0116 12.7867 18.9527 12.4507 19.1336 12.2945C18.7398 12.1791 18.6097 12.5734 18.6514 12.8821C18.6815 13.1033 18.7527 13.2995 18.857 13.4958C18.9459 13.6635 19.0606 13.8719 19.2342 13.9667C19.4895 14.1058 19.5238 13.7297 19.6876 13.6452C19.6723 13.6325 19.56 13.5304 19.5821 13.5073C19.5827 13.5061 19.6937 13.655 19.9717 13.7406C20.1937 13.8087 20.3858 13.7838 20.5643 13.7826C20.7716 13.782 20.9796 13.757 21.1802 13.7054C21.3379 13.6647 21.5888 13.5936 21.7017 13.4891C21.6354 13.5505 21.5594 13.6015 21.4784 13.6434C21.8084 13.5262 22.0986 13.6939 22.3863 13.8609C22.6704 14.0262 22.9526 14.1915 23.2691 14.0827C23.6839 13.9405 23.698 13.4769 23.3274 13.2661C22.9133 13.0303 22.344 13.2928 22.0299 12.8572C22.0084 12.8906 21.8716 13.0972 21.9115 13.161C21.9152 13.1646 21.9176 13.1689 21.9225 13.1719C21.9176 13.1689 21.9146 13.1652 21.9115 13.161C21.8649 13.1105 21.9097 12.9902 21.9489 12.8961C21.9839 12.8116 22.0422 12.7709 22.1005 12.7186C22.1968 12.6323 22.3139 12.5795 22.4397 12.5515C22.6446 12.506 22.8581 12.5163 23.0667 12.509C23.3863 12.4975 23.9569 12.4604 23.998 12.0314C24.036 11.6359 23.5544 11.4366 23.155 11.5313C22.9642 11.5769 22.7771 11.6504 22.6066 11.7458C22.3342 11.8977 22.0624 12.1025 21.7434 11.9439C21.725 12.0168 21.79 12.0916 21.752 12.1772C21.7103 11.9524 21.5784 11.7598 21.5772 11.761C21.6109 11.7282 21.6998 11.8898 21.7183 11.8947C21.7925 11.484 22.2238 11.3533 22.5532 11.1911C22.8514 11.0446 23.4164 10.7408 23.1826 10.3258C22.9649 9.93879 22.4342 10.0986 22.1342 10.2791C21.7532 10.5081 21.5091 10.8958 21.1446 11.1455C20.8545 11.3442 20.3907 11.3248 20.2017 10.996C20.0103 10.6631 20.252 10.1758 19.9036 9.91692C19.8232 9.85676 19.6931 9.8197 19.5674 9.8197C19.3974 9.8197 19.2336 9.88714 19.2073 10.0585" fill="url(#zg5)"/>
                                         <defs>
-                                            <linearGradient id="zg1" x1="0" y1="7.06" x2="24" y2="7.06" gradientUnits="userSpaceOnUse"><stop stop-color="#1AB2E7"/><stop offset="0.37" stop-color="#23AFB4"/><stop offset="0.79" stop-color="#2DAC7E"/><stop offset="1" stop-color="#31AB6A"/></linearGradient>
-                                            <linearGradient id="zg2" x1="0" y1="7.06" x2="24" y2="7.06" gradientUnits="userSpaceOnUse"><stop stop-color="#1AB2E7"/><stop offset="0.37" stop-color="#23AFB4"/><stop offset="0.79" stop-color="#2DAC7E"/><stop offset="1" stop-color="#31AB6A"/></linearGradient>
-                                            <linearGradient id="zg3" x1="0" y1="7.06" x2="24" y2="7.06" gradientUnits="userSpaceOnUse"><stop stop-color="#1AB2E7"/><stop offset="0.37" stop-color="#23AFB4"/><stop offset="0.79" stop-color="#2DAC7E"/><stop offset="1" stop-color="#31AB6A"/></linearGradient>
-                                            <linearGradient id="zg4" x1="0" y1="7.06" x2="24" y2="7.06" gradientUnits="userSpaceOnUse"><stop stop-color="#1AB2E7"/><stop offset="0.37" stop-color="#23AFB4"/><stop offset="0.79" stop-color="#2DAC7E"/><stop offset="1" stop-color="#31AB6A"/></linearGradient>
-                                            <linearGradient id="zg5" x1="0" y1="7.06" x2="24" y2="7.06" gradientUnits="userSpaceOnUse"><stop stop-color="#1AB2E7"/><stop offset="0.37" stop-color="#23AFB4"/><stop offset="0.79" stop-color="#2DAC7E"/><stop offset="1" stop-color="#31AB6A"/></linearGradient>
+                                            <linearGradient id="zg1" x1="0" y1="7.06" x2="24" y2="7.06" gradientUnits="userSpaceOnUse"><stop style="stop-color: var(--blue-500)"/><stop offset="0.37" style="stop-color: var(--teal-600)"/><stop offset="0.79" style="stop-color: var(--green-600)"/><stop offset="1" style="stop-color: var(--green-575)"/></linearGradient>
+                                            <linearGradient id="zg2" x1="0" y1="7.06" x2="24" y2="7.06" gradientUnits="userSpaceOnUse"><stop style="stop-color: var(--blue-500)"/><stop offset="0.37" style="stop-color: var(--teal-600)"/><stop offset="0.79" style="stop-color: var(--green-600)"/><stop offset="1" style="stop-color: var(--green-575)"/></linearGradient>
+                                            <linearGradient id="zg3" x1="0" y1="7.06" x2="24" y2="7.06" gradientUnits="userSpaceOnUse"><stop style="stop-color: var(--blue-500)"/><stop offset="0.37" style="stop-color: var(--teal-600)"/><stop offset="0.79" style="stop-color: var(--green-600)"/><stop offset="1" style="stop-color: var(--green-575)"/></linearGradient>
+                                            <linearGradient id="zg4" x1="0" y1="7.06" x2="24" y2="7.06" gradientUnits="userSpaceOnUse"><stop style="stop-color: var(--blue-500)"/><stop offset="0.37" style="stop-color: var(--teal-600)"/><stop offset="0.79" style="stop-color: var(--green-600)"/><stop offset="1" style="stop-color: var(--green-575)"/></linearGradient>
+                                            <linearGradient id="zg5" x1="0" y1="7.06" x2="24" y2="7.06" gradientUnits="userSpaceOnUse"><stop style="stop-color: var(--blue-500)"/><stop offset="0.37" style="stop-color: var(--teal-600)"/><stop offset="0.79" style="stop-color: var(--green-600)"/><stop offset="1" style="stop-color: var(--green-575)"/></linearGradient>
                                         </defs>
                                     </svg>
                                 </span>
@@ -993,16 +996,16 @@
                         <h2 class="heading-2">AI Badge & Label Styles</h2>
                         <p class="text-body">Every piece of AI content must carry an attribution badge. Three tiers exist based on AI involvement level.</p>
 
-                        <div style="padding: 1.5rem; background: #f8f9fc; border-radius: 8px; margin: 1rem 0;">
-                            <span class="badge-demo" style="background: var(--bg-lavender, #eff0fd); color: var(--accent-dark-lavender, #505382);">
+                        <div style="padding: 1.5rem; background: var(--color-surface-subtle); border-radius: 8px; margin: 1rem 0;">
+                            <span class="badge-demo" style="background: var(--bg-lavender, var(--color-surface-indigo-25)); color: var(--accent-dark-lavender, var(--color-text-indigo-600));">
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
                                 AI Generated
                             </span>
-                            <span class="badge-demo" style="background: var(--bg-blue, #e8f3fc); color: var(--bg-cta-blue, #1a78c1);">
+                            <span class="badge-demo" style="background: var(--bg-blue, var(--color-surface-info)); color: var(--bg-cta-blue, var(--color-text-link));">
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
                                 AI Suggested
                             </span>
-                            <span class="badge-demo" style="background: #edeff5; color: #435773;">
+                            <span class="badge-demo" style="background: var(--color-surface-app); color: var(--color-text-slate);">
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
                                 AI Assisted
                             </span>
@@ -1059,38 +1062,38 @@
                             <tbody>
                                 <tr>
                                     <td><code>--ai-primary</code></td>
-                                    <td><span class="swatch-inline" style="background:#505382;"></span>#505382</td>
-                                    <td><span class="swatch-inline" style="background:#a4a4d9;"></span>#a4a4d9</td>
+                                    <td><span class="swatch-inline" style="background:var(--indigo-600);"></span>#505382</td>
+                                    <td><span class="swatch-inline" style="background:var(--indigo-250);"></span>#a4a4d9</td>
                                     <td>Lighten for contrast on dark backgrounds</td>
                                 </tr>
                                 <tr>
                                     <td><code>--ai-surface</code></td>
-                                    <td><span class="swatch-inline" style="background:#eff0fd;"></span>#eff0fd</td>
-                                    <td><span class="swatch-inline" style="background:#2a2b3d;"></span>#2a2b3d</td>
+                                    <td><span class="swatch-inline" style="background:var(--indigo-25);"></span>#eff0fd</td>
+                                    <td><span class="swatch-inline" style="background:var(--indigo-850);"></span>#2a2b3d</td>
                                     <td>Elevated dark surface with lavender tint</td>
                                 </tr>
                                 <tr>
                                     <td><code>--ai-confidence-high</code></td>
-                                    <td><span class="swatch-inline" style="background:#1e6421;"></span>#1e6421</td>
-                                    <td><span class="swatch-inline" style="background:#4ade80;"></span>#4ade80</td>
+                                    <td><span class="swatch-inline" style="background:var(--green-800);"></span>#1e6421</td>
+                                    <td><span class="swatch-inline" style="background:var(--green-425);"></span>#4ade80</td>
                                     <td>Lighten green for dark backgrounds</td>
                                 </tr>
                                 <tr>
                                     <td><code>--ai-confidence-medium</code></td>
-                                    <td><span class="swatch-inline" style="background:#9c7506;"></span>#9c7506</td>
-                                    <td><span class="swatch-inline" style="background:#fbbf24;"></span>#fbbf24</td>
+                                    <td><span class="swatch-inline" style="background:var(--yellow-700);"></span>#9c7506</td>
+                                    <td><span class="swatch-inline" style="background:var(--yellow-425);"></span>#fbbf24</td>
                                     <td>Lighten yellow for dark backgrounds</td>
                                 </tr>
                                 <tr>
                                     <td><code>--ai-confidence-low</code></td>
-                                    <td><span class="swatch-inline" style="background:#e63447;"></span>#e63447</td>
-                                    <td><span class="swatch-inline" style="background:#ff8a8a;"></span>#ff8a8a</td>
+                                    <td><span class="swatch-inline" style="background:var(--red-450);"></span>#e63447</td>
+                                    <td><span class="swatch-inline" style="background:var(--red-225);"></span>#ff8a8a</td>
                                     <td>Follows the design system's dark mode red mapping</td>
                                 </tr>
                                 <tr>
                                     <td><code>--ai-chat-user</code></td>
-                                    <td><span class="swatch-inline" style="background:#1a78c1;"></span>#1a78c1</td>
-                                    <td><span class="swatch-inline" style="background:#095997;"></span>#095997</td>
+                                    <td><span class="swatch-inline" style="background:var(--blue-600);"></span>#1a78c1</td>
+                                    <td><span class="swatch-inline" style="background:var(--blue-675);"></span>#095997</td>
                                     <td>Slightly darker blue on dark bg for depth</td>
                                 </tr>
                             </tbody>
@@ -1142,6 +1145,5 @@
         </div>
     </div>
     <script src="./scripts/documentation.js"></script>
-<script src="./scripts/theme.js"></script>
 </body>
 </html>
