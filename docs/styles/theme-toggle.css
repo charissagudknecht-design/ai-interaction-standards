@@ -1,7 +1,7 @@
 /* Sun/moon theme toggle, added to the nav by scripts/theme.js */
 .ai-theme-toggle {
-    position: absolute; right: 20px; top: 50%; transform: translateY(-50%);
-    display: inline-flex; align-items: center; justify-content: center;
+    margin-left: auto;   /* sits at the right edge of the content width, like Hub on the left */
+    flex: none; display: inline-flex; align-items: center; justify-content: center;
     width: 38px; height: 38px; border-radius: 50%; border: 0;
     background: transparent; color: var(--color-text-primary); cursor: pointer;
     transition: background-color 0.2s;
@@ -13,7 +13,6 @@
 :root[data-theme="dark"] .ai-theme-toggle__sun { display: block; }
 :root[data-theme="dark"] .ai-theme-toggle__moon { display: none; }
 .ai-theme-toggle--float {
-    position: fixed; top: auto; right: 16px; bottom: 16px; transform: none; z-index: 9999;
+    position: fixed; right: 16px; bottom: 16px; margin: 0; z-index: 9999;
     background: var(--color-surface-default); box-shadow: 0 6px 20px color-mix(in srgb, var(--color-shadow) 18%, transparent);
 }
-@media (max-width: 1120px) { .ai-hub__nav-inner { padding-right: 64px; } }
