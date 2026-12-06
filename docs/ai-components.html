@@ -4,9 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Component Gallery - AI Design Hub</title>
+    <link rel="icon" href="./images/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="./images/apple-touch-icon.png">
     <link rel="stylesheet" href="./styles/tokens.css">
     <link rel="stylesheet" href="./styles/theme-toggle.css">
     <script src="./scripts/theme.js"></script>
+    <script src="./scripts/shell.js" defer></script>
     <link rel="stylesheet" href="./styles/ai-hub.css" />
     <link rel="stylesheet" href="styles/rosewood-base.css" />
     <style>
@@ -36,7 +39,7 @@
             padding: 28px 32px;
             border: 1px solid var(--color-rule-hairline);
             margin-bottom: 64px;
-            scroll-margin-top: 100px;
+            scroll-margin-top: 64px;
         }
         .ai-hub__content .section:last-of-type { margin-bottom: 0; }
 
@@ -1190,6 +1193,23 @@
             cursor: pointer; color: var(--color-text-secondary); transition: all 150ms ease;
         }
         .demo-btn:hover { color: var(--color-text-primary-soft); background: var(--color-surface-muted); }
+        /* Phones: each control group becomes a dropdown instead of a row that scrolls sideways */
+        .demo-controls__select { display: none; }
+        @media (max-width: 640px) {
+            .ai-hub__content .section { padding-left: 20px; padding-right: 20px; }
+            .ai-hub__content .demo-controls { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) minmax(0, 0.75fr); gap: 8px; overflow: visible; }
+            .demo-controls__group { padding-right: 0; border-right: 0; min-width: 0; }
+            .demo-controls__group .demo-controls__buttons { display: none; }
+            .demo-controls__select {
+                display: block; width: 100%; min-width: 0; height: 38px;
+                padding: 0 24px 0 10px; border-radius: 8px;
+                border: 1px solid var(--color-border-default);
+                background: var(--color-surface-default) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") right 8px center no-repeat;
+                -webkit-appearance: none; appearance: none;
+                font: 600 14px Lato, sans-serif; color: var(--color-text-primary);
+            }
+            .demo-controls__select:focus-visible { outline: 2px solid var(--glow-accent); outline-offset: 1px; }
+        }
         .demo-btn--active, .demo-btn--active:hover { background: var(--color-surface-accent-subtle); color: var(--color-text-accent-strong); font-weight: 700; border-color: color-mix(in srgb, var(--ruby-500) 35%, transparent); }
 
         .demo-playground {
@@ -1605,17 +1625,19 @@
 </style>
 </head>
 <body class="ai-hub">
-    <nav class="ai-hub__nav">
+    <nav class="ai-hub__nav" aria-label="Sections">
         <div class="ai-hub__nav-inner">
+        <a class="ai-hub__brand" href="index.html"><span class="ai-hub__brand-mark" aria-hidden="true"></span><span>Glow AI standards</span></a>
         <div class="ai-hub__nav-links">
-            <a href="index.html">Hub</a>
-            <a href="ai-foundations.html">Foundations</a>
-            <a href="ai-visual-language.html">Visual language</a>
-            <a href="ai-components.html" class="active">Components</a>
-            <a href="ai-trust.html">Trust &amp; governance</a>
+            <a href="index.html" data-short="Hub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Hub</span></a>
+            <a href="ai-foundations.html" data-short="Foundations"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg><span>Foundations</span></a>
+            <a href="ai-visual-language.html" data-short="Visual"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.7-.9 1.7-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="14.5" cy="7" r="1"/><circle cx="17" cy="11" r="1"/></svg><span>Visual language</span></a>
+            <a href="ai-components.html" class="active" data-short="Components"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Components</span></a>
+            <a href="ai-trust.html" data-short="Trust"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6z"/><path d="m9 12 2 2 4-4"/></svg><span>Trust &amp; governance</span></a>
         </div>
         </div>
     </nav>
+    <div class="ai-hub__panel">
     <div class="ai-hub-backdrop" aria-hidden="true"></div>
 
     <main class="ai-hub__content">
@@ -1647,7 +1669,7 @@
                             <div class="demo-controls__group">
                                 <span class="demo-controls__label">Layout</span>
                                 <div class="demo-controls__buttons">
-                                    <button class="demo-btn demo-btn--active" data-control="layout" data-value="full">Full Page</button>
+                                    <button class="demo-btn demo-btn--active" data-control="layout" data-value="full">Full page</button>
                                     <button class="demo-btn" data-control="layout" data-value="sidebar">Sidebar</button>
                                     <button class="demo-btn" data-control="layout" data-value="overlay">Overlay</button>
                                 </div>
@@ -2552,6 +2574,29 @@ promptBox.addEventListener('glow-prompt-submit', (e) =&gt; {
             if (control === 'error') triggerError(value);
         });
 
+        // Phones: a dropdown per control group. It clicks the matching button, and follows
+        // the buttons when the demo changes state on its own (e.g. Processing back to Idle).
+        document.querySelectorAll('#demoControls .demo-controls__group').forEach(function (group) {
+            var btns = Array.prototype.slice.call(group.querySelectorAll('.demo-btn'));
+            var label = group.querySelector('.demo-controls__label');
+            var sel = document.createElement('select');
+            sel.className = 'demo-controls__select';
+            if (label) sel.setAttribute('aria-label', label.textContent);
+            btns.forEach(function (b, i) {
+                var o = document.createElement('option');
+                o.value = i; o.textContent = b.textContent.trim();
+                sel.appendChild(o);
+            });
+            function sync() {
+                var i = btns.findIndex(function (b) { return b.classList.contains('demo-btn--active'); });
+                if (i > -1) sel.value = i;
+            }
+            sel.addEventListener('change', function () { btns[sel.value].click(); });
+            btns.forEach(function (b) { new MutationObserver(sync).observe(b, { attributes: true, attributeFilter: ['class'] }); });
+            sync();
+            group.appendChild(sel);
+        });
+
         var bufferTimeout = null;
 
         function setState(state) {
@@ -2831,9 +2876,8 @@ promptBox.addEventListener('glow-prompt-submit', (e) =&gt; {
             });
         }
 
-        var navEl = document.querySelector('.ai-hub__nav');
         var jumpEl = document.querySelector('.ai-hub__jump-links');
-        var stickyOffset = (navEl ? navEl.offsetHeight : 0) + (jumpEl ? jumpEl.offsetHeight : 0);
+        var stickyOffset = jumpEl ? jumpEl.offsetHeight : 0;   // only the sub nav bar sticks over the content (it is hidden on desktop)
 
         links.forEach(function(a) {
             a.addEventListener('click', function(e) {
@@ -2886,11 +2930,12 @@ promptBox.addEventListener('glow-prompt-submit', (e) =&gt; {
 (function () {
     var bar = document.querySelector('.ai-hub__jump-links');
     if (!bar) return;
-    var start = bar.getBoundingClientRect().top + window.scrollY - 46;
+    var start = bar.getBoundingClientRect().top + window.scrollY - (parseFloat(getComputedStyle(bar).top) || 0);
     function check() { bar.classList.toggle('is-stuck', window.scrollY > start - 1); }
     window.addEventListener('scroll', check, { passive: true });
     check();
 })();
 </script>
+    </div><!-- /ai-hub__panel -->
 </body>
 </html>

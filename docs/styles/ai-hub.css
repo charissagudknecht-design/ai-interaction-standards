@@ -25,23 +25,88 @@ body.ai-hub {
     --hub-gradient-3: var(--color-surface-warning);
     --hub-gradient-4: var(--orange-550);
 }
-/* ===== Sticky Horizontal Nav ===== */
+/* ===== App shell: left nav + content panel (bottom nav on phones) ===== */
+body.ai-hub { background: var(--color-surface-frame); }
 .ai-hub__nav {
-    position: sticky;
-    top: 0;
+    position: fixed;
+    top: 0; bottom: 0; left: 0;
+    width: 232px;
     z-index: 100;
     background: var(--color-surface-nav);
-    border-bottom: 1px solid var(--color-rule-subtle);
-    box-shadow: 0 1px 4px color-mix(in srgb, var(--color-shadow) 4%, transparent);
 }
 .ai-hub__nav-inner {
-    max-width: 1024px;
-    margin: 0 auto;
-    padding: 10px 32px;
+    height: 100%;
+    box-sizing: border-box;
+    padding: 20px 14px 16px;
     display: flex;
-    align-items: center;
-    gap: 16px;
+    flex-direction: column;
+    gap: 2px;
 }
+.ai-hub__brand {
+    display: flex; align-items: center; gap: 10px;
+    padding: 4px 10px 20px;
+    font-size: 15px; font-weight: 700;
+    color: var(--color-text-primary);
+    text-decoration: none;
+}
+/* Zeenie head in the Glow FAB colors */
+.ai-hub__brand-mark {
+    width: 34px; height: 34px; flex: none;
+    background: linear-gradient(137deg, var(--ruby-500) 0%, var(--purple-550) 100%);
+    -webkit-mask: url(../images/glow-head.svg) center / contain no-repeat;
+    mask: url(../images/glow-head.svg) center / contain no-repeat;
+    transition: background 300ms ease;
+}
+.ai-hub__brand:hover .ai-hub__brand-mark { background: linear-gradient(137deg, var(--ruby-500) 0%, var(--ruby-750) 100%); }
+.ai-hub__panel {
+    position: relative;
+    isolation: isolate;      /* keeps the top wash on top of the panel color */
+    overflow: clip;          /* clips the wash and the stuck sub nav bar to the panel */
+    background: var(--color-surface-panel);
+}
+/* Desktop: the rounded panel never moves; the page scrolls inside it */
+@media (min-width: 900px) {
+    .ai-hub__panel {
+        position: fixed;
+        top: 12px; right: 12px; bottom: 12px; left: 232px;
+        overflow-x: hidden;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        scrollbar-width: thin;
+        border: 1px solid var(--color-rule-hairline);
+        border-radius: 16px;
+    }
+    /* The sub nav lives in the side nav on desktop */
+    body.ai-hub .ai-hub__jump-links { display: none; }
+}
+
+/* Page sections, nested under the current page in the side nav (built by scripts/shell.js) */
+.ai-hub__subnav {
+    display: flex; flex-direction: column; gap: 1px;
+    margin: 2px 0 8px 19px;
+    padding-left: 10px;
+    border-left: 1px solid var(--color-rule-soft);
+}
+.ai-hub__nav-links .ai-hub__subnav a {
+    display: block;
+    font-weight: 400;
+    white-space: normal;
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 14px;
+    line-height: 1.25;
+    color: var(--color-text-tertiary);
+    text-decoration: none;
+    transition: color 150ms ease, background-color 150ms ease;
+}
+.ai-hub__nav-links .ai-hub__subnav a:hover { color: var(--color-text-primary); background: color-mix(in srgb, var(--color-surface-inverse) 4%, transparent); }
+.ai-hub__nav-links .ai-hub__subnav a.active { background: none; color: var(--hub-accent); font-weight: 600; }
+/* Same type on every page, whatever a page sets for its own links */
+body.ai-hub .ai-hub__nav-links .ai-hub__subnav a { font: 400 14px/1.25 Lato, sans-serif !important; letter-spacing: normal !important; }
+body.ai-hub .ai-hub__nav-links .ai-hub__subnav a.active { font-weight: 600 !important; }
+
+/* Sun/moon icon at the bottom of the side nav */
+.ai-hub__nav .ai-theme-toggle { margin: auto 0 0 4px; }
 
 .ai-hub__logo {
     font-size: 15px;
@@ -56,13 +121,18 @@ body.ai-hub {
 
 .ai-hub__nav-links {
     display: flex;
-    gap: 4px;
+    flex-direction: column;
+    gap: 2px;
+    min-height: 0;
+    overflow-y: auto;
+    scrollbar-width: none;
 }
 .ai-hub__nav-links a {
-    display: inline-flex;
+    display: flex;
     align-items: center;
-    line-height: 1;
-    padding: 6px 14px;
+    gap: 10px;
+    line-height: 1.2;
+    padding: 9px 10px;
     border-radius: 6px;
     font-size: 15px;
     font-weight: 500;
@@ -75,6 +145,7 @@ body.ai-hub {
     background: color-mix(in srgb, var(--color-surface-inverse) 4%, transparent);
     color: var(--color-text-primary);
 }
+.ai-hub__nav-links svg { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .ai-hub__nav-links a.active {
     background: var(--hub-accent-light);
     color: var(--hub-accent);
@@ -115,7 +186,7 @@ body.ai-hub {
 /* ===== Jump Links Bar (sticky anchor nav, scroll-spy driven) ===== */
 .ai-hub__jump-links {
     position: sticky;
-    top: 46px;
+    top: 0;
     z-index: 30;
     background: transparent;
     margin-bottom: 24px;
@@ -234,7 +305,7 @@ body.ai-hub {
 /* ===== Section ===== */
 .ai-hub__section {
     margin-bottom: 64px;
-    scroll-margin-top: 100px;
+    scroll-margin-top: 64px;
     background: var(--color-surface-default);
     border-radius: 12px;
     padding: 28px 32px;
@@ -446,9 +517,24 @@ body.ai-hub {
 }
 
 /* ===== Responsive ===== */
+@media (max-width: 899px) {
+    /* Phones and small tablets: the left nav becomes a bottom tab bar */
+    .ai-hub__nav { top: auto; right: 0; width: auto; height: calc(64px + env(safe-area-inset-bottom)); border-top: 1px solid var(--color-rule-subtle); }
+    .ai-hub__nav-inner { flex-direction: row; padding: 6px 6px env(safe-area-inset-bottom); }
+    .ai-hub__brand { display: none; }
+    .ai-hub__nav-links { flex-direction: row; flex: 1; gap: 0; }
+    .ai-hub__nav-links a { flex: 1; flex-direction: column; justify-content: center; gap: 4px; padding: 6px 2px; font-size: 11px; }
+    .ai-hub__nav-links a span { display: none; }
+    .ai-hub__nav-links a::after { content: attr(data-short); }
+    .ai-hub__nav-links svg { width: 20px; height: 20px; }
+    .ai-hub__nav .ai-theme-toggle { position: fixed; top: 10px; right: 10px; margin: 0; z-index: 101; background: var(--color-surface-default); box-shadow: 0 2px 10px color-mix(in srgb, var(--color-shadow) 15%, transparent); }
+    .ai-hub__subnav { display: none; }
+    .ai-hub__panel { margin: 0 0 calc(64px + env(safe-area-inset-bottom)); min-height: 100vh; }
+    /* Sub nav scrolls sideways instead of wrapping, and leaves room for the theme toggle */
+    .ai-hub__jump-links { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-right: 48px; white-space: nowrap; }
+    .ai-hub__jump-links::-webkit-scrollbar { display: none; }
+}
 @media (max-width: 768px) {
-    .ai-hub__nav-inner { padding: 0 16px; gap: 8px; }
-    .ai-hub__nav-links { overflow-x: auto; }
     .ai-hub__content { padding: 16px; }
     .ai-hub__cards { grid-template-columns: 1fr; }
     .ai-hub__theme-toggle { display: none; }
