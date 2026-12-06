@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="./styles/tokens.css">
     <link rel="stylesheet" href="./styles/theme-toggle.css">
     <script src="./scripts/theme.js"></script>
+    <script src="./scripts/shell.js" defer></script>
     <link rel="stylesheet" href="./styles/ai-hub.css" />
     <style>
         /* Edge-to-edge ambient backdrop — hub landing page only. Built from the
@@ -26,7 +27,7 @@
 <body class="ai-hub">
     <nav class="ai-hub__nav" aria-label="Sections">
         <div class="ai-hub__nav-inner">
-        <a class="ai-hub__brand" href="index.html"><img src="./images/favicon.svg" alt="" width="28" height="28"><span>Glow AI standards</span></a>
+        <a class="ai-hub__brand" href="index.html"><span class="ai-hub__brand-mark" aria-hidden="true"></span><span>Glow AI standards</span></a>
         <div class="ai-hub__nav-links">
             <a href="index.html" class="active" data-short="Hub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Hub</span></a>
             <a href="ai-foundations.html" data-short="Foundations"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg><span>Foundations</span></a>

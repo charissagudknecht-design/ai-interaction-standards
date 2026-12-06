@@ -29,6 +29,7 @@
   --neutral-900: #1A1A1A;
   --neutral-950: #0A0A0A;
   --neutral-1000: #000000;
+  --stone-50: #F3F2F0;      /* warm stone, the content panel in light mode */
 
   /* Cool slate: the Rosewood product mock in dark mode, so the warm Glow colors stand out */
   --slate-700: #3A4150;
@@ -195,8 +196,9 @@
   /* ---------- 3. Roles (light) ---------- */
   --color-shadow: var(--neutral-1000);
   --color-surface-default: var(--neutral-0);
-  --color-surface-nav: var(--neutral-100);
-  --color-surface-frame: var(--neutral-100);   /* behind the content panel */
+  --color-surface-nav: var(--neutral-0);
+  --color-surface-frame: var(--neutral-0);     /* behind the content panel */
+  --color-surface-panel: var(--stone-50);      /* the rounded content panel */
   --color-text-primary: var(--neutral-950);
   --color-text-tertiary: var(--neutral-600);
   --color-text-primary-soft: var(--neutral-900);
@@ -293,6 +295,7 @@
   --color-surface-default: #261E28;
   --color-surface-nav: #140F15;
   --color-surface-frame: #140F15;
+  --color-surface-panel: #1A151B;
   --color-text-primary: #F1F0F1;
   --color-text-tertiary: #B7B2B8;
   --color-text-primary-soft: #E6E4E6;
@@ -388,6 +391,7 @@
     --color-surface-default: #261E28;
     --color-surface-nav: #140F15;
     --color-surface-frame: #140F15;
+    --color-surface-panel: #1A151B;
     --color-text-primary: #F1F0F1;
     --color-text-tertiary: #B7B2B8;
     --color-text-primary-soft: #E6E4E6;
