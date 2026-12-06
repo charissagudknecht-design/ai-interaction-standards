@@ -30,6 +30,14 @@
   --neutral-950: #0A0A0A;
   --neutral-1000: #000000;
 
+  /* Cool slate: the Rosewood product mock in dark mode, so the warm Glow colors stand out */
+  --slate-700: #3A4150;
+  --slate-750: #313745;
+  --slate-800: #2A2F3A;
+  --slate-850: #242832;
+  --slate-900: #1E222A;
+  --slate-950: #15181E;
+
   --ruby-25: #FFF4F7;
   --ruby-50: #FEEEF9;
   --ruby-150: #F2B8E0;
@@ -168,6 +176,7 @@
   --glow-gradient-deep: linear-gradient(135deg, var(--ruby-500), var(--purple-550), var(--purple-700));
   --glow-gradient-dark: linear-gradient(135deg, var(--ruby-500), var(--purple-700));
   --glow-gradient-warm: linear-gradient(135deg, var(--ruby-500), var(--red-300));
+  --glow-gradient-sparkle: linear-gradient(137deg, var(--ruby-300) 0%, var(--ruby-500) 31%, var(--red-300) 67%, var(--orange-250) 100%);   /* the prompt box sparkle */
 
   /* Confidence: icons and text / dark accent / light accent / background */
   --glow-confidence-high: var(--color-text-success);
@@ -186,6 +195,7 @@
   /* ---------- 3. Roles (light) ---------- */
   --color-shadow: var(--neutral-1000);
   --color-surface-default: var(--neutral-0);
+  --color-surface-nav: var(--neutral-0);
   --color-text-primary: var(--neutral-950);
   --color-text-tertiary: var(--neutral-600);
   --color-text-primary-soft: var(--neutral-900);
@@ -279,7 +289,8 @@
 /* ---------- 3. Roles (dark) ---------- */
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --color-surface-default: #1A1717;
+  --color-surface-default: #262020;
+  --color-surface-nav: #141010;
   --color-text-primary: #F1F0F0;
   --color-text-tertiary: #B8B2B2;
   --color-text-primary-soft: #E6E4E4;
@@ -287,43 +298,43 @@
   --color-text-accent: #D67ABE;
   --color-text-teal-800: #7AF0F0;
   --color-text-success: #8BDF8E;
-  --color-surface-subtle: #1E1A1A;
+  --color-surface-subtle: #1A1616;
   --color-text-muted: #9E9E9E;
   --color-text-slate: #9AACC6;
-  --color-surface-muted: #221E1E;
+  --color-surface-muted: #1E1A1A;
   --color-surface-inverse: #E5E3E3;
-  --color-surface-accent-subtle: #221D1D;
-  --color-surface-lavender: #221E1E;
-  --color-surface-danger-subtle: #221D1D;
+  --color-surface-accent-subtle: #2E1F2A;
+  --color-surface-lavender: #2A2236;
+  --color-surface-danger-subtle: #2E1E20;
   --color-text-on-accent: #FFFFFF;
-  --color-border-default: #5B5050;
+  --color-border-default: #0F0C0C;
   --color-surface-champagne: #4E391A;
   --color-text-secondary: #C6C1C1;
   --color-surface-warning: #4A2A16;
   --color-text-secondary-strong: #D5D2D2;
   --color-text-warning-accent: #E6976F;
   --color-text-warning: #EB9E77;
-  --color-border-strong: #756C6C;
+  --color-border-strong: #0C0909;
   --color-text-accent-strong: #DA7FBD;
   --color-text-plum-deep: #BC8EDB;
   --color-text-secondary-warm: #C0BBBB;
   --color-surface-info: #193145;
   --color-surface-app: #21293E;
   --color-text-link: #69B4EE;
-  --color-border-neutral-250: #5F5858;
+  --color-border-neutral-250: #0F0C0C;
   --color-text-teal-700: #74EFEF;
   --color-surface-blue-25: #21293D;
   --color-text-blue-800: #7DAFF0;
   --color-text-plum: #B98AD9;
-  --color-border-on-dark: #443B3B;
+  --color-border-on-dark: #141010;
   --color-surface-indigo-100: #242A43;
   --color-surface-neutral-950: #DEDBDB;
-  --color-border-subtle: #524747;
-  --color-surface-stronger: #3F3737;
+  --color-border-subtle: #120E0E;
+  --color-surface-stronger: #3A3232;
   --color-surface-neutral-400: #6A6262;
   --color-text-blue-950: #A1B2D8;
-  --color-surface-strong: #302A2A;
-  --color-surface-indigo-25: #221D1D;
+  --color-surface-strong: #302929;
+  --color-surface-indigo-25: #232331;
   --color-text-muted-strong: #B1AAAA;
   --color-surface-success: #234025;
   --color-surface-neutral-900: #D1CECE;
@@ -341,7 +352,7 @@
   --color-border-purple-300: #614082;
   --color-text-neutral-850: #D9D6D6;
   --color-surface-blue-150: #2B3D50;
-  --color-border-faint: #4A4040;
+  --color-border-faint: #141010;
   --color-surface-ruby-25: #1F1B1B;
   --color-surface-inverse-soft: #C3BEBE;
   --color-text-on-accent-soft: #FAFAFA;
@@ -349,7 +360,7 @@
   --color-text-lime-500: #BEED60;
   --color-border-blue-225: #3A5F88;
   --color-text-blue-400: #5A92ED;
-  --color-surface-sunken: #272222;
+  --color-surface-sunken: #1C1818;
   --color-text-danger: #DD7E87;
   --color-text-blue-675: #74BAF0;
   --color-surface-neutral-700: #ACA6A6;
@@ -365,14 +376,15 @@
   --color-border-indigo-100: #242A43;
   --color-border-blue-250: #3A6688;
   --color-text-blue-525: #67B3EE;
-  --color-rule-hairline: #332C2C;
-  --color-rule-subtle: #3A3333;
-  --color-rule-soft: #4A4343;
+  --color-rule-hairline: #141010;
+  --color-rule-subtle: #120E0E;
+  --color-rule-soft: #0F0C0C;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --color-surface-default: #1A1717;
+    --color-surface-default: #262020;
+    --color-surface-nav: #141010;
     --color-text-primary: #F1F0F0;
     --color-text-tertiary: #B8B2B2;
     --color-text-primary-soft: #E6E4E4;
@@ -380,43 +392,43 @@
     --color-text-accent: #D67ABE;
     --color-text-teal-800: #7AF0F0;
     --color-text-success: #8BDF8E;
-    --color-surface-subtle: #1E1A1A;
+    --color-surface-subtle: #1A1616;
     --color-text-muted: #9E9E9E;
     --color-text-slate: #9AACC6;
-    --color-surface-muted: #221E1E;
+    --color-surface-muted: #1E1A1A;
     --color-surface-inverse: #E5E3E3;
-    --color-surface-accent-subtle: #221D1D;
-    --color-surface-lavender: #221E1E;
-    --color-surface-danger-subtle: #221D1D;
+    --color-surface-accent-subtle: #2E1F2A;
+    --color-surface-lavender: #2A2236;
+    --color-surface-danger-subtle: #2E1E20;
     --color-text-on-accent: #FFFFFF;
-    --color-border-default: #5B5050;
+    --color-border-default: #0F0C0C;
     --color-surface-champagne: #4E391A;
     --color-text-secondary: #C6C1C1;
     --color-surface-warning: #4A2A16;
     --color-text-secondary-strong: #D5D2D2;
     --color-text-warning-accent: #E6976F;
     --color-text-warning: #EB9E77;
-    --color-border-strong: #756C6C;
+    --color-border-strong: #0C0909;
     --color-text-accent-strong: #DA7FBD;
     --color-text-plum-deep: #BC8EDB;
     --color-text-secondary-warm: #C0BBBB;
     --color-surface-info: #193145;
     --color-surface-app: #21293E;
     --color-text-link: #69B4EE;
-    --color-border-neutral-250: #5F5858;
+    --color-border-neutral-250: #0F0C0C;
     --color-text-teal-700: #74EFEF;
     --color-surface-blue-25: #21293D;
     --color-text-blue-800: #7DAFF0;
     --color-text-plum: #B98AD9;
-    --color-border-on-dark: #443B3B;
+    --color-border-on-dark: #141010;
     --color-surface-indigo-100: #242A43;
     --color-surface-neutral-950: #DEDBDB;
-    --color-border-subtle: #524747;
-    --color-surface-stronger: #3F3737;
+    --color-border-subtle: #120E0E;
+    --color-surface-stronger: #3A3232;
     --color-surface-neutral-400: #6A6262;
     --color-text-blue-950: #A1B2D8;
-    --color-surface-strong: #302A2A;
-    --color-surface-indigo-25: #221D1D;
+    --color-surface-strong: #302929;
+    --color-surface-indigo-25: #232331;
     --color-text-muted-strong: #B1AAAA;
     --color-surface-success: #234025;
     --color-surface-neutral-900: #D1CECE;
@@ -434,7 +446,7 @@
     --color-border-purple-300: #614082;
     --color-text-neutral-850: #D9D6D6;
     --color-surface-blue-150: #2B3D50;
-    --color-border-faint: #4A4040;
+    --color-border-faint: #141010;
     --color-surface-ruby-25: #1F1B1B;
     --color-surface-inverse-soft: #C3BEBE;
     --color-text-on-accent-soft: #FAFAFA;
@@ -442,7 +454,7 @@
     --color-text-lime-500: #BEED60;
     --color-border-blue-225: #3A5F88;
     --color-text-blue-400: #5A92ED;
-    --color-surface-sunken: #272222;
+    --color-surface-sunken: #1C1818;
     --color-text-danger: #DD7E87;
     --color-text-blue-675: #74BAF0;
     --color-surface-neutral-700: #ACA6A6;
@@ -458,8 +470,8 @@
     --color-border-indigo-100: #242A43;
     --color-border-blue-250: #3A6688;
     --color-text-blue-525: #67B3EE;
-    --color-rule-hairline: #332C2C;
-    --color-rule-subtle: #3A3333;
-    --color-rule-soft: #4A4343;
+    --color-rule-hairline: #141010;
+    --color-rule-subtle: #120E0E;
+    --color-rule-soft: #0F0C0C;
   }
 }

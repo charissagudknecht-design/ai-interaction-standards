@@ -129,6 +129,9 @@
             background: var(--color-surface-default);
             border: 1px solid var(--color-rule-hairline);
         }
+        /* Dark mode: the stage sits back so the prompt box comes forward */
+        :root[data-theme="dark"] .ai-hub__content .demo-playground,
+        :root[data-theme="dark"] .ai-hub__content .demo-grid__item { background: var(--color-surface-subtle); }
         .ai-hub__content .demo-grid__item {
             background: var(--color-surface-default);
             border: 1px solid var(--color-rule-hairline);
