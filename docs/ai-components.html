@@ -1167,6 +1167,29 @@
             box-shadow: 0 8px 32px color-mix(in srgb, var(--color-shadow) 12%, transparent), 0 0 0 3px rgba(var(--glow-accent-rgb), 0.08);
         }
 
+        /* Dark mode: the box keeps only its stroke. A colored halo reads as a blur on dark,
+           so the glow is saved for the buttons, where it highlights the action */
+        :root[data-theme="dark"] .glow-prompt-box--full .glow-prompt-box__border-ring,
+        :root[data-theme="dark"] .glow-prompt-box--sidebar .glow-prompt-box__border-ring,
+        :root[data-theme="dark"] .glow-prompt-box--typing .glow-prompt-box__border-ring { box-shadow: none; }
+        :root[data-theme="dark"] .glow-prompt-box--overlay .glow-prompt-box__border-ring { box-shadow: 0 8px 32px color-mix(in srgb, var(--color-shadow) 40%, transparent); }
+        /* Dark mode: Rosewood product mocks sit in the same cool slate as the hub */
+        :root[data-theme="dark"] .rw-mock {
+            --color-surface-blue-25: var(--slate-900);
+            --color-surface-default: var(--slate-800);
+            --color-surface-app: var(--slate-700);
+            --color-rule-hairline: var(--slate-950);
+            --color-rule-subtle: var(--slate-950);
+        }
+        /* Glow mark variants are specimens: each tile keeps the background the mark is made for */
+        .mark-tile--light { background: var(--neutral-0) !important; border-color: color-mix(in srgb, var(--neutral-1000) 8%, transparent) !important; }
+        .mark-tile--light .mark-tile__name { color: var(--neutral-600) !important; }
+        .mark-tile--light .mark-tile__meta { color: var(--neutral-450) !important; }
+        :root[data-theme="dark"] .mark-tile--dark { background: var(--slate-900) !important; }
+        /* Dark mode: the Glow mark in the mock header uses the FAB colors, like the hub */
+        :root[data-theme="dark"] .pm-glow { background: linear-gradient(137deg, var(--ruby-500) 0%, var(--purple-550) 100%); }
+        :root[data-theme="dark"] .pm-glow:hover, :root[data-theme="dark"] .pm-glow.is-active { background: linear-gradient(137deg, var(--ruby-500) 0%, var(--ruby-750) 100%); }
+
         /* ===== Demo Controls ===== */
         .demo-controls {
             display: flex; flex-wrap: nowrap; overflow-x: auto; align-items: flex-end;
@@ -2073,7 +2096,7 @@
                                 <span class="spec-card__badge spec-card__badge--ready">Ready</span>
                             </div>
                             <div class="spec-card__stage">
-                                <div style="position:relative; background:var(--color-surface-blue-25); border-radius:12px; height:200px; overflow:hidden; border:1px solid var(--color-rule-hairline); width:100%;">
+                                <div class="rw-mock" style="position:relative; background:var(--color-surface-blue-25); border-radius:12px; height:200px; overflow:hidden; border:1px solid var(--color-rule-hairline); width:100%;">
                                     <!-- Product chrome, same as the hub -->
                                     <div style="position:absolute;top:0;left:0;right:0;height:44px;background:var(--color-surface-default);border-bottom:1px solid var(--color-rule-subtle);display:flex;align-items:center;padding:0 16px;gap:10px;font-family:Lato,sans-serif;">
                                         <span style="font-size:14px;font-weight:700;color:var(--color-text-blue-800);">Rosewood</span>
@@ -2158,11 +2181,11 @@
                                     <h4 style="font-size:12px; font-weight:600; color:var(--color-text-tertiary); text-transform:uppercase; letter-spacing:0.5px; margin:0 0 10px;">Color variants</h4>
                                     <div style="display:flex;gap:16px;flex-wrap:wrap;">
                                         <!-- Black on white -->
-                                        <div style="background:var(--color-surface-default);border:1px solid var(--color-rule-subtle);border-radius:12px;padding:24px 32px;display:flex;flex-direction:column;align-items:center;gap:12px;flex:1;min-width:140px;">
+                                        <div class="mark-tile--light" style="background:var(--color-surface-default);border:1px solid var(--color-rule-subtle);border-radius:12px;padding:24px 32px;display:flex;flex-direction:column;align-items:center;gap:12px;flex:1;min-width:140px;">
                                             <img class="glow-head-breath" src="images/glow-head.svg" width="32" height="32" alt="Glow mark, black">
-                                            <div style="font-size:12px;font-weight:600;color:var(--color-text-tertiary);font-family:Lato,sans-serif;">Black</div>
-                                            <code style="font-size:11px;color:var(--color-text-muted);">#0A0A0A</code>
-                                            <div style="font-size:11px;color:var(--color-text-muted);font-family:Lato,sans-serif;text-align:center;">Light surfaces<br>Default product nav</div>
+                                            <div class="mark-tile__name" style="font-size:12px;font-weight:600;color:var(--color-text-tertiary);font-family:Lato,sans-serif;">Black</div>
+                                            <code class="mark-tile__meta" style="font-size:11px;color:var(--color-text-muted);">#0A0A0A</code>
+                                            <div class="mark-tile__meta" style="font-size:11px;color:var(--color-text-muted);font-family:Lato,sans-serif;text-align:center;">Light surfaces<br>Default product nav</div>
                                         </div>
                                         <!-- Ruby on light -->
                                         <div style="background:color-mix(in srgb, var(--ruby-500) 4%, transparent);border:1px solid color-mix(in srgb, var(--ruby-500) 12%, transparent);border-radius:12px;padding:24px 32px;display:flex;flex-direction:column;align-items:center;gap:12px;flex:1;min-width:140px;">
@@ -2172,7 +2195,7 @@
                                             <div style="font-size:11px;color:var(--color-text-muted);font-family:Lato,sans-serif;text-align:center;">Active / engaged state<br>Copilot panel header</div>
                                         </div>
                                         <!-- White on dark -->
-                                        <div style="background:var(--indigo-900);border-radius:12px;padding:24px 32px;display:flex;flex-direction:column;align-items:center;gap:12px;flex:1;min-width:140px;">
+                                        <div class="mark-tile--dark" style="background:var(--indigo-900);border-radius:12px;padding:24px 32px;display:flex;flex-direction:column;align-items:center;gap:12px;flex:1;min-width:140px;">
                                             <img class="glow-head-breath" src="images/glow-head-white.svg" width="32" height="32" alt="Glow mark, white">
                                             <div style="font-size:12px;font-weight:600;color:color-mix(in srgb, var(--color-text-on-accent) 80%, transparent);font-family:Lato,sans-serif;">White</div>
                                             <code style="font-size:11px;color:color-mix(in srgb, var(--color-text-on-accent) 50%, transparent);">#FFFFFF</code>
@@ -2338,7 +2361,7 @@
                                 <span class="spec-card__badge spec-card__badge--ready">Ready</span>
                             </div>
                             <div class="spec-card__stage">
-                                <div class="pm-frame">
+                                <div class="pm-frame rw-mock">
                                     <div class="pm-main">
                                         <div class="pm-topbar">
                                             <span class="pm-topbar__logo">Rosewood</span>

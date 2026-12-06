@@ -64,6 +64,20 @@
             font-family: Lato, sans-serif;
         }
         .pal-swatch__bar--light { color: var(--neutral-900); }
+        /* Washes show their light value in light mode and their dark value in dark mode */
+        .th-dk { display: none; }
+        :root[data-theme="dark"] .th-lt { display: none; }
+        :root[data-theme="dark"] .th-dk { display: inline; }
+        .wash-ruby { background: var(--ruby-50); }
+        .wash-warm { background: var(--orange-50); }
+        .wash-warm-light { background: var(--orange-25); }
+        .wash-gradient { background: linear-gradient(135deg, var(--ruby-50) 0%, var(--indigo-25) 100%); }
+        .wash-highlight { background: linear-gradient(165deg, var(--neutral-0) 30%, var(--purple-50) 55%, var(--neutral-0) 80%); }
+        :root[data-theme="dark"] .wash-ruby { background: var(--ruby-900); }
+        :root[data-theme="dark"] .wash-warm { background: var(--orange-900); }
+        :root[data-theme="dark"] .wash-warm-light { background: var(--orange-875); }
+        :root[data-theme="dark"] .wash-gradient { background: linear-gradient(135deg, var(--ruby-900) 0%, var(--purple-850) 100%); }
+        :root[data-theme="dark"] .wash-highlight { background: linear-gradient(165deg, var(--color-surface-default) 30%, var(--purple-800) 55%, var(--color-surface-default) 80%); }
         .pal-swatch__bar--dark { color: var(--neutral-0); }
         .pal-swatch__icon { font-size: 15px; line-height: 1; }
         .pal-swatch__meta { padding: 12px 14px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
@@ -309,49 +323,49 @@
 
         <section id="washes" class="ai-hub__section">
             <h2 class="ai-hub__section-title">AI surface washes</h2>
-            <p class="ai-hub__section-desc">Light tint backgrounds for AI-generated content areas, chat bubbles and chip hover states.</p>
+            <p class="ai-hub__section-desc">Tint backgrounds for AI-generated content areas, chat bubbles and chip hover states. Each wash has a light and a dark value, and these swatches switch with the theme.</p>
 
                 <div class="pal-grid">
                     <div class="pal-swatch">
-                        <div class="pal-swatch__bar pal-swatch__bar--light" style="background:var(--ruby-50);"></div>
+                        <div class="pal-swatch__bar pal-swatch__bar--light wash-ruby"></div>
                         <div class="pal-swatch__meta">
                             <div class="pal-swatch__row"><span class="pal-swatch__name">Ruby Wash</span></div>
-                            <div class="pal-swatch__codes"><code class="pal-swatch__hex">#FEEEF9</code><span aria-hidden="true">&middot;</span><code class="pal-swatch__hex">--glow-ruby-wash</code></div>
+                            <div class="pal-swatch__codes"><code class="pal-swatch__hex"><span class="th-lt">#FEEEF9</span><span class="th-dk">#33202F</span></code><span aria-hidden="true">&middot;</span><code class="pal-swatch__hex">--glow-ruby-wash</code></div>
                             <p class="pal-swatch__usage">5% Ruby Berry tint for AI chat bubbles, chip hover states and suggestion cards.</p>
-                            <span class="pal-swatch__contrast pal-swatch__contrast--pass">Deep Plum text 9.2:1 &middot; AAA</span>
+                            <span class="pal-swatch__contrast pal-swatch__contrast--pass"><span class="th-lt">Deep Plum text 9.2:1</span><span class="th-dk">Light text 13.3:1</span> &middot; AAA</span>
                         </div>
                     </div>
                     <div class="pal-swatch">
-                        <div class="pal-swatch__bar pal-swatch__bar--light" style="background:var(--orange-50);"></div>
+                        <div class="pal-swatch__bar pal-swatch__bar--light wash-warm"></div>
                         <div class="pal-swatch__meta">
                             <div class="pal-swatch__row"><span class="pal-swatch__name">Warm Wash Medium</span></div>
-                            <div class="pal-swatch__codes"><code class="pal-swatch__hex">#FFEEE3</code><span aria-hidden="true">&middot;</span><code class="pal-swatch__hex">--glow-warm-wash</code></div>
+                            <div class="pal-swatch__codes"><code class="pal-swatch__hex"><span class="th-lt">#FFEEE3</span><span class="th-dk">#33261F</span></code><span aria-hidden="true">&middot;</span><code class="pal-swatch__hex">--glow-warm-wash</code></div>
                             <p class="pal-swatch__usage">Warm tint for user chat bubbles and hover states on chips.</p>
-                            <span class="pal-swatch__contrast pal-swatch__contrast--pass">Deep Plum text 9.1:1 &middot; AAA</span>
+                            <span class="pal-swatch__contrast pal-swatch__contrast--pass"><span class="th-lt">Deep Plum text 9.1:1</span><span class="th-dk">Light text 12.8:1</span> &middot; AAA</span>
                         </div>
                     </div>
                     <div class="pal-swatch">
-                        <div class="pal-swatch__bar pal-swatch__bar--light" style="background:var(--orange-25);"></div>
+                        <div class="pal-swatch__bar pal-swatch__bar--light wash-warm-light"></div>
                         <div class="pal-swatch__meta">
                             <div class="pal-swatch__row"><span class="pal-swatch__name">Warm Wash Light</span></div>
-                            <div class="pal-swatch__codes"><code class="pal-swatch__hex">#FFF6F1</code><span aria-hidden="true">&middot;</span><code class="pal-swatch__hex">--glow-warm-wash-light</code></div>
+                            <div class="pal-swatch__codes"><code class="pal-swatch__hex"><span class="th-lt">#FFF6F1</span><span class="th-dk">#28211E</span></code><span aria-hidden="true">&middot;</span><code class="pal-swatch__hex">--glow-warm-wash-light</code></div>
                             <p class="pal-swatch__usage">Lightest warm wash for subtle AI surface backgrounds and empty states.</p>
-                            <span class="pal-swatch__contrast pal-swatch__contrast--pass">Deep Plum text 9.6:1 &middot; AAA</span>
+                            <span class="pal-swatch__contrast pal-swatch__contrast--pass"><span class="th-lt">Deep Plum text 9.6:1</span><span class="th-dk">Light text 13.9:1</span> &middot; AAA</span>
                         </div>
                     </div>
                     <div class="pal-swatch">
-                        <div class="pal-swatch__bar pal-swatch__bar--light" style="background:linear-gradient(135deg, var(--ruby-50) 0%, var(--indigo-25) 100%);"></div>
+                        <div class="pal-swatch__bar pal-swatch__bar--light wash-gradient"></div>
                         <div class="pal-swatch__meta">
                             <div class="pal-swatch__row"><span class="pal-swatch__name">Gradient Wash</span></div>
-                            <div class="pal-swatch__codes"><code class="pal-swatch__hex">#FEEEF9 &rarr; #F1F0FD</code><span aria-hidden="true">&middot;</span><code class="pal-swatch__hex">--glow-gradient-wash</code></div>
+                            <div class="pal-swatch__codes"><code class="pal-swatch__hex"><span class="th-lt">#FEEEF9 &rarr; #F1F0FD</span><span class="th-dk">#33202F &rarr; #2A1E3A</span></code><span aria-hidden="true">&middot;</span><code class="pal-swatch__hex">--glow-gradient-wash</code></div>
                             <p class="pal-swatch__usage">Soft gradient behind AI-generated content areas and panels.</p>
                         </div>
                     </div>
                     <div class="pal-swatch">
-                        <div class="pal-swatch__bar pal-swatch__bar--light" style="background:linear-gradient(165deg, var(--neutral-0) 30%, var(--purple-50) 55%, var(--neutral-0) 80%);"></div>
+                        <div class="pal-swatch__bar pal-swatch__bar--light wash-highlight"></div>
                         <div class="pal-swatch__meta">
                             <div class="pal-swatch__row"><span class="pal-swatch__name">Gradient Highlight</span></div>
-                            <div class="pal-swatch__codes"><code class="pal-swatch__hex">#FFFFFF &rarr; #EFEAF7</code><span aria-hidden="true">&middot;</span><code class="pal-swatch__hex">--glow-gradient-highlight</code></div>
+                            <div class="pal-swatch__codes"><code class="pal-swatch__hex"><span class="th-lt">#FFFFFF &rarr; #EFEAF7</span><span class="th-dk">#261E28 &rarr; #38233F</span></code><span aria-hidden="true">&middot;</span><code class="pal-swatch__hex">--glow-gradient-highlight</code></div>
                             <p class="pal-swatch__usage">Gentle sheen for subtle AI-touched surfaces.</p>
                         </div>
                     </div>
