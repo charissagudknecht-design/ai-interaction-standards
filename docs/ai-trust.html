@@ -4,6 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Trust &amp; Governance - AI Design Hub</title>
+    <link rel="stylesheet" href="./styles/tokens.css">
+    <link rel="stylesheet" href="./styles/theme-toggle.css">
+    <script src="./scripts/theme.js"></script>
     <link rel="stylesheet" href="./styles/ai-hub.css" />
     <style>
         /* ===== Trust & Governance — visual showcase components ===== */
@@ -13,8 +16,8 @@
 
         /* --- Confidence Scale cards --- */
         .tg-conf-card {
-            border-radius: 12px; border: 1px solid rgba(40, 30, 20, 0.08);
-            background: white; padding: 20px; display: flex; flex-direction: column;
+            border-radius: 12px; border: 1px solid var(--color-rule-subtle);
+            background: var(--color-surface-default); padding: 20px; display: flex; flex-direction: column;
         }
         .tg-conf-card__swatch { width: 100%; height: 6px; border-radius: 4px; margin-bottom: 16px; }
         .tg-conf-card__badge {
@@ -22,45 +25,45 @@
             padding: 4px 10px; border-radius: 20px; font-size: 14px; font-weight: 600; margin-bottom: 14px;
         }
         .tg-conf-card__badge-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
-        .tg-conf-card__score { font-size: 26px; font-weight: 700; color: #1C1917; line-height: 1; }
-        .tg-conf-card__threshold { font-size: 14px; color: #78716C; margin: 4px 0 16px; }
+        .tg-conf-card__score { font-size: 26px; font-weight: 700; color: var(--color-text-primary-soft); line-height: 1; }
+        .tg-conf-card__threshold { font-size: 14px; color: var(--color-text-tertiary-warm); margin: 4px 0 16px; }
         .tg-conf-card__snippet {
-            background: #FAF8F6; border: 1px solid rgba(40, 30, 20, 0.06); border-radius: 8px;
-            padding: 12px 14px; font-size: 15px; color: #44403C; line-height: 1.55;
+            background: var(--color-surface-subtle); border: 1px solid var(--color-rule-hairline); border-radius: 8px;
+            padding: 12px 14px; font-size: 15px; color: var(--color-text-secondary); line-height: 1.55;
         }
         .tg-conf-card__snippet-label {
             font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;
-            color: #A8A29E; margin-bottom: 6px; display: block;
+            color: var(--color-text-muted); margin-bottom: 6px; display: block;
         }
 
         /* --- Visual Indicators grid --- */
         .tg-ind-card {
-            border-radius: 12px; border: 1px solid rgba(40, 30, 20, 0.07);
-            background: rgba(250, 248, 246, 0.6); padding: 20px;
+            border-radius: 12px; border: 1px solid var(--color-rule-hairline);
+            background: color-mix(in srgb, var(--color-surface-subtle) 60%, transparent); padding: 20px;
         }
         .tg-ind-card__label {
             font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px;
-            color: #78716C; margin-bottom: 4px;
+            color: var(--color-text-tertiary-warm); margin-bottom: 4px;
         }
-        .tg-ind-card__desc { font-size: 14px; color: #8A8580; margin-bottom: 16px; }
+        .tg-ind-card__desc { font-size: 14px; color: var(--color-text-muted-strong); margin-bottom: 16px; }
         .tg-ind-card__preview {
             display: flex; align-items: center; justify-content: center; min-height: 72px;
-            background: white; border-radius: 8px; border: 1px solid rgba(40, 30, 20, 0.06); padding: 16px;
+            background: var(--color-surface-default); border-radius: 8px; border: 1px solid var(--color-rule-hairline); padding: 16px;
         }
         .tg-badge-pill {
             display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 20px;
-            font-size: 14px; font-weight: 600; background: #E7F4E8; color: #1E6421;
+            font-size: 14px; font-weight: 600; background: var(--color-surface-success); color: var(--color-text-success);
         }
         .tg-progress-track {
             width: 100%; height: 10px; border-radius: 6px; overflow: hidden; display: flex; position: relative;
         }
         .tg-progress-seg { height: 100%; }
         .tg-progress-marker {
-            position: absolute; top: -4px; width: 2px; height: 18px; background: #1C1917;
+            position: absolute; top: -4px; width: 2px; height: 18px; background: var(--color-surface-neutral-900);
         }
-        .tg-inline-label-demo { font-size: 15px; color: #44403C; line-height: 1.6; }
+        .tg-inline-label-demo { font-size: 15px; color: var(--color-text-secondary); line-height: 1.6; }
         .tg-inline-label-demo sup {
-            font-size: 11px; font-weight: 700; color: #B8860B; background: #FFF1BF;
+            font-size: 11px; font-weight: 700; color: var(--color-text-yellow-650); background: var(--color-surface-caution);
             padding: 1px 5px; border-radius: 4px; margin-left: 4px; vertical-align: middle;
         }
         .tg-tooltip-trigger {
@@ -69,33 +72,33 @@
         }
         .tg-tooltip-trigger::-webkit-details-marker { display: none; }
         .tg-tooltip-body {
-            margin-top: 10px; font-size: 14px; color: #57534E; background: white;
-            border: 1px solid rgba(40, 30, 20, 0.08); border-radius: 8px; padding: 10px 12px; line-height: 1.55;
+            margin-top: 10px; font-size: 14px; color: var(--color-text-secondary-warm); background: var(--color-surface-default);
+            border: 1px solid var(--color-rule-subtle); border-radius: 8px; padding: 10px 12px; line-height: 1.55;
         }
 
         /* --- Error Patterns: one card pattern, Amber Standard (error ramp) for every type --- */
         .tg-error-card {
             position: relative; display: flex; flex-direction: column; gap: 12px;
-            background: white; border: 1px solid rgba(40,30,20,0.07); border-bottom: 4px solid #C55D27;
+            background: var(--color-surface-default); border: 1px solid var(--color-rule-hairline); border-bottom: 4px solid var(--orange-550);
             border-radius: 10px 10px 4px 4px; padding: 24px 22px 20px 30px;
         }
         .tg-error-card__badge {
             position: absolute; top: -14px; left: -14px; width: 32px; height: 32px; border-radius: 50%;
-            display: flex; align-items: center; justify-content: center; color: white; background: #C55D27;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+            display: flex; align-items: center; justify-content: center; color: var(--color-text-on-accent); background: var(--orange-550);
+            box-shadow: 0 2px 6px color-mix(in srgb, var(--color-shadow) 12%, transparent);
         }
         .tg-error-card__badge svg { width: 16px; height: 16px; }
-        .tg-error-card__title { font-size: 16px; font-weight: 700; color: #1C1917; margin: 0; }
-        .tg-error-card__when { font-size: 14px; color: #57534E; margin: -8px 0 0; }
+        .tg-error-card__title { font-size: 16px; font-weight: 700; color: var(--color-text-primary-soft); margin: 0; }
+        .tg-error-card__when { font-size: 14px; color: var(--color-text-secondary-warm); margin: -8px 0 0; }
         /* Mock prompt box, same in every card */
         .tg-error-box {
             display: flex; align-items: center; gap: 10px; min-height: 44px; box-sizing: border-box;
-            padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(40,30,20,0.12);
-            background: white; font-size: 15px; color: #44403C;
+            padding: 10px 12px; border-radius: 10px; border: 1px solid var(--color-rule-soft);
+            background: var(--color-surface-default); font-size: 15px; color: var(--color-text-secondary);
         }
-        .tg-error-box--empty { color: #9E9E9E; }
-        .tg-error-box--alert { border-color: #C55D27; box-shadow: 0 0 0 3px rgba(197, 93, 39, 0.12); animation: tg-shake 400ms ease; }
-        .tg-error-box--muted { background: #FAFAF9; color: #9E9E9E; }
+        .tg-error-box--empty { color: var(--color-text-muted); }
+        .tg-error-box--alert { border-color: var(--orange-550); box-shadow: 0 0 0 3px color-mix(in srgb, var(--orange-550) 12%, transparent); animation: tg-shake 400ms ease; }
+        .tg-error-box--muted { background: var(--color-surface-subtle); color: var(--color-text-muted); }
         .tg-error-box svg { width: 16px; height: 16px; flex: none; }
         @keyframes tg-shake {
             0%, 100% { transform: translateX(0); }
@@ -105,29 +108,29 @@
             80% { transform: translateX(3px); }
         }
         /* Message + action row, same in every card */
-        .tg-error-msg { display: flex; align-items: center; gap: 8px; font-size: 14px; color: #8E4018; margin: 0; }
-        .tg-error-msg svg { width: 16px; height: 16px; flex: none; color: #C55D27; }
+        .tg-error-msg { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--color-text-warning); margin: 0; }
+        .tg-error-msg svg { width: 16px; height: 16px; flex: none; color: var(--color-text-warning-accent); }
         .tg-error-action {
             align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px;
-            border-radius: 6px; border: 1px solid rgba(197, 93, 39, 0.5); background: white; color: #8E4018;
+            border-radius: 6px; border: 1px solid color-mix(in srgb, var(--orange-550) 50%, transparent); background: var(--color-surface-default); color: var(--color-text-warning);
             font: 600 13px/1 Lato, sans-serif; cursor: pointer; transition: background 150ms ease;
         }
-        .tg-error-action:hover { background: #FFEEE3; }
+        .tg-error-action:hover { background: var(--color-surface-warning); }
         .tg-error-action svg { width: 14px; height: 14px; }
-        .tg-cooldown-track { width: 100%; height: 6px; border-radius: 4px; background: #FFEEE3; overflow: hidden; }
-        .tg-cooldown-fill { height: 100%; width: 35%; background: #C55D27; border-radius: 4px; }
+        .tg-cooldown-track { width: 100%; height: 6px; border-radius: 4px; background: var(--color-surface-warning); overflow: hidden; }
+        .tg-cooldown-fill { height: 100%; width: 35%; background: var(--orange-550); border-radius: 4px; }
         .tg-grid-2--errors { gap: 32px; padding-left: 14px; padding-top: 14px; }
 
         /* --- Anti-Patterns: Do / Don't pairs --- */
         .tg-antipattern { margin-bottom: 36px; }
         .tg-antipattern:last-child { margin-bottom: 0; }
-        .tg-antipattern__title { font-size: 16px; font-weight: 700; color: #1C1917; margin: 0 0 24px; }
+        .tg-antipattern__title { font-size: 16px; font-weight: 700; color: var(--color-text-primary-soft); margin: 0 0 24px; }
         .tg-antipattern__pair { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; padding-left: 14px; }
-        .tg-ap-card { position: relative; background: white; border: 1px solid rgba(40,30,20,0.07); border-bottom: 4px solid #1E6421; border-radius: 10px 10px 4px 4px; padding: 22px 22px 20px 30px; }
-        .tg-ap-card--dont { border-bottom-color: #C55D27; }
-        .tg-ap-card__badge { position: absolute; top: -14px; left: -14px; width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 18px; background: #1E6421; box-shadow: 0 2px 6px rgba(0,0,0,0.12); }
-        .tg-ap-card--dont .tg-ap-card__badge { background: #C55D27; }
-        .tg-ap-card__body { font-size: 15px; color: #44403C; line-height: 1.55; margin: 0; }
+        .tg-ap-card { position: relative; background: var(--color-surface-default); border: 1px solid var(--color-rule-hairline); border-bottom: 4px solid var(--green-800); border-radius: 10px 10px 4px 4px; padding: 22px 22px 20px 30px; }
+        .tg-ap-card--dont { border-bottom-color: var(--orange-550); }
+        .tg-ap-card__badge { position: absolute; top: -14px; left: -14px; width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--color-text-on-accent); font-size: 18px; background: var(--green-800); box-shadow: 0 2px 6px color-mix(in srgb, var(--color-shadow) 12%, transparent); }
+        .tg-ap-card--dont .tg-ap-card__badge { background: var(--orange-550); }
+        .tg-ap-card__body { font-size: 15px; color: var(--color-text-secondary); line-height: 1.55; margin: 0; }
 
         /* --- Feature Checklist --- */
         .tg-checklist-header {
@@ -136,26 +139,26 @@
         }
         .tg-checklist__counter {
             font-size: 14px; font-weight: 700; padding: 5px 12px; border-radius: 20px;
-            background: rgba(192, 66, 159, 0.1); color: #6E265C; transition: all 200ms ease;
+            background: color-mix(in srgb, var(--ruby-500) 10%, transparent); color: var(--color-text-ruby-750); transition: all 200ms ease;
         }
-        .tg-checklist__counter--complete { background: #E7F4E8; color: #1E6421; }
+        .tg-checklist__counter--complete { background: var(--color-surface-success); color: var(--color-text-success); }
         .tg-checklist { display: flex; flex-direction: column; gap: 6px; }
         .tg-checklist__item {
             display: flex; align-items: center; justify-content: space-between; gap: 16px;
-            padding: 14px 16px; border-radius: 8px; border: 1px solid rgba(40, 30, 20, 0.07);
-            background: white; transition: border-color 150ms ease, background 150ms ease;
+            padding: 14px 16px; border-radius: 8px; border: 1px solid var(--color-rule-hairline);
+            background: var(--color-surface-default); transition: border-color 150ms ease, background 150ms ease;
         }
-        .tg-checklist__item--checked { border-color: rgba(192, 66, 159, 0.3); background: rgba(192, 66, 159, 0.04); }
-        .tg-checklist__item-title { display: block; font-size: 15px; font-weight: 600; color: #1C1917; margin: 0 0 2px; }
-        .tg-checklist__item-desc { font-size: 14px; color: #78716C; margin: 0; }
+        .tg-checklist__item--checked { border-color: color-mix(in srgb, var(--ruby-500) 30%, transparent); background: color-mix(in srgb, var(--ruby-500) 4%, transparent); }
+        .tg-checklist__item-title { display: block; font-size: 15px; font-weight: 600; color: var(--color-text-primary-soft); margin: 0 0 2px; }
+        .tg-checklist__item-desc { font-size: 14px; color: var(--color-text-tertiary-warm); margin: 0; }
         .tg-switch { position: relative; display: inline-block; width: 40px; height: 22px; flex-shrink: 0; cursor: pointer; }
         .tg-switch__input { position: absolute; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
-        .tg-switch__track { position: absolute; inset: 0; background: #D6D3D1; border-radius: 999px; transition: background 150ms ease; }
+        .tg-switch__track { position: absolute; inset: 0; background: var(--color-surface-stronger); border-radius: 999px; transition: background 150ms ease; }
         .tg-switch__thumb {
             position: absolute; top: 2px; left: 2px; width: 18px; height: 18px; border-radius: 50%;
-            background: white; box-shadow: 0 1px 2px rgba(0,0,0,0.15); transition: transform 150ms ease;
+            background: var(--color-surface-default); box-shadow: 0 1px 2px color-mix(in srgb, var(--color-shadow) 15%, transparent); transition: transform 150ms ease;
         }
-        .tg-switch__input:checked + .tg-switch__track { background: #C0429F; }
+        .tg-switch__input:checked + .tg-switch__track { background: var(--ruby-500); }
         .tg-switch__input:checked + .tg-switch__track .tg-switch__thumb { transform: translateX(18px); }
         .tg-switch__input:focus-visible + .tg-switch__track { outline: 2px solid var(--hub-accent); outline-offset: 2px; }
         .ic { display: inline-block; vertical-align: -0.125em; flex: none; }
@@ -195,8 +198,8 @@
 
             <div class="tg-grid-3">
                 <div class="tg-conf-card">
-                    <div class="tg-conf-card__swatch" style="background:#1E6421;"></div>
-                    <span class="tg-conf-card__badge" style="background:#E7F4E8; color:#1E6421;"><span class="tg-conf-card__badge-dot"></span>Confident</span>
+                    <div class="tg-conf-card__swatch" style="background:var(--green-800);"></div>
+                    <span class="tg-conf-card__badge" style="background:var(--color-surface-success); color:var(--color-text-success);"><span class="tg-conf-card__badge-dot"></span>Confident</span>
                     <div class="tg-conf-card__score">90%+</div>
                     <div class="tg-conf-card__threshold">Emerald &middot; #1E6421 / #E7F4E8</div>
                     <div class="tg-conf-card__snippet">
@@ -205,8 +208,8 @@
                     </div>
                 </div>
                 <div class="tg-conf-card">
-                    <div class="tg-conf-card__swatch" style="background:#B8860B;"></div>
-                    <span class="tg-conf-card__badge" style="background:#FFF1BF; color:#8A6512;"><span class="tg-conf-card__badge-dot"></span>Likely</span>
+                    <div class="tg-conf-card__swatch" style="background:var(--yellow-650);"></div>
+                    <span class="tg-conf-card__badge" style="background:var(--color-surface-caution); color:var(--color-text-yellow-750);"><span class="tg-conf-card__badge-dot"></span>Likely</span>
                     <div class="tg-conf-card__score">60&ndash;89%</div>
                     <div class="tg-conf-card__threshold">Goldenrod &middot; #B8860B / #FFF1BF</div>
                     <div class="tg-conf-card__snippet">
@@ -215,8 +218,8 @@
                     </div>
                 </div>
                 <div class="tg-conf-card">
-                    <div class="tg-conf-card__swatch" style="background:#C55D27;"></div>
-                    <span class="tg-conf-card__badge" style="background:#FFEEE3; color:#C55D27;"><span class="tg-conf-card__badge-dot"></span>Uncertain</span>
+                    <div class="tg-conf-card__swatch" style="background:var(--orange-550);"></div>
+                    <span class="tg-conf-card__badge" style="background:var(--color-surface-warning); color:var(--color-text-warning-accent);"><span class="tg-conf-card__badge-dot"></span>Uncertain</span>
                     <div class="tg-conf-card__score">&lt;60%</div>
                     <div class="tg-conf-card__threshold">Terracotta &middot; #C55D27 / #FFEEE3</div>
                     <div class="tg-conf-card__snippet">
@@ -244,11 +247,11 @@
                     <div class="tg-ind-card__desc">Batch results with varying confidence across a set.</div>
                     <div class="tg-ind-card__preview" style="flex-direction:column; align-items:stretch; gap:8px;">
                         <div class="tg-progress-track">
-                            <div class="tg-progress-seg" style="width:55%; background:#1E6421;"></div>
-                            <div class="tg-progress-seg" style="width:30%; background:#B8860B;"></div>
-                            <div class="tg-progress-seg" style="width:15%; background:#C55D27;"></div>
+                            <div class="tg-progress-seg" style="width:55%; background:var(--green-800);"></div>
+                            <div class="tg-progress-seg" style="width:30%; background:var(--yellow-650);"></div>
+                            <div class="tg-progress-seg" style="width:15%; background:var(--orange-550);"></div>
                         </div>
-                        <div style="font-size:12px; color:#78716C;">55% confident &middot; 30% likely &middot; 15% uncertain</div>
+                        <div style="font-size:12px; color:var(--color-text-tertiary-warm);">55% confident &middot; 30% likely &middot; 15% uncertain</div>
                     </div>
                 </div>
                 <div class="tg-ind-card">
@@ -392,7 +395,7 @@
             <p class="ai-hub__section-desc">Before shipping any AI feature, verify these requirements.</p>
 
             <div class="tg-checklist-header">
-                <span style="font-size:14px; color:#78716C;">Governance sign-off</span>
+                <span style="font-size:14px; color:var(--color-text-tertiary-warm);">Governance sign-off</span>
                 <span class="tg-checklist__counter" id="checklistCounter">0 of 7 standards verified</span>
             </div>
 
@@ -564,6 +567,5 @@
     check();
 })();
 </script>
-<script src="./scripts/theme.js"></script>
 </body>
 </html>

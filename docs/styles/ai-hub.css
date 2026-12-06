@@ -10,29 +10,29 @@
 body.ai-hub {
     margin: 0;
     font-family: Lato, sans-serif;
-    background: #FAF8F6;
-    color: #0a0a0a;
+    background: var(--color-surface-subtle);
+    color: var(--color-text-primary);
     -webkit-font-smoothing: antialiased;
 }
 
 /* ===== Theme Variables ===== */
 body.ai-hub {
-    --hub-accent: #C0429F;
+    --hub-accent: var(--ruby-500);
     --hub-accent-rgb: 192, 66, 159;
-    --hub-accent-light: rgba(192, 66, 159, 0.06);
-    --hub-gradient-1: #C0429F;
-    --hub-gradient-2: #FA7E3F;
-    --hub-gradient-3: #FFEEE3;
-    --hub-gradient-4: #C55D27;
+    --hub-accent-light: color-mix(in srgb, var(--ruby-500) 6%, transparent);
+    --hub-gradient-1: var(--ruby-500);
+    --hub-gradient-2: var(--orange-400);
+    --hub-gradient-3: var(--color-surface-warning);
+    --hub-gradient-4: var(--orange-550);
 }
 /* ===== Sticky Horizontal Nav ===== */
 .ai-hub__nav {
     position: sticky;
     top: 0;
     z-index: 100;
-    background: white;
-    border-bottom: 1px solid rgba(40, 30, 20, 0.08);
-    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+    background: var(--color-surface-default);
+    border-bottom: 1px solid var(--color-rule-subtle);
+    box-shadow: 0 1px 4px color-mix(in srgb, var(--color-shadow) 4%, transparent);
 }
 .ai-hub__nav-inner {
     max-width: 1024px;
@@ -46,13 +46,13 @@ body.ai-hub {
 .ai-hub__logo {
     font-size: 15px;
     font-weight: 600;
-    color: #435773;
+    color: var(--color-text-slate);
     text-decoration: none;
     white-space: nowrap;
     padding-right: 16px;
-    border-right: 1px solid rgba(40, 30, 20, 0.08);
+    border-right: 1px solid var(--color-rule-subtle);
 }
-.ai-hub__logo:hover { color: #1a78c1; }
+.ai-hub__logo:hover { color: var(--color-text-link); }
 
 .ai-hub__nav-links {
     display: flex;
@@ -66,14 +66,14 @@ body.ai-hub {
     border-radius: 6px;
     font-size: 15px;
     font-weight: 500;
-    color: #4a4a4a;
+    color: var(--color-text-secondary);
     text-decoration: none;
     transition: all 150ms ease;
     white-space: nowrap;
 }
 .ai-hub__nav-links a:hover {
-    background: rgba(0, 0, 0, 0.04);
-    color: #0a0a0a;
+    background: color-mix(in srgb, var(--color-surface-inverse) 4%, transparent);
+    color: var(--color-text-primary);
 }
 .ai-hub__nav-links a.active {
     background: var(--hub-accent-light);
@@ -88,20 +88,20 @@ body.ai-hub {
 }
 .ai-hub__theme-btn {
     padding: 5px 12px;
-    border: 1px solid rgba(40, 30, 20, 0.12);
+    border: 1px solid var(--color-rule-soft);
     border-radius: 6px;
-    background: white;
+    background: var(--color-surface-default);
     font-size: 14px;
     font-weight: 600;
     font-family: Lato, sans-serif;
     cursor: pointer;
-    color: #4a4a4a;
+    color: var(--color-text-secondary);
     transition: all 150ms ease;
 }
 .ai-hub__theme-btn:hover { border-color: var(--hub-accent); color: var(--hub-accent); }
 .ai-hub__theme-btn--active {
     background: var(--hub-accent);
-    color: white;
+    color: var(--color-text-on-accent);
     border-color: var(--hub-accent);
 }
 
@@ -119,10 +119,10 @@ body.ai-hub {
     z-index: 30;
     background: transparent;
     margin-bottom: 24px;
-    border-bottom: 1px solid rgba(40, 30, 20, 0.08);
+    border-bottom: 1px solid var(--color-rule-subtle);
     /* The edge-to-edge bar is always there, just transparent, so it fades in and out
        instead of snapping (animating from "none" flashed the whole page white) */
-    box-shadow: 0 0 0 100vmax rgba(255, 255, 255, 0), 0 1px 0 100vmax rgba(40, 30, 20, 0);
+    box-shadow: 0 0 0 100vmax transparent, 0 1px 0 100vmax transparent;
     clip-path: inset(0 -100vmax -1px -100vmax);
     transition: background-color 240ms ease, box-shadow 240ms ease, border-color 240ms ease;
     font-size: 15px;
@@ -133,7 +133,7 @@ body.ai-hub {
     flex-wrap: wrap;
 }
 .ai-hub__jump-links a {
-    color: #5f5f5f;
+    color: var(--color-text-tertiary);
     text-decoration: none;
     padding: 10px 0;
     margin-bottom: -1px;
@@ -142,9 +142,9 @@ body.ai-hub {
 }
 /* Once stuck, the white bar runs edge to edge like a second row of the main nav */
 .ai-hub__jump-links.is-stuck {
-    background: #fff;
+    background: var(--color-surface-default);
     border-bottom-color: transparent;
-    box-shadow: 0 0 0 100vmax #fff, 0 1px 0 100vmax rgba(40, 30, 20, 0.08);
+    box-shadow: 0 0 0 100vmax var(--color-surface-default), 0 1px 0 100vmax var(--color-rule-subtle);
 }
 @media (prefers-reduced-motion: reduce) {
     .ai-hub__jump-links { transition: none; }
@@ -169,7 +169,7 @@ body.ai-hub {
     z-index: -1;
     pointer-events: none;
     overflow: hidden;
-    background: linear-gradient(180deg, #FFEEE3 0%, rgba(251, 236, 214, 0.35) 40%, rgba(255, 255, 255, 0) 82%);
+    background: linear-gradient(180deg, var(--color-surface-warning) 0%, color-mix(in srgb, var(--color-surface-champagne) 35%, transparent) 40%, transparent 82%);
 }
 /* Slow drifting color: Ruby Berry and Cool Magenta glows wander across the wash */
 .ai-hub-backdrop::before,
@@ -186,14 +186,20 @@ body.ai-hub {
 }
 .ai-hub-backdrop::before {
     left: -10%;
-    background: radial-gradient(closest-side, rgba(192, 66, 159, 0.18), transparent);
+    background: radial-gradient(closest-side, color-mix(in srgb, var(--ruby-500) 18%, transparent), transparent);
     animation: hub-drift-a 22s ease-in-out infinite alternate;
 }
 .ai-hub-backdrop::after {
     right: -10%;
-    background: radial-gradient(closest-side, rgba(150, 61, 189, 0.14), transparent);
+    background: radial-gradient(closest-side, color-mix(in srgb, var(--purple-550) 14%, transparent), transparent);
     animation: hub-drift-b 28s ease-in-out infinite alternate;
 }
+/* Dark mode: the wash keeps the Ruby and Magenta glow instead of a peach tint */
+:root[data-theme="dark"] .ai-hub-backdrop {
+    background: linear-gradient(180deg, color-mix(in srgb, var(--ruby-500) 14%, transparent) 0%, color-mix(in srgb, var(--purple-550) 6%, transparent) 45%, transparent 85%);
+}
+:root[data-theme="dark"] .ai-hub-backdrop::before { background: radial-gradient(closest-side, color-mix(in srgb, var(--ruby-500) 32%, transparent), transparent); }
+:root[data-theme="dark"] .ai-hub-backdrop::after { background: radial-gradient(closest-side, color-mix(in srgb, var(--purple-550) 28%, transparent), transparent); }
 @keyframes hub-drift-a {
     from { transform: translateX(0) scale(1); }
     to { transform: translateX(45vw) scale(1.15); }
@@ -214,12 +220,12 @@ body.ai-hub {
 .ai-hub__title {
     font-size: 28px;
     font-weight: 700;
-    color: #0a0a0a;
+    color: var(--color-text-primary);
     margin: 0 0 8px;
 }
 .ai-hub__subtitle {
     font-size: 18px;
-    color: #4B5563;
+    color: var(--color-text-secondary);
     line-height: 1.625;
     margin: 0;
     max-width: 48rem;
@@ -229,22 +235,22 @@ body.ai-hub {
 .ai-hub__section {
     margin-bottom: 64px;
     scroll-margin-top: 100px;
-    background: white;
+    background: var(--color-surface-default);
     border-radius: 12px;
     padding: 28px 32px;
-    border: 1px solid rgba(40, 30, 20, 0.06);
-    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+    border: 1px solid var(--color-rule-hairline);
+    box-shadow: 0 1px 2px color-mix(in srgb, var(--color-shadow) 5%, transparent);
 }
 .ai-hub__section:last-of-type { margin-bottom: 0; }
 .ai-hub__section-title {
     font-size: 22px;
     font-weight: 700;
-    color: #0a0a0a;
+    color: var(--color-text-primary);
     margin: 0 0 8px;
 }
 .ai-hub__section-desc {
     font-size: 16px;
-    color: #5f5f5f;
+    color: var(--color-text-tertiary);
     line-height: 1.6;
     margin: 0 0 20px;
 }
@@ -268,11 +274,11 @@ body.ai-hub {
 .ai-hub__card {
     border-radius: 12px;
     border: 2px solid transparent;
-    background: linear-gradient(#fff, #fff) padding-box;
+    background: linear-gradient(var(--color-surface-default), var(--color-surface-default)) padding-box;
     padding: 28px 24px;
     text-decoration: none;
     color: inherit;
-    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+    box-shadow: 0 1px 2px color-mix(in srgb, var(--color-shadow) 5%, transparent);
     transition: box-shadow 200ms ease, transform 200ms ease;
     display: block;
 }
@@ -280,10 +286,10 @@ body.ai-hub {
 .ai-hub__card:hover,
 .ai-hub__card:focus-visible {
     background:
-        linear-gradient(#fff, #fff) padding-box,
-        conic-gradient(from var(--hub-angle), #C0429F, #E082C0, #FBECD6, #E082C0, #C0429F) border-box;
+        linear-gradient(var(--color-surface-default), var(--color-surface-default)) padding-box,
+        conic-gradient(from var(--hub-angle), var(--ruby-500), var(--ruby-300), var(--color-surface-champagne), var(--ruby-300), var(--ruby-500)) border-box;
     animation: hub-spin 6s linear infinite;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    box-shadow: 0 4px 20px color-mix(in srgb, var(--color-shadow) 8%, transparent);
     transform: translateY(-2px);
 }
 @media (prefers-reduced-motion: reduce) {
@@ -302,12 +308,12 @@ body.ai-hub {
 .ai-hub__card-title {
     font-size: 18px;
     font-weight: 700;
-    color: #0a0a0a;
+    color: var(--color-text-primary);
     margin: 0 0 8px;
 }
 .ai-hub__card-desc {
     font-size: 16px;
-    color: #5f5f5f;
+    color: var(--color-text-tertiary);
     line-height: 1.5;
     margin: 0 0 12px;
 }
@@ -339,20 +345,20 @@ body.ai-hub {
 .ai-hub__content .properties-table th {
     text-align: left;
     padding: 10px 14px;
-    background: rgba(214, 211, 209, 0.35);
+    background: color-mix(in srgb, var(--color-surface-stronger) 35%, transparent);
     font-weight: 600;
     font-size: 12px;
     text-transform: uppercase;
     letter-spacing: 0.6px;
-    color: #57534E;
-    border-bottom: 1px solid rgba(40, 30, 20, 0.1);
+    color: var(--color-text-secondary-warm);
+    border-bottom: 1px solid var(--color-rule-subtle);
 }
 .ai-hub__table td,
 .ai-hub__content .properties-table td {
     padding: 10px 14px;
-    border-bottom: 1px solid rgba(40, 30, 20, 0.06);
+    border-bottom: 1px solid var(--color-rule-hairline);
     font-size: 15px;
-    color: #292524;
+    color: var(--color-text-neutral-850);
     vertical-align: top;
 }
 .ai-hub__table tr:last-child td,
@@ -361,8 +367,8 @@ body.ai-hub {
 .ai-hub__content .properties-table code {
     font-family: 'SF Mono', Consolas, Monaco, monospace;
     font-size: 13px;
-    color: #6E265C;
-    background: rgba(192, 66, 159, 0.07);
+    color: var(--color-text-ruby-750);
+    background: color-mix(in srgb, var(--ruby-500) 7%, transparent);
     padding: 2px 6px;
     border-radius: 4px;
 }
@@ -377,9 +383,9 @@ body.ai-hub {
 .ai-hub__swatch {
     border-radius: 8px;
     overflow: hidden;
-    border: 1px solid rgba(40, 30, 20, 0.06);
+    border: 1px solid var(--color-rule-hairline);
     width: 140px;
-    background: white;
+    background: var(--color-surface-default);
 }
 .ai-hub__swatch-color {
     height: 56px;
@@ -390,12 +396,12 @@ body.ai-hub {
 .ai-hub__swatch-name {
     font-size: 14px;
     font-weight: 600;
-    color: #0a0a0a;
+    color: var(--color-text-primary);
     display: block;
 }
 .ai-hub__swatch-value {
     font-size: 12px;
-    color: #5f5f5f;
+    color: var(--color-text-tertiary);
     font-family: Consolas, Monaco, monospace;
 }
 
@@ -407,7 +413,7 @@ body.ai-hub {
     padding: 8px 16px;
     border: 1px solid var(--hub-accent);
     border-radius: 6px;
-    background: white;
+    background: var(--color-surface-default);
     color: var(--hub-accent);
     font-size: 15px;
     font-weight: 600;
@@ -417,18 +423,18 @@ body.ai-hub {
 }
 .ai-hub__copy-btn:hover {
     background: var(--hub-accent);
-    color: white;
+    color: var(--color-text-on-accent);
 }
 .ai-hub__copy-btn--copied {
-    background: #418A44;
-    border-color: #418A44;
-    color: white;
+    background: var(--green-650);
+    border-color: var(--green-650);
+    color: var(--color-text-on-accent);
 }
 
 /* ===== Code Block ===== */
 .ai-hub__code {
-    background: #1e1e2e;
-    color: #cdd6f4;
+    background: var(--indigo-875);
+    color: var(--indigo-125);
     border-radius: 8px;
     padding: 16px 20px;
     font-size: 14px;

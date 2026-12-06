@@ -4,6 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Foundations - AI Design Hub</title>
+    <link rel="stylesheet" href="./styles/tokens.css">
+    <link rel="stylesheet" href="./styles/theme-toggle.css">
+    <script src="./scripts/theme.js"></script>
     <link rel="stylesheet" href="./styles/ai-hub.css" />
     <style>
         /* Principle Cards */
@@ -14,35 +17,35 @@
             margin: 20px 0;
         }
         .principle-card {
-            background: white;
+            background: var(--color-surface-default);
             border-radius: 12px;
             padding: 20px;
-            border: 1px solid rgba(40, 30, 20,0.06);
+            border: 1px solid var(--color-rule-hairline);
             transition: box-shadow 200ms ease;
         }
-        .principle-card:hover { box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
+        .principle-card:hover { box-shadow: 0 2px 12px color-mix(in srgb, var(--color-shadow) 6%, transparent); }
         .principle-card__icon {
             width: 36px;
             height: 36px;
             border-radius: 8px;
-            background: rgba(192, 66, 159, 0.08);
+            background: color-mix(in srgb, var(--ruby-500) 8%, transparent);
             display: flex;
             align-items: center;
             justify-content: center;
             margin-bottom: 12px;
-            color: #C0429F;
+            color: var(--color-text-accent);
             font-size: 16px;
         }
         .principle-card__title {
             font-size: 16px;
             font-weight: 700;
-            color: #0a0a0a;
+            color: var(--color-text-primary);
             margin: 0 0 6px;
             font-family: Lato, sans-serif;
         }
         .principle-card__desc {
             font-size: 14px;
-            color: #5f5f5f;
+            color: var(--color-text-tertiary);
             line-height: 1.5;
             font-family: Lato, sans-serif;
         }
@@ -58,8 +61,8 @@
             flex: 1;
             position: relative;
             padding: 20px 24px;
-            background: white;
-            border: 1px solid rgba(40, 30, 20,0.06);
+            background: var(--color-surface-default);
+            border: 1px solid var(--color-rule-hairline);
             font-family: Lato, sans-serif;
         }
         .maturity-step:first-child { border-radius: 12px 0 0 12px; }
@@ -74,7 +77,7 @@
             height: 0;
             border-top: 20px solid transparent;
             border-bottom: 20px solid transparent;
-            border-left: 12px solid white;
+            border-left: 12px solid var(--color-border-on-dark);
             z-index: 2;
         }
         .maturity-step:last-child::after { display: none; }
@@ -83,38 +86,38 @@
             font-weight: 600;
             text-transform: uppercase;
             letter-spacing: 0.5px;
-            color: #C0429F;
+            color: var(--color-text-accent);
             margin-bottom: 4px;
         }
         .maturity-step__name {
             font-size: 16px;
             font-weight: 700;
-            color: #0a0a0a;
+            color: var(--color-text-primary);
             margin-bottom: 6px;
         }
         .maturity-step__desc {
             font-size: 14px;
-            color: #5f5f5f;
+            color: var(--color-text-tertiary);
             line-height: 1.5;
         }
         .maturity-step__bar {
             height: 4px;
             border-radius: 2px;
-            background: rgba(192, 66, 159, 0.12);
+            background: color-mix(in srgb, var(--ruby-500) 12%, transparent);
             margin-top: 12px;
             overflow: hidden;
         }
         .maturity-step__bar-fill {
             height: 100%;
             border-radius: 2px;
-            background: #C0429F;
+            background: var(--ruby-500);
         }
 
         /* Surface Cards */
         .surface-card {
-            background: white;
+            background: var(--color-surface-default);
             border-radius: 12px;
-            border: 1px solid rgba(40, 30, 20,0.06);
+            border: 1px solid var(--color-rule-hairline);
             margin-bottom: 20px;
             overflow: hidden;
         }
@@ -123,13 +126,13 @@
             align-items: center;
             gap: 16px;
             padding: 20px 24px;
-            border-bottom: 1px solid rgba(40, 30, 20,0.04);
+            border-bottom: 1px solid var(--color-rule-hairline);
         }
         .surface-card__icon {
             width: 48px;
             height: 48px;
             border-radius: 10px;
-            background: rgba(192, 66, 159, 0.08);
+            background: color-mix(in srgb, var(--ruby-500) 8%, transparent);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -138,15 +141,15 @@
         .surface-card__title {
             font-size: 18px;
             font-weight: 700;
-            color: #0a0a0a;
+            color: var(--color-text-primary);
             font-family: Lato, sans-serif;
         }
         .surface-card__trigger {
             margin-left: auto;
             font-size: 12px;
             font-weight: 600;
-            color: #C0429F;
-            background: rgba(192, 66, 159, 0.08);
+            color: var(--color-text-accent);
+            background: color-mix(in srgb, var(--ruby-500) 8%, transparent);
             padding: 4px 10px;
             border-radius: 12px;
             font-family: Lato, sans-serif;
@@ -158,61 +161,61 @@
         }
         .surface-card__preview {
             flex: 1;
-            background: #fafbfc;
+            background: var(--color-surface-subtle);
             border-radius: 8px;
-            border: 1px solid rgba(40, 30, 20,0.04);
+            border: 1px solid var(--color-rule-hairline);
             min-height: 120px;
             display: flex;
             align-items: center;
             justify-content: center;
             font-size: 14px;
-            color: #9E9E9E;
+            color: var(--color-text-muted);
             font-family: Lato, sans-serif;
         }
 
         /* ===== Surface previews: mini product frame with each surface ===== */
         .surface-card__preview.sp {
             position: relative; display: block; padding: 0; overflow: hidden;
-            min-height: 200px; background: #f0f2f7; border: 1px solid rgba(40,30,20,0.06);
+            min-height: 200px; background: var(--color-surface-blue-25); border: 1px solid var(--color-rule-hairline);
         }
-        .sp__nav { position: absolute; top: 0; bottom: 0; left: 0; width: 14px; background: #003171; }
-        .sp__top { position: absolute; top: 0; left: 14px; right: 0; height: 22px; background: #fff; border-bottom: 1px solid rgba(0,0,0,0.06); display: flex; align-items: center; gap: 5px; padding: 0 8px; }
-        .sp__brand { width: 34px; height: 5px; border-radius: 3px; background: #003171; opacity: 0.7; }
+        .sp__nav { position: absolute; top: 0; bottom: 0; left: 0; width: 14px; background: var(--blue-800); }
+        .sp__top { position: absolute; top: 0; left: 14px; right: 0; height: 22px; background: var(--color-surface-default); border-bottom: 1px solid var(--color-rule-hairline); display: flex; align-items: center; gap: 5px; padding: 0 8px; }
+        .sp__brand { width: 34px; height: 5px; border-radius: 3px; background: var(--blue-800); opacity: 0.7; }
         .sp__sp { flex: 1; }
-        .sp__dot { width: 10px; height: 10px; border-radius: 50%; background: #edeff5; }
-        .sp__mark { width: 11px; height: 11px; background: #5A2A7A; -webkit-mask: url("images/glow-head-ruby.svg") center / contain no-repeat; mask: url("images/glow-head-ruby.svg") center / contain no-repeat; }
-        .sp__mark--ruby { background: linear-gradient(137deg, #C0429F, #5A2A7A); }
+        .sp__dot { width: 10px; height: 10px; border-radius: 50%; background: var(--color-surface-app); }
+        .sp__mark { width: 11px; height: 11px; background: var(--purple-700); -webkit-mask: url("images/glow-head-ruby.svg") center / contain no-repeat; mask: url("images/glow-head-ruby.svg") center / contain no-repeat; }
+        .sp__mark--ruby { background: linear-gradient(137deg, var(--ruby-500), var(--purple-700)); }
         .sp__body { position: absolute; top: 30px; left: 22px; right: 8px; bottom: 8px; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: 26px 1fr; gap: 6px; }
-        .sp__tile { background: #fff; border-radius: 4px; }
+        .sp__tile { background: var(--color-surface-default); border-radius: 4px; }
         .sp__tile--wide { grid-column: span 2; }
-        .sp__line { height: 4px; border-radius: 2px; background: #e4e6ee; margin: 6px 6px 0; }
+        .sp__line { height: 4px; border-radius: 2px; background: var(--color-surface-indigo-100); margin: 6px 6px 0; }
         .sp__line--s { width: 50%; }
-        .sp__line--ruby { background: rgba(192,66,159,0.35); }
+        .sp__line--ruby { background: color-mix(in srgb, var(--ruby-500) 35%, transparent); }
         /* Assistant overlay */
-        .sp__veil { position: absolute; inset: 0; background: linear-gradient(135deg, rgba(251,236,214,0.55), rgba(192,66,159,0.10)); backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px); }
-        .sp__modal { position: absolute; left: 50%; top: 50%; width: 58%; transform: translate(-50%, -50%); background: #fff; border-radius: 8px; box-shadow: 0 8px 24px rgba(90,42,122,0.15); padding: 10px; }
+        .sp__veil { position: absolute; inset: 0; background: linear-gradient(135deg, color-mix(in srgb, var(--color-surface-champagne) 55%, transparent), color-mix(in srgb, var(--ruby-500) 10%, transparent)); backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px); }
+        .sp__modal { position: absolute; left: 50%; top: 50%; width: 58%; transform: translate(-50%, -50%); background: var(--color-surface-default); border-radius: 8px; box-shadow: 0 8px 24px color-mix(in srgb, var(--purple-700) 15%, transparent); padding: 10px; }
         .sp__modal-head { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; }
-        .sp__prompt { height: 16px; border-radius: 4px; border: 1px solid #C0429F; margin-top: 8px; }
+        .sp__prompt { height: 16px; border-radius: 4px; border: 1px solid var(--ruby-500); margin-top: 8px; }
         /* Copilot sidebar */
-        .sp__copilot { position: absolute; top: 30px; right: 8px; bottom: 8px; width: 34%; background: #fff; border-radius: 6px; box-shadow: 0 4px 16px rgba(90,42,122,0.12); padding: 8px; display: flex; flex-direction: column; gap: 5px; }
-        .sp__bubble { height: 14px; border-radius: 6px; background: #f6f1f9; width: 80%; }
-        .sp__bubble--me { align-self: flex-end; background: rgba(192,66,159,0.12); width: 55%; }
+        .sp__copilot { position: absolute; top: 30px; right: 8px; bottom: 8px; width: 34%; background: var(--color-surface-default); border-radius: 6px; box-shadow: 0 4px 16px color-mix(in srgb, var(--purple-700) 12%, transparent); padding: 8px; display: flex; flex-direction: column; gap: 5px; }
+        .sp__bubble { height: 14px; border-radius: 6px; background: var(--color-surface-muted); width: 80%; }
+        .sp__bubble--me { align-self: flex-end; background: color-mix(in srgb, var(--ruby-500) 12%, transparent); width: 55%; }
         .sp__copilot .sp__prompt { margin-top: auto; }
         .sp__body--squeeze { right: calc(34% + 16px); grid-template-columns: repeat(2, 1fr); }
         /* Canvas */
-        .sp__canvas { position: absolute; top: 22px; left: 14px; right: 0; bottom: 0; background: #fff; display: grid; grid-template-columns: 36% 1fr; }
-        .sp__thread { border-right: 1px solid rgba(0,0,0,0.06); padding: 8px; display: flex; flex-direction: column; gap: 5px; }
-        .sp__doc { padding: 10px 12px; background: #fbf9fc; }
-        .sp__doc-title { height: 7px; width: 45%; border-radius: 3px; background: #0a0a0a; opacity: 0.75; margin-bottom: 8px; }
-        .sp__chart { height: 46px; margin-top: 10px; border-radius: 4px; background: linear-gradient(180deg, rgba(192,66,159,0.18), rgba(192,66,159,0.03)); position: relative; }
-        .sp__chart::after { content: ""; position: absolute; left: 8%; right: 8%; bottom: 10px; height: 22px; border-top: 2px solid #C0429F; border-radius: 50% 50% 0 0; }
+        .sp__canvas { position: absolute; top: 22px; left: 14px; right: 0; bottom: 0; background: var(--color-surface-default); display: grid; grid-template-columns: 36% 1fr; }
+        .sp__thread { border-right: 1px solid var(--color-rule-hairline); padding: 8px; display: flex; flex-direction: column; gap: 5px; }
+        .sp__doc { padding: 10px 12px; background: var(--color-surface-subtle); }
+        .sp__doc-title { height: 7px; width: 45%; border-radius: 3px; background: var(--color-surface-neutral-950); opacity: 0.75; margin-bottom: 8px; }
+        .sp__chart { height: 46px; margin-top: 10px; border-radius: 4px; background: linear-gradient(180deg, color-mix(in srgb, var(--ruby-500) 18%, transparent), color-mix(in srgb, var(--ruby-500) 3%, transparent)); position: relative; }
+        .sp__chart::after { content: ""; position: absolute; left: 8%; right: 8%; bottom: 10px; height: 22px; border-top: 2px solid var(--ruby-500); border-radius: 50% 50% 0 0; }
         /* Inline */
-        .sp__spark { position: absolute; top: 4px; right: 5px; width: 10px; height: 10px; background: #C0429F; -webkit-mask: url("images/glow-sparkle.svg") center / contain no-repeat; mask: url("images/glow-sparkle.svg") center / contain no-repeat; }
-        .sp__pop { position: absolute; top: 64px; left: 40%; width: 46%; background: #fff; border-radius: 6px; box-shadow: 0 6px 18px rgba(90,42,122,0.15); padding: 8px; border: 1px solid rgba(192,66,159,0.25); }
-        .sp__pop::before { content: ""; position: absolute; top: -5px; right: 18px; width: 8px; height: 8px; background: #fff; border-left: 1px solid rgba(192,66,159,0.25); border-top: 1px solid rgba(192,66,159,0.25); transform: rotate(45deg); }
+        .sp__spark { position: absolute; top: 4px; right: 5px; width: 10px; height: 10px; background: var(--ruby-500); -webkit-mask: url("images/glow-sparkle.svg") center / contain no-repeat; mask: url("images/glow-sparkle.svg") center / contain no-repeat; }
+        .sp__pop { position: absolute; top: 64px; left: 40%; width: 46%; background: var(--color-surface-default); border-radius: 6px; box-shadow: 0 6px 18px color-mix(in srgb, var(--purple-700) 15%, transparent); padding: 8px; border: 1px solid color-mix(in srgb, var(--ruby-500) 25%, transparent); }
+        .sp__pop::before { content: ""; position: absolute; top: -5px; right: 18px; width: 8px; height: 8px; background: var(--color-surface-default); border-left: 1px solid color-mix(in srgb, var(--ruby-500) 25%, transparent); border-top: 1px solid color-mix(in srgb, var(--ruby-500) 25%, transparent); transform: rotate(45deg); }
         .sp__chips { display: flex; gap: 4px; margin-top: 7px; }
-        .sp__chip { height: 10px; flex: 1; border-radius: 6px; border: 1px solid rgba(192,66,159,0.35); }
-        .sp__cap { position: absolute; left: 22px; right: 8px; bottom: 6px; font-size: 12px; color: #6b6b6b; text-align: right; }
+        .sp__chip { height: 10px; flex: 1; border-radius: 6px; border: 1px solid color-mix(in srgb, var(--ruby-500) 35%, transparent); }
+        .sp__cap { position: absolute; left: 22px; right: 8px; bottom: 6px; font-size: 12px; color: var(--color-text-tertiary); text-align: right; }
         /* Gentle entrance loop for each surface */
         @keyframes sp-fade { 0%, 12% { opacity: 0; transform: translate(-50%, -46%) scale(0.96); } 24%, 88% { opacity: 1; transform: translate(-50%, -50%) scale(1); } 100% { opacity: 0; transform: translate(-50%, -50%) scale(1); } }
         @keyframes sp-veil { 0%, 10% { opacity: 0; } 22%, 88% { opacity: 1; } 100% { opacity: 0; } }
@@ -226,10 +229,10 @@
         .sp--inline .sp__pop { animation: sp-pop 6s ease-out infinite; }
         @media (prefers-reduced-motion: reduce) { .sp * { animation: none !important; } }
         .sp-wrap { flex: 1; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
-        .sp-cap { margin: 0; font-size: 14px; color: #6b6b6b; }
+        .sp-cap { margin: 0; font-size: 14px; color: var(--color-text-tertiary); }
         .sc-h { display: flex; align-items: center; gap: 8px; }
-        .sc-badge { width: 20px; height: 20px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; color: white; background: #1E6421; flex: none; }
-        .sc-h--dont .sc-badge { background: #C55D27; }
+        .sc-badge { width: 20px; height: 20px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; color: var(--color-text-on-accent); background: var(--green-800); flex: none; }
+        .sc-h--dont .sc-badge { background: var(--orange-550); }
         .surface-card__details {
             flex: 1;
             font-family: Lato, sans-serif;
@@ -237,7 +240,7 @@
         .surface-card__details h4 {
             font-size: 14px;
             font-weight: 600;
-            color: #0a0a0a;
+            color: var(--color-text-primary);
             margin: 0 0 8px;
             text-transform: uppercase;
             letter-spacing: 0.5px;
@@ -246,7 +249,7 @@
             margin: 0 0 16px;
             padding-left: 16px;
             font-size: 15px;
-            color: #4a4a4a;
+            color: var(--color-text-secondary);
             line-height: 1.6;
         }
 
@@ -279,11 +282,11 @@
             display: flex;
             align-items: center;
             gap: 10px;
-            background: #fff;
-            border: 1px solid #E7E5E4;
+            background: var(--color-surface-default);
+            border: 1px solid var(--color-border-subtle);
             border-radius: 12px;
             padding: 16px 18px;
-            box-shadow: 0 1px 2px rgba(15,23,42,0.04);
+            box-shadow: 0 1px 2px color-mix(in srgb, var(--color-shadow) 4%, transparent);
         }
         .qtree__question--1 { grid-row: 1; }
         .qtree__question--2 { grid-row: 2; }
@@ -303,7 +306,7 @@
             top: 0;
             width: 2px;
             height: calc(100% - 15px);
-            background: #D6D3D1;
+            background: var(--color-surface-stronger);
         }
         .qtree__continue::after {
             content: '';
@@ -312,7 +315,7 @@
             top: calc(100% - 15px);
             width: 8px;
             height: 7px;
-            background: #A8A29E;
+            background: var(--color-surface-neutral-400);
             clip-path: polygon(0 0, 100% 0, 50% 100%);
         }
         .qtree__continue-label {
@@ -322,7 +325,7 @@
             transform: translateY(-50%);
             font-size: 14px;
             font-weight: 600;
-            color: #4B5563;
+            color: var(--color-text-secondary);
             white-space: nowrap;
         }
         .qtree__q-badge {
@@ -330,8 +333,8 @@
             width: 22px;
             height: 22px;
             border-radius: 50%;
-            background: #C0429F;
-            color: #fff;
+            background: var(--ruby-500);
+            color: var(--color-text-on-accent);
             font-size: 12px;
             font-weight: 700;
             display: flex;
@@ -341,7 +344,7 @@
         .qtree__question-text {
             font-size: 16px;
             font-weight: 600;
-            color: #111827;
+            color: var(--color-text-blue-950);
             line-height: 1.4;
         }
 
@@ -351,12 +354,12 @@
             display: flex;
             align-items: center;
             gap: 12px;
-            background: #fff;
-            border: 1px solid #E7E5E4;
-            border-left: 4px solid #C0429F;
+            background: var(--color-surface-default);
+            border: 1px solid var(--color-border-subtle);
+            border-left: 4px solid var(--ruby-500);
             border-radius: 12px;
             padding: 14px 18px;
-            box-shadow: 0 1px 2px rgba(15,23,42,0.04);
+            box-shadow: 0 1px 2px color-mix(in srgb, var(--color-shadow) 4%, transparent);
         }
         .qtree__result--1 { grid-row: 1; }
         .qtree__result--2 { grid-row: 2; }
@@ -367,7 +370,7 @@
             width: 44px;
             height: 44px;
             border-radius: 10px;
-            background: rgba(192,66,159,0.07);
+            background: color-mix(in srgb, var(--ruby-500) 7%, transparent);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -376,13 +379,13 @@
         .qtree__result-title {
             font-size: 16px;
             font-weight: 700;
-            color: #111827;
+            color: var(--color-text-blue-950);
             margin-bottom: 3px;
         }
         .qtree__result-desc {
             font-size: 15px;
             font-weight: 400;
-            color: #4B5563;
+            color: var(--color-text-secondary);
             line-height: 1.6;
         }
 
@@ -401,9 +404,9 @@
         .qtree__connector-label {
             font-size: 14px;
             font-weight: 600;
-            color: #4B5563;
+            color: var(--color-text-secondary);
             margin-bottom: 6px;
-            background: #fff;
+            background: var(--color-surface-default);
             padding: 0 2px;
         }
         .qtree__connector-line {
@@ -411,7 +414,7 @@
             position: relative;
             width: calc(100% - 15px);
             height: 2px;
-            background: #E7E5E4;
+            background: var(--color-surface-strong);
         }
         .qtree__connector-line::after {
             content: '';
@@ -421,7 +424,7 @@
             transform: translateY(-50%);
             width: 7px;
             height: 8px;
-            background: #A8A29E;
+            background: var(--color-surface-neutral-400);
             clip-path: polygon(0 0, 100% 50%, 0 100%);
         }
 
@@ -435,7 +438,7 @@
             top: 100%;
             width: 2px;
             height: calc(var(--gap) + var(--row) / 2);
-            background: #D6D3D1;
+            background: var(--color-surface-stronger);
         }
         .qtree__q3-no-hline {
             position: absolute;
@@ -443,7 +446,7 @@
             top: calc(100% + var(--gap) + var(--row) / 2);
             width: calc(var(--col1) / 2 + var(--gutter) - 15px);
             height: 2px;
-            background: #D6D3D1;
+            background: var(--color-surface-stronger);
         }
         .qtree__q3-no-hline::after {
             content: '';
@@ -453,7 +456,7 @@
             transform: translateY(-50%);
             width: 7px;
             height: 8px;
-            background: #A8A29E;
+            background: var(--color-surface-neutral-400);
             clip-path: polygon(0 0, 100% 50%, 0 100%);
         }
         .qtree__q3-no-label {
@@ -462,7 +465,7 @@
             top: calc(100% + var(--gap) + var(--row) / 2 - 20px);
             font-size: 14px;
             font-weight: 600;
-            color: #4B5563;
+            color: var(--color-text-secondary);
             white-space: nowrap;
         }
 
@@ -479,7 +482,7 @@
         /* Breathing glow */
         @keyframes glow-breath-sm {
             0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.06); filter: drop-shadow(0 0 4px rgba(192,66,159,0.25)); }
+            50% { transform: scale(1.06); filter: drop-shadow(0 0 4px color-mix(in srgb, var(--ruby-500) 25%, transparent)); }
         }
         .glow-breath-sm { animation: glow-breath-sm 3s ease-in-out infinite; }
     </style>
@@ -520,32 +523,32 @@
 
             <div class="principle-cards">
                 <div class="principle-card">
-                    <div class="principle-card__icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C0429F" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg></div>
+                    <div class="principle-card__icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" style="stroke: var(--color-text-accent)"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg></div>
                     <div class="principle-card__title">Transparency</div>
                     <div class="principle-card__desc">Always indicate when content is AI-generated. Users must know when they're interacting with Glow.</div>
                 </div>
                 <div class="principle-card">
-                    <div class="principle-card__icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C0429F" stroke-width="1.5" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+                    <div class="principle-card__icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" style="stroke: var(--color-text-accent)"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
                     <div class="principle-card__title">Control</div>
                     <div class="principle-card__desc">Users can always override, edit or dismiss AI suggestions. The human has the final word.</div>
                 </div>
                 <div class="principle-card">
-                    <div class="principle-card__icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C0429F" stroke-width="1.5" stroke-linecap="round"><path d="M4 12h16M4 6h16M4 18h10"/></svg></div>
+                    <div class="principle-card__icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" style="stroke: var(--color-text-accent)"><path d="M4 12h16M4 6h16M4 18h10"/></svg></div>
                     <div class="principle-card__title">Progressive disclosure</div>
                     <div class="principle-card__desc">Show AI complexity gradually, starting with simple outputs and offering depth on demand.</div>
                 </div>
                 <div class="principle-card">
-                    <div class="principle-card__icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C0429F" stroke-width="1.5" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg></div>
+                    <div class="principle-card__icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" style="stroke: var(--color-text-accent)"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg></div>
                     <div class="principle-card__title">Contextual relevance</div>
                     <div class="principle-card__desc">AI features appear where they add value, not everywhere. Smart placement over saturation.</div>
                 </div>
                 <div class="principle-card">
-                    <div class="principle-card__icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C0429F" stroke-width="1.5" stroke-linecap="round"><path d="M21 12a9 9 0 11-6.219-8.56"/></svg></div>
+                    <div class="principle-card__icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" style="stroke: var(--color-text-accent)"><path d="M21 12a9 9 0 11-6.219-8.56"/></svg></div>
                     <div class="principle-card__title">Graceful degradation</div>
                     <div class="principle-card__desc">When AI fails, the experience remains functional. Retry patterns, fallbacks, preserved context.</div>
                 </div>
                 <div class="principle-card">
-                    <div class="principle-card__icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M14.19 3.45l1.08 2.89a4.5 4.5 0 002.38 2.38l2.9 1.07c.6.22.6 1.07 0 1.29l-2.9 1.07a4.5 4.5 0 00-2.38 2.38l-1.08 2.89c-.22.6-1.07.6-1.29 0l-1.07-2.89a4.5 4.5 0 00-2.39-2.38l-2.9-1.07c-.6-.22-.6-1.07 0-1.29l2.9-1.07a4.5 4.5 0 002.39-2.38l1.07-2.89c.22-.6 1.07-.6 1.29 0z" fill="#C0429F"/><path d="M6.73 14.98l.33.89c.18.5.58.89 1.08 1.08l.89.33c.49.18.49.87 0 1.05l-.89.33c-.5.18-.9.58-1.08 1.08l-.33.89c-.18.49-.87.49-1.05 0l-.33-.89a1.87 1.87 0 00-1.08-1.08l-.89-.33c-.49-.18-.49-.87 0-1.05l.89-.33c.5-.18.9-.58 1.08-1.08l.33-.89c.18-.49.87-.49 1.05 0z" fill="#C0429F"/></svg></div>
+                    <div class="principle-card__icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M14.19 3.45l1.08 2.89a4.5 4.5 0 002.38 2.38l2.9 1.07c.6.22.6 1.07 0 1.29l-2.9 1.07a4.5 4.5 0 00-2.38 2.38l-1.08 2.89c-.22.6-1.07.6-1.29 0l-1.07-2.89a4.5 4.5 0 00-2.39-2.38l-2.9-1.07c-.6-.22-.6-1.07 0-1.29l2.9-1.07a4.5 4.5 0 002.39-2.38l1.07-2.89c.22-.6 1.07-.6 1.29 0z" style="fill: var(--color-text-accent)"/><path d="M6.73 14.98l.33.89c.18.5.58.89 1.08 1.08l.89.33c.49.18.49.87 0 1.05l-.89.33c-.5.18-.9.58-1.08 1.08l-.33.89c-.18.49-.87.49-1.05 0l-.33-.89a1.87 1.87 0 00-1.08-1.08l-.89-.33c-.49-.18-.49-.87 0-1.05l.89-.33c.5-.18.9-.58 1.08-1.08l.33-.89c.18-.49.87-.49 1.05 0z" style="fill: var(--color-text-accent)"/></svg></div>
                     <div class="principle-card__title">Consistent identity</div>
                     <div class="principle-card__desc">Glow has a recognizable visual presence. Ruby Berry accent, sparkle icon, and Glow attribution.</div>
                 </div>
@@ -587,7 +590,7 @@
             </table>
 
             <h3 style="font-size:16px; font-weight:700; margin:24px 0 8px;">The governing principle</h3>
-            <div style="background: linear-gradient(195deg, #EFF0FD 0%, #FDEFF9 48%, #FFEEE3 100%); border-left: 3px solid #C0429F; padding: 16px 20px; border-radius: 0 8px 8px 0; font-family: Lato, sans-serif; font-size: 16px; line-height: 22px; color: #0A0A0A;">
+            <div style="background: linear-gradient(195deg, var(--color-surface-indigo-25) 0%, var(--color-surface-accent-subtle) 48%, var(--color-surface-warning) 100%); border-left: 3px solid var(--ruby-500); padding: 16px 20px; border-radius: 0 8px 8px 0; font-family: Lato, sans-serif; font-size: 16px; line-height: 22px; color: var(--color-text-primary);">
                 Label AI where the user&rsquo;s judgment is the last gate before a consequence. Everywhere else, let AI be infrastructure.
             </div>
         </section>
@@ -683,7 +686,7 @@
                     <div class="qtree__connector-line"></div>
                 </div>
                 <div class="qtree__result qtree__result--2">
-                    <div class="qtree__result-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C0429F" stroke-width="1.5" stroke-linecap="round"><path d="M8 3H5a2 2 0 00-2 2v3M21 8V5a2 2 0 00-2-2h-3M21 16v3a2 2 0 01-2 2h-3M8 21H5a2 2 0 01-2-2v-3"/></svg></div>
+                    <div class="qtree__result-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" style="stroke: var(--color-text-accent)"><path d="M8 3H5a2 2 0 00-2 2v3M21 8V5a2 2 0 00-2-2h-3M21 16v3a2 2 0 01-2 2h-3M8 21H5a2 2 0 01-2-2v-3"/></svg></div>
                     <div class="qtree__result-body">
                         <div class="qtree__result-title">Full-page canvas</div>
                         <div class="qtree__result-desc">Deep creation and analysis: artifacts, document review.</div>
@@ -702,7 +705,7 @@
                     <div class="qtree__connector-line"></div>
                 </div>
                 <div class="qtree__result qtree__result--3">
-                    <div class="qtree__result-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C0429F" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="15" y1="3" x2="15" y2="21"/></svg></div>
+                    <div class="qtree__result-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="1.5" style="stroke: var(--color-text-accent)"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="15" y1="3" x2="15" y2="21"/></svg></div>
                     <div class="qtree__result-body">
                         <div class="qtree__result-title">Copilot sidebar</div>
                         <div class="qtree__result-desc">Page-contextual, multi-step help alongside a workflow.</div>
@@ -710,7 +713,7 @@
                 </div>
 
                 <div class="qtree__result qtree__result--4">
-                    <div class="qtree__result-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M14.19 3.45l1.08 2.89a4.5 4.5 0 002.38 2.38l2.9 1.07c.6.22.6 1.07 0 1.29l-2.9 1.07a4.5 4.5 0 00-2.38 2.38l-1.08 2.89c-.22.6-1.07.6-1.29 0l-1.07-2.89a4.5 4.5 0 00-2.39-2.38l-2.9-1.07c-.6-.22-.6-1.07 0-1.29l2.9-1.07a4.5 4.5 0 002.39-2.38l1.07-2.89c.22-.6 1.07-.6 1.29 0z" fill="#C0429F"/><path d="M6.73 14.98l.33.89c.18.5.58.89 1.08 1.08l.89.33c.49.18.49.87 0 1.05l-.89.33c-.5.18-.9.58-1.08 1.08l-.33.89c-.18.49-.87.49-1.05 0l-.33-.89a1.87 1.87 0 00-1.08-1.08l-.89-.33c-.49-.18-.49-.87 0-1.05l.89-.33c.5-.18.9-.58 1.08-1.08l.33-.89c.18-.49.87-.49 1.05 0z" fill="#C0429F"/></svg></div>
+                    <div class="qtree__result-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M14.19 3.45l1.08 2.89a4.5 4.5 0 002.38 2.38l2.9 1.07c.6.22.6 1.07 0 1.29l-2.9 1.07a4.5 4.5 0 00-2.38 2.38l-1.08 2.89c-.22.6-1.07.6-1.29 0l-1.07-2.89a4.5 4.5 0 00-2.39-2.38l-2.9-1.07c-.6-.22-.6-1.07 0-1.29l2.9-1.07a4.5 4.5 0 002.39-2.38l1.07-2.89c.22-.6 1.07-.6 1.29 0z" style="fill: var(--color-text-accent)"/><path d="M6.73 14.98l.33.89c.18.5.58.89 1.08 1.08l.89.33c.49.18.49.87 0 1.05l-.89.33c-.5.18-.9.58-1.08 1.08l-.33.89c-.18.49-.87.49-1.05 0l-.33-.89a1.87 1.87 0 00-1.08-1.08l-.89-.33c-.49-.18-.49-.87 0-1.05l.89-.33c.5-.18.9-.58 1.08-1.08l.33-.89c.18-.49.87-.49 1.05 0z" style="fill: var(--color-text-accent)"/></svg></div>
                     <div class="qtree__result-body">
                         <div class="qtree__result-title">Inline widget</div>
                         <div class="qtree__result-desc">In-place micro-actions: field-level help with no chat window.</div>
@@ -757,7 +760,7 @@
             <div class="surface-card">
                 <div class="surface-card__header">
                     <div class="surface-card__icon">
-                        <svg class="glow-breath-sm" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C0429F" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="15" y1="3" x2="15" y2="21"/></svg>
+                        <svg class="glow-breath-sm" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke-width="1.5" style="stroke: var(--color-text-accent)"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="15" y1="3" x2="15" y2="21"/></svg>
                     </div>
                     <div class="surface-card__title">Copilot sidebar</div>
                     <div class="surface-card__trigger">Floating FAB</div>
@@ -785,7 +788,7 @@
             <div class="surface-card">
                 <div class="surface-card__header">
                     <div class="surface-card__icon">
-                        <svg class="glow-breath-sm" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C0429F" stroke-width="1.5" stroke-linecap="round"><path d="M8 3H5a2 2 0 00-2 2v3M21 8V5a2 2 0 00-2-2h-3M21 16v3a2 2 0 01-2 2h-3M8 21H5a2 2 0 01-2-2v-3"/></svg>
+                        <svg class="glow-breath-sm" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" style="stroke: var(--color-text-accent)"><path d="M8 3H5a2 2 0 00-2 2v3M21 8V5a2 2 0 00-2-2h-3M21 16v3a2 2 0 01-2 2h-3M8 21H5a2 2 0 01-2-2v-3"/></svg>
                     </div>
                     <div class="surface-card__title">Full-page canvas</div>
                     <div class="surface-card__trigger">Inline "Optimize" button</div>
@@ -813,7 +816,7 @@
             <div class="surface-card">
                 <div class="surface-card__header">
                     <div class="surface-card__icon">
-                        <svg class="glow-breath-sm" width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M14.19 3.45l1.08 2.89a4.5 4.5 0 002.38 2.38l2.9 1.07c.6.22.6 1.07 0 1.29l-2.9 1.07a4.5 4.5 0 00-2.38 2.38l-1.08 2.89c-.22.6-1.07.6-1.29 0l-1.07-2.89a4.5 4.5 0 00-2.39-2.38l-2.9-1.07c-.6-.22-.6-1.07 0-1.29l2.9-1.07a4.5 4.5 0 002.39-2.38l1.07-2.89c.22-.6 1.07-.6 1.29 0z" fill="#C0429F"/><path d="M6.73 14.98l.33.89c.18.5.58.89 1.08 1.08l.89.33c.49.18.49.87 0 1.05l-.89.33c-.5.18-.9.58-1.08 1.08l-.33.89c-.18.49-.87.49-1.05 0l-.33-.89a1.87 1.87 0 00-1.08-1.08l-.89-.33c-.49-.18-.49-.87 0-1.05l.89-.33c.5-.18.9-.58 1.08-1.08l.33-.89c.18-.49.87-.49 1.05 0z" fill="#C0429F"/></svg>
+                        <svg class="glow-breath-sm" width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M14.19 3.45l1.08 2.89a4.5 4.5 0 002.38 2.38l2.9 1.07c.6.22.6 1.07 0 1.29l-2.9 1.07a4.5 4.5 0 00-2.38 2.38l-1.08 2.89c-.22.6-1.07.6-1.29 0l-1.07-2.89a4.5 4.5 0 00-2.39-2.38l-2.9-1.07c-.6-.22-.6-1.07 0-1.29l2.9-1.07a4.5 4.5 0 002.39-2.38l1.07-2.89c.22-.6 1.07-.6 1.29 0z" style="fill: var(--color-text-accent)"/><path d="M6.73 14.98l.33.89c.18.5.58.89 1.08 1.08l.89.33c.49.18.49.87 0 1.05l-.89.33c-.5.18-.9.58-1.08 1.08l-.33.89c-.18.49-.87.49-1.05 0l-.33-.89a1.87 1.87 0 00-1.08-1.08l-.89-.33c-.49-.18-.49-.87 0-1.05l.89-.33c.5-.18.9-.58 1.08-1.08l.33-.89c.18-.49.87-.49 1.05 0z" style="fill: var(--color-text-accent)"/></svg>
                     </div>
                     <div class="surface-card__title">Inline widget</div>
                     <div class="surface-card__trigger">Contextual sparkle</div>
@@ -923,6 +926,5 @@
     check();
 })();
 </script>
-<script src="./scripts/theme.js"></script>
 </body>
 </html>
