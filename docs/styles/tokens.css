@@ -195,7 +195,8 @@
   /* ---------- 3. Roles (light) ---------- */
   --color-shadow: var(--neutral-1000);
   --color-surface-default: var(--neutral-0);
-  --color-surface-nav: var(--neutral-0);
+  --color-surface-nav: var(--neutral-100);
+  --color-surface-frame: var(--neutral-100);   /* behind the content panel */
   --color-text-primary: var(--neutral-950);
   --color-text-tertiary: var(--neutral-600);
   --color-text-primary-soft: var(--neutral-900);
@@ -291,6 +292,7 @@
   color-scheme: dark;
   --color-surface-default: #261E28;
   --color-surface-nav: #140F15;
+  --color-surface-frame: #140F15;
   --color-text-primary: #F1F0F1;
   --color-text-tertiary: #B7B2B8;
   --color-text-primary-soft: #E6E4E6;
@@ -385,6 +387,7 @@
     color-scheme: dark;
     --color-surface-default: #261E28;
     --color-surface-nav: #140F15;
+    --color-surface-frame: #140F15;
     --color-text-primary: #F1F0F1;
     --color-text-tertiary: #B7B2B8;
     --color-text-primary-soft: #E6E4E6;
