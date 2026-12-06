@@ -99,7 +99,9 @@
       var p = style[i];
       if (!COLOR_PROPS.test(p)) continue;
       var v = style.getPropertyValue(p);
-      if (!v || !COLOR_RE.test(v)) { COLOR_RE.lastIndex = 0; continue; }
+      if (!v) continue;
+      // values with no color (transparent, none) are copied as they are, so the dark layer keeps the same cascade
+      if (!COLOR_RE.test(v)) { COLOR_RE.lastIndex = 0; out.push(p + ': ' + v + (style.getPropertyPriority(p) ? ' !important' : '')); continue; }
       COLOR_RE.lastIndex = 0;
       var role = p.indexOf('--') === 0 ? (/text|ink|fg|foreground/i.test(p) ? 'text' : /border|line|stroke|divider/i.test(p) ? 'line' : 'bg') : roleFor(p);
       out.push(p + ': ' + mapValue(v, role, p) + (style.getPropertyPriority(p) ? ' !important' : ''));
