@@ -176,6 +176,7 @@
   --glow-gradient-deep: linear-gradient(135deg, var(--ruby-500), var(--purple-550), var(--purple-700));
   --glow-gradient-dark: linear-gradient(135deg, var(--ruby-500), var(--purple-700));
   --glow-gradient-warm: linear-gradient(135deg, var(--ruby-500), var(--red-300));
+  --glow-gradient-sparkle: linear-gradient(137deg, var(--ruby-300) 0%, var(--ruby-500) 31%, var(--red-300) 67%, var(--orange-250) 100%);   /* the prompt box sparkle */
 
   /* Confidence: icons and text / dark accent / light accent / background */
   --glow-confidence-high: var(--color-text-success);
@@ -194,6 +195,7 @@
   /* ---------- 3. Roles (light) ---------- */
   --color-shadow: var(--neutral-1000);
   --color-surface-default: var(--neutral-0);
+  --color-surface-nav: var(--neutral-0);
   --color-text-primary: var(--neutral-950);
   --color-text-tertiary: var(--neutral-600);
   --color-text-primary-soft: var(--neutral-900);
@@ -288,6 +290,7 @@
 :root[data-theme="dark"] {
   color-scheme: dark;
   --color-surface-default: #262020;
+  --color-surface-nav: #141010;
   --color-text-primary: #F1F0F0;
   --color-text-tertiary: #B8B2B2;
   --color-text-primary-soft: #E6E4E4;
@@ -381,6 +384,7 @@
   :root:not([data-theme="light"]) {
     color-scheme: dark;
     --color-surface-default: #262020;
+    --color-surface-nav: #141010;
     --color-text-primary: #F1F0F0;
     --color-text-tertiary: #B8B2B2;
     --color-text-primary-soft: #E6E4E4;
