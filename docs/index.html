@@ -601,6 +601,21 @@
                 .surf-viewport.copilot-open .surf-fab { opacity: 0; pointer-events: none; transform: scale(0.6); }
                 .surf-viewport.copilot-open .surf-vp-topbar__glow::before { background: var(--purple-300); }
                 :root[data-theme="dark"] .surf-viewport.copilot-open .surf-vp-topbar__glow::before { background: var(--glow-plum); }
+                /* Dark mode: the Rosewood product sits in cool slate so the warm Glow colors come forward */
+                :root[data-theme="dark"] .surf-viewport {
+                    --color-surface-blue-25: var(--slate-900);
+                    --color-surface-default: var(--slate-800);
+                    --color-surface-subtle: var(--slate-850);
+                    --color-surface-muted: var(--slate-850);
+                    --color-surface-app: var(--slate-700);
+                    --color-rule-hairline: var(--slate-950);
+                    --color-rule-subtle: var(--slate-950);
+                    --color-rule-soft: var(--slate-950);
+                    --color-text-plum: var(--ruby-300);   /* sparkles and AI actions in a bright Glow color */
+                }
+                :root[data-theme="dark"] .surf-vp-nav { background: var(--slate-750); }
+                :root[data-theme="dark"] .surf-vp-topbar__glow::before { background: var(--ruby-300); }
+                :root[data-theme="dark"] .surf-vp-topbar__glow:hover::before { background: var(--glow-gradient-warm); }
                 .surf-sidebar__head {
                     display: flex; align-items: center; justify-content: space-between;
                     padding: 14px 16px;
