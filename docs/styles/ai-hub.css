@@ -105,37 +105,8 @@ body.ai-hub { background: var(--color-surface-frame); }
 body.ai-hub .ai-hub__nav-links .ai-hub__subnav a { font: 400 14px/1.25 Lato, sans-serif !important; letter-spacing: normal !important; }
 body.ai-hub .ai-hub__nav-links .ai-hub__subnav a.active { font-weight: 600 !important; }
 
-/* Theme switch at the bottom of the side nav: moon, "Dark mode" and an on/off track */
-.ai-hub__nav .ai-theme-toggle {
-    margin: auto 0 0;
-    width: 100%; height: auto;
-    justify-content: flex-start; gap: 10px;
-    padding: 9px 10px;
-    border-radius: 6px;
-    font: 500 15px/1.2 Lato, sans-serif;
-    color: var(--color-text-secondary);
-}
-.ai-hub__nav .ai-theme-toggle svg { width: 18px; height: 18px; }
-.ai-hub__nav .ai-theme-toggle .ai-theme-toggle__sun { display: none; }
-.ai-hub__nav .ai-theme-toggle .ai-theme-toggle__moon { display: block; }
-.ai-theme-toggle__label, .ai-theme-toggle__switch { display: none; }
-.ai-hub__nav .ai-theme-toggle__label { display: inline; }
-.ai-hub__nav .ai-theme-toggle__switch {
-    display: block; position: relative; flex: none;
-    width: 30px; height: 18px; margin-left: auto;
-    border-radius: 9px;
-    background: var(--color-rule-soft);
-    transition: background-color 200ms ease;
-}
-.ai-hub__nav .ai-theme-toggle__switch::after {
-    content: ''; position: absolute; top: 2px; left: 2px;
-    width: 14px; height: 14px; border-radius: 50%;
-    background: var(--neutral-0);
-    box-shadow: 0 1px 2px color-mix(in srgb, var(--color-shadow) 25%, transparent);
-    transition: transform 200ms ease;
-}
-.ai-hub__nav .ai-theme-toggle[aria-pressed="true"] .ai-theme-toggle__switch { background: var(--ruby-500); }
-.ai-hub__nav .ai-theme-toggle[aria-pressed="true"] .ai-theme-toggle__switch::after { transform: translateX(12px); }
+/* Sun/moon icon at the bottom of the side nav */
+.ai-hub__nav .ai-theme-toggle { margin: auto 0 0 4px; }
 
 .ai-hub__logo {
     font-size: 15px;
@@ -556,11 +527,7 @@ body.ai-hub .ai-hub__nav-links .ai-hub__subnav a.active { font-weight: 600 !impo
     .ai-hub__nav-links a span { display: none; }
     .ai-hub__nav-links a::after { content: attr(data-short); }
     .ai-hub__nav-links svg { width: 20px; height: 20px; }
-    .ai-hub__nav .ai-theme-toggle { position: fixed; top: 10px; right: 10px; margin: 0; z-index: 101; width: 38px; height: 38px; padding: 0; justify-content: center; border-radius: 50%; color: var(--color-text-primary); background: var(--color-surface-default); box-shadow: 0 2px 10px color-mix(in srgb, var(--color-shadow) 15%, transparent); }
-    .ai-hub__nav .ai-theme-toggle svg { width: 19px; height: 19px; }
-    .ai-hub__nav .ai-theme-toggle__label, .ai-hub__nav .ai-theme-toggle__switch { display: none; }
-    :root[data-theme="dark"] .ai-hub__nav .ai-theme-toggle__sun { display: block; }
-    :root[data-theme="dark"] .ai-hub__nav .ai-theme-toggle__moon { display: none; }
+    .ai-hub__nav .ai-theme-toggle { position: fixed; top: 10px; right: 10px; margin: 0; z-index: 101; background: var(--color-surface-default); box-shadow: 0 2px 10px color-mix(in srgb, var(--color-shadow) 15%, transparent); }
     .ai-hub__subnav { display: none; }
     .ai-hub__panel { margin: 0 0 calc(64px + env(safe-area-inset-bottom)); min-height: 100vh; }
     /* Sub nav scrolls sideways instead of wrapping, and leaves room for the theme toggle */
